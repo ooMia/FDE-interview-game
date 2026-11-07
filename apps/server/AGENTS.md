@@ -1,3 +1,9 @@
+# 서버 작업 안내
+
+설치·실행·검증은 [루트 README](../../README.md), 모듈 책임과 제품 제약은 [구조 문서](../../docs/architecture.md)를 따른다.
+현재 앱 조립은 `src/server/main.py`, HTTP 라우터는 `src/server/api/`에 있다.
+새로운 동작의 테스트는 `tests/`에 두고 외부 모델 없이 검증할 수 있게 구성한다.
+
 <!-- trail:start -->
 ## Trail — repo context graph
 

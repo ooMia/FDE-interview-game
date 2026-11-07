@@ -1,3 +1,9 @@
+# 웹 작업 안내
+
+설치·실행·검증은 [루트 README](../../README.md), 서버와의 책임 분리는 [구조 문서](../../docs/architecture.md)를 따른다.
+현재 화면은 템플릿이며 API 연결은 미구현이다. 기능이 생기면 관련 화면·상태·테스트를 기능별로 함께 둔다.
+아래 도구 지침의 테스트 명령은 테스트를 추가한 뒤 적용한다. 테스트 미수집은 통과가 아니다.
+
 <!--VITE PLUS START-->
 
 # Using Vite+, the Unified Toolchain for the Web
