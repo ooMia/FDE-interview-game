@@ -27,3 +27,11 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.2.0",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers"]
+markers = [
+    "unit: isolated logic and validation with external I/O replaced",
+    "integration: real configuration, app, SDK and module wiring without a Windows dependency",
+]

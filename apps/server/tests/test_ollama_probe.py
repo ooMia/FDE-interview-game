@@ -1,6 +1,8 @@
 import errno
 import httpx
 import pytest
+
+pytestmark = pytest.mark.unit
 from server.ollama_probe import check_endpoint
 from server.ollama_types import VersionResponse
 

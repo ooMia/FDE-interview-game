@@ -1,4 +1,6 @@
 import pytest
+
+pytestmark = pytest.mark.unit
 from ollama import ChatResponse, Message
 from pydantic import BaseModel, ConfigDict, ValidationError
 from server.ollama_types import (

@@ -1,4 +1,6 @@
 import pytest
+
+pytestmark = pytest.mark.integration
 from pydantic import ValidationError
 from server.settings import Settings
 

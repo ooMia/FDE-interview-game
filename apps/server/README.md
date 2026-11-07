@@ -145,3 +145,21 @@ SDK 타입의 기본 변환 정책이 적용되며, 메타데이터 검증은 �
 “Windows 응답 실패”나 “서버 다운”으로 보고하지 않는다.
 mDNS 조회 timeout은 `FDE_OLLAMA_HTTP_TIMEOUT_SECONDS`의 HTTP connect/read timeout과 다르다. 주소를 얻지 못한 경우 HTTP 요청은 하지 않는다.
 증거: [타입 작업 기록의 실제 응답 재검증](../../docs/tasks/2026-11-08-ollama-types.md#실제-windows-응답-재검증과-실패-분류).
+
+## 테스트 분류와 개별 실행
+
+`apps/server`에서 실행한다. 마커는 [pyproject.toml](pyproject.toml)에 등록되어 있고 오타는 `--strict-markers`로 거부한다.
+
+```sh
+uv run --locked pytest -m unit
+uv run --locked pytest -m integration
+uv run --locked pytest  # 두 그룹 전체
+```
+
+- `unit`: resolver의 대역 선택·실패 처리, probe 오류 분류, 요청·응답 타입과 JSON 검증. 외부 mDNS/HTTP I/O는 대체한다.
+- `integration`: 실제 dotenv/환경변수 우선순위, 설정에서 요청까지의 전달, FastAPI 앱·OpenAPI, 공식 SDK의 요청 직렬화 → 응답 파싱 → 구조화 검증 연결.
+
+각 테스트 모듈의 `pytestmark`로 분류한다. 새 모듈에도 `unit` 또는 `integration` 중 하나만 지정한다.
+통합 테스트의 원격 HTTP만 MockTransport로 대체하므로 Windows·인터넷·모델 설치가 필요하지 않다.
+두 그룹 모두 합성 데이터와 예제 환경변수를 사용한다. 실제 Windows 연결은 위 `python -m server.ollama_probe`로 별도 확인한다.
+테스트 미수집(exit code 5)을 성공으로 보고하지 않는다.

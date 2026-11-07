@@ -3,6 +3,8 @@ import subprocess
 
 import pytest
 
+pytestmark = pytest.mark.unit
+
 import server.ollama_host as host
 
 
