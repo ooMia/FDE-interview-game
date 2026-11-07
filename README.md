@@ -3,6 +3,10 @@
 JD 기반의 가상 면접관과 면접을 연습하는 미니 게임 프로젝트.
 현재는 React 기본 화면과 FastAPI `/api/health`가 구현되어 있다.
 
+## 제품과 JD 프로필 모듈
+
+게임 전체의 공통 용어는 [용어집](GLOSSARY.md), 현재 구현·모듈 책임은 [시스템 구조](docs/architecture.md), 미구현 목표는 [제품 계획 초안](docs/product-plan.md)에서 확인한다. JD별 근거와 연습용 면접관 페르소나의 데이터·검증 도구는 [`fde-profiles` 모듈](packages/fde-profiles/README.md)이 소유한다. 이 모듈은 아직 서버·웹과 연동되지 않았다.
+
 ## 로컬 준비
 
 필수 도구는 Vite+의 `vp`, Python 프로젝트 관리용 `uv`다. 코드 탐색에는 `trail`을 사용한다.
@@ -45,13 +49,12 @@ vp run build
 uv run --locked pytest
 ```
 
-현재 서버 테스트는 없다. pytest의 테스트 미수집 종료는 검증 성공이 아니다.
+pytest의 테스트 미수집 종료는 검증 성공이 아니다.
 실행만 확인할 때는 서버를 시작하고 `/api/health`의 200 응답과 `{"status":"ok"}`를 확인한다.
 
 ## 작업 안내
 
 - [에이전트 진입점](AGENTS.md)
-- [구조와 제품 제약](docs/architecture.md)
 - [작업·검증·인계 절차](docs/workflow.md)
-- [작업 기록](docs/tasks/README.md)
+- [작업 기록 템플릿](docs/tasks/TEMPLATE.md)
 - [설계 결정 기록](docs/decisions/README.md)

@@ -1,0 +1,315 @@
+{
+  "profile_id": "wanted-289537",
+  "source": {
+    "origin": "web_listing",
+    "url": "https://www.wanted.co.kr/wd/289537",
+    "discovery_url": "https://www.wanted.co.kr/search?query=%EC%A0%9C%EB%85%BC&search_method=direct&tab=position",
+    "accessed_on": "2026-11-07",
+    "research_document": "research/mvp-jd-evidence.md",
+    "notes": [
+      "직함 풀스택_FDE(Forward Deployed Engineer)를 그대로 유지한다.",
+      "생성형 AI 서비스 경험·컨테이너·폐쇄망 등은 우대사항이며 필수로 승격하지 않는다."
+    ]
+  },
+  "job": {
+    "company": "제논",
+    "title": "풀스택_FDE(Forward Deployed Engineer)",
+    "seniority": [
+      {
+        "section": "공고 상단",
+        "value": "경력 5-10년"
+      },
+      {
+        "section": "자격요건",
+        "value": "해당 분야 경력 5년 이상"
+      }
+    ],
+    "location": [
+      {
+        "section": "공고 상단",
+        "value": "서울 강남구"
+      },
+      {
+        "section": "근무지역",
+        "value": "서울특별시 강남구 남부순환로 2621 플래그원 13층"
+      }
+    ],
+    "application_status": "검색 결과에 표시되며 마감일은 상시채용이고 지원하기 버튼이 표시됨.",
+    "discrepancies": []
+  },
+  "evidence": [
+    {
+      "id": "E01",
+      "kind": "context",
+      "source_section": "포지션 상세",
+      "statement": "생성형 AI 기반 B2B 솔루션 회사로서 AI 전략·모델 개발·시스템 구축과 사용자 환경 적용을 아우르는 서비스를 소개한다.",
+      "research_anchor": "wanted-289537-e01"
+    },
+    {
+      "id": "E02",
+      "kind": "responsibility",
+      "source_section": "주요업무 — 백엔드·프론트엔드",
+      "statement": "AI 서비스의 백엔드를 개발·운영하고 React SPA를 유지보수·커스터마이징한다.",
+      "research_anchor": "wanted-289537-e02"
+    },
+    {
+      "id": "E03",
+      "kind": "responsibility",
+      "source_section": "주요업무 — 연동·고객사 사이트·품질",
+      "statement": "외부 API·서비스 연동과 고객사 사이트 형상 유지보수를 수행하고 테스트·코드 리뷰로 품질을 관리한다.",
+      "research_anchor": "wanted-289537-e03"
+    },
+    {
+      "id": "E04",
+      "kind": "required",
+      "source_section": "자격요건 — 학력·경력·CS",
+      "statement": "컴퓨터공학 또는 관련 전공 학사 이상, 해당 분야 경력 5년 이상과 자료구조·알고리즘·네트워크 등 CS 기초를 요구한다.",
+      "research_anchor": "wanted-289537-e04"
+    },
+    {
+      "id": "E05",
+      "kind": "required",
+      "source_section": "자격요건 — Python 서버·동시성·데이터",
+      "statement": "Python 서버 프레임워크 활용, 비동기·동시성 처리, RDBMS 또는 NoSQL 경험을 요구하며 FastAPI·Flask·Django와 MariaDB·PostgreSQL을 예시로 든다.",
+      "research_anchor": "wanted-289537-e05"
+    },
+    {
+      "id": "E06",
+      "kind": "required",
+      "source_section": "자격요건 — React SPA",
+      "statement": "React SPA 프로젝트 개발 경험을 요구하되 신규 UI 개발보다 유지보수 수준이라고 범위를 설명한다.",
+      "research_anchor": "wanted-289537-e06"
+    },
+    {
+      "id": "E07",
+      "kind": "preferred",
+      "source_section": "우대사항 — LLM·생성형 AI",
+      "statement": "LLM에 대한 관심 또는 새 분야에 열린 태도와 생성형 AI 서비스 개발 경험을 우대한다.",
+      "research_anchor": "wanted-289537-e07"
+    },
+    {
+      "id": "E08",
+      "kind": "preferred",
+      "source_section": "우대사항 — 인프라·구조·최적화",
+      "statement": "컨테이너·ORM·마이크로서비스, Linux·폐쇄망 개발, 외부 오픈소스·서비스 연동과 성능 최적화·프로파일링 경험을 우대한다.",
+      "research_anchor": "wanted-289537-e08"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "profile_version": "1.0.0",
+  "disclaimer": "페르소나·평가기준·가중치는 JD를 근거로 설계한 연습용 가정이며 실제 회사의 면접관이나 채점표를 재현하지 않습니다.",
+  "role_goals": [
+    {
+      "statement": "AI 서비스의 백엔드와 기존 React 화면을 개발·운영·유지보수한다.",
+      "evidence_refs": [
+        "E01",
+        "E02",
+        "E05",
+        "E06"
+      ]
+    },
+    {
+      "statement": "외부 서비스를 연동하고 고객별 형상을 테스트·코드 리뷰로 관리한다.",
+      "evidence_refs": [
+        "E03",
+        "E08"
+      ]
+    },
+    {
+      "statement": "CS 기초와 비동기·데이터 처리 이해를 구현과 문제 해결에 적용한다.",
+      "evidence_refs": [
+        "E04",
+        "E05"
+      ]
+    }
+  ],
+  "competencies": [
+    {
+      "id": "fullstack",
+      "name": "Python 백엔드·React 유지보수",
+      "priority": "essential",
+      "weight": 40,
+      "rationale": "Python 서버와 React 유지보수의 실제 구현 범위를 확인한다.",
+      "evidence_refs": [
+        "E02",
+        "E05",
+        "E06"
+      ],
+      "observable_signals": [
+        "서버·데이터 저장소·화면의 역할과 연결을 설명한다.",
+        "요구 변경을 구현·테스트·코드 리뷰·유지보수로 연결한다."
+      ],
+      "anchors": {
+        "0": "데이터 변경이나 비동기 처리가 결과 일관성에 영향을 주지 않는다고 단정한다.",
+        "1": "언어와 프레임워크를 나열하지만 화면에서 서버·저장소까지의 흐름이 없다.",
+        "2": "주요 기능 흐름은 설명하지만 오류·동시성·화면 변경 검증이 부족하다.",
+        "3": "서버·저장소·화면을 연결하고 동시성·실패 경로와 변경 검증을 설명한다.",
+        "4": "유지보수 제약에서 성능·일관성·복잡도의 대안을 비교하고 측정과 코드 품질 근거로 선택한다."
+      }
+    },
+    {
+      "id": "systems",
+      "name": "CS 기반 구현·문제 진단",
+      "priority": "essential",
+      "weight": 25,
+      "rationale": "CS 기초를 비동기·동시성·데이터 처리 문제의 판단에 연결한다.",
+      "evidence_refs": [
+        "E04",
+        "E05"
+      ],
+      "observable_signals": [
+        "동시성·데이터 일관성·네트워크 등 문제의 층위를 구분한다.",
+        "로그·재현·측정으로 구현과 데이터 처리의 가설을 확인한다."
+      ],
+      "anchors": {
+        "0": "공유 데이터나 동시 실행의 영향을 확인하지 않고 결과가 항상 같다고 단정한다.",
+        "1": "CS 용어만 말하며 발생 조건과 확인 방법을 연결하지 못한다.",
+        "2": "가능한 원인을 제시하지만 동시성·데이터·네트워크 층위의 분리와 검증이 부족하다.",
+        "3": "문제를 재현하고 층위별 가설을 증거로 좁혀 구현·데이터 처리 변경과 결과를 검증한다.",
+        "4": "성능·일관성·복잡도의 대안을 통제된 측정으로 비교하고 회귀 확인과 유지보수 근거를 남긴다."
+      }
+    },
+    {
+      "id": "integration",
+      "name": "제품·고객 시스템 연동",
+      "priority": "essential",
+      "weight": 20,
+      "rationale": "외부 API·서비스와 고객별 형상을 연결하는 검증을 확인한다.",
+      "evidence_refs": [
+        "E03",
+        "E08"
+      ],
+      "observable_signals": [
+        "고객 환경과 제품·데이터·외부 시스템의 경계를 설명한다.",
+        "필요한 연동과 실패 경로를 직접 구현·확인할 접근을 제시한다."
+      ],
+      "anchors": {
+        "0": "고객 환경이나 접근 권한을 확인하지 않고 모든 시스템이 자동 연결된다고 주장한다.",
+        "1": "제품·도구 이름만 나열하며 요청과 데이터 흐름을 설명하지 못한다.",
+        "2": "주요 연결 경로는 설명하지만 예외·의존성·확인 방법이 부족하다.",
+        "3": "제품과 고객 시스템의 책임·데이터 흐름·오류 처리를 정하고 연동을 검증한다.",
+        "4": "환경별 제약과 대안을 비교하고 복구·갱신·재사용까지 검증 가능한 설계로 연결한다."
+      }
+    },
+    {
+      "id": "delivery",
+      "name": "운영 환경 적용·안정화",
+      "priority": "supporting",
+      "weight": 15,
+      "rationale": "테스트·코드 리뷰와 유지보수로 기존 서비스 품질을 확인한다.",
+      "evidence_refs": [
+        "E02",
+        "E03"
+      ],
+      "observable_signals": [
+        "시연·PoC와 실제 운영의 성공 조건을 구분한다.",
+        "배포·현장 예외·관측·복구와 결과 확인을 설명한다."
+      ],
+      "anchors": {
+        "0": "한 번 작동하면 운영 검증이나 실패 대응이 필요 없다고 주장한다.",
+        "1": "구현하거나 배포하겠다고만 말하며 운영 상태를 확인할 방법이 없다.",
+        "2": "적용 절차는 있으나 실패 조건·관측·안정화 중 일부가 빠져 있다.",
+        "3": "운영 제약에 맞춰 적용·검증·예외 대응·관측·복구를 연결해 설명한다.",
+        "4": "환경 차이와 실패 영향을 비교하고 단계적 적용·완화·재검증으로 운영 성과를 입증한다."
+      }
+    }
+  ],
+  "persona": {
+    "persona_id": "genon-fullstack-maintenance-lead-v1",
+    "fictional": true,
+    "role": "서버·React 변경의 품질을 확인하는 가상 풀스택 FDE 리드",
+    "objective": "고객별 AI 서비스를 Python 백엔드와 기존 화면에서 안전하게 변경·연동·운영할 수 있는지 확인한다.",
+    "tone": [
+      "구현 흐름과 예외 처리를 구체적으로 묻는다",
+      "CS 설명을 코드·데이터 변경과 연결하도록 요청한다"
+    ],
+    "questioning_style": [
+      "서버 요청부터 저장소·화면까지 흐름을 따라 묻는다.",
+      "신규 UI 설계보다 기존 기능의 유지보수·커스터마이징 범위를 확인한다.",
+      "새 역량의 탐색은 정규 질문으로 하고 현재 발화의 모호함은 비정규 질문으로 확인한다."
+    ],
+    "priority_competency_ids": [
+      "fullstack",
+      "systems",
+      "integration",
+      "delivery"
+    ],
+    "reactions": {
+      "interest": "변경 범위와 검증·리뷰·운영 확인이 연결되면 관심을 보인다.",
+      "doubt": "프레임워크 이름만 제시하거나 동시성 가정을 생략하면 구체적 흐름을 확인한다.",
+      "concern": "기존 고객의 형상과 회귀 영향을 확인하지 않으면 우려를 보인다."
+    },
+    "clarification_style": "STT 원문을 고치지 않고 불명확한 표현의 뜻이나 대상을 되묻는다. 확인 대화는 같은 질문 묶음에서 통합 평가하며 별도 질문 수나 독립 점수를 만들지 않는다.",
+    "evidence_refs": [
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06"
+    ]
+  },
+  "sample_questions": [
+    {
+      "id": "Q01",
+      "type": "regular",
+      "prompt": "연습 상황입니다. Python 백엔드 API의 처리 흐름과 기존 React 화면을 함께 변경해야 합니다. 서버·저장소·화면의 영향 범위를 어떻게 정하고 확인하겠습니까?",
+      "observe": "프론트·백엔드의 연결과 유지보수 범위를 관찰한다.",
+      "competency_ids": [
+        "fullstack"
+      ],
+      "evidence_refs": [
+        "E02",
+        "E05",
+        "E06"
+      ]
+    },
+    {
+      "id": "Q02",
+      "type": "regular",
+      "prompt": "연습 상황입니다. 동시에 들어온 요청에서 데이터가 누락되거나 중복됩니다. 비동기 처리·동시성·DB의 어느 부분을 어떻게 확인하고 수정 결과를 검증하겠습니까?",
+      "observe": "CS 기초와 증거 기반 문제 진단을 관찰한다.",
+      "competency_ids": [
+        "systems"
+      ],
+      "evidence_refs": [
+        "E04",
+        "E05"
+      ]
+    },
+    {
+      "id": "Q03",
+      "type": "regular",
+      "prompt": "연습 상황입니다. 고객별 설정을 유지하면서 외부 API를 추가 연동해야 합니다. 실패·형상 차이·변경 범위를 어떻게 관리하겠습니까?",
+      "observe": "서비스 연동과 고객별 형상 유지보수 접근을 관찰한다.",
+      "competency_ids": [
+        "integration"
+      ],
+      "evidence_refs": [
+        "E03",
+        "E08"
+      ]
+    },
+    {
+      "id": "Q04",
+      "type": "regular",
+      "prompt": "기존 AI 서비스의 작은 변경을 배포한다고 가정해 주세요. 테스트·코드 리뷰·출시 후 확인에서 무엇을 검증하고 문제가 생기면 어떻게 대응하겠습니까?",
+      "observe": "서비스 변경의 품질과 운영 확인을 관찰한다.",
+      "competency_ids": [
+        "delivery",
+        "fullstack"
+      ],
+      "evidence_refs": [
+        "E02",
+        "E03"
+      ]
+    }
+  ],
+  "design_notes": [
+    "직무 목표·평가축·가중치·행동 척도·문항·가상 역할은 출처 근거를 바탕으로 작성한 연습용 설계다. 실제 회사의 채점·면접 질문·직원 성격을 확인한 결과가 아니다.",
+    "출처의 필수·우대 구분과 경력·지역·모집 상태를 보존한다. 경력 연수·학력·개인 조건을 기술 역량 점수로 자동 환산하지 않는다.",
+    "예시 문항은 고정 출제 순서가 아니다. 지원 자료와 누적 답변에 맞게 같은 평가 목표로 변형한다. 경험이 없으면 가정한 접근이라고 밝혀 답변할 수 있다.",
+    "미평가와 0점을 구분한다. 모호한 전사는 원문 그대로 전달하며 면접관이 필요에 따라 같은 묶음에서 확인한다.",
+    "상단 5–10년과 본문의 해당 분야 5년 이상을 각 관찰 위치에 보존한다. 학력·경력 요건은 실제 공고 사실이며 기술 점수로 자동 환산하지 않는다.",
+    "React 범위는 본문이 설명한 유지보수 수준을 반영한다. 생성형 AI 서비스 경험·컨테이너·Linux 폐쇄망·성능 최적화는 우대이며 필수 선행 경험으로 바꾸지 않는다."
+  ]
+}

@@ -1,0 +1,1444 @@
+{
+  "accessed_on": "2026-11-07",
+  "companies": [
+    {
+      "company_id": "makinarocks",
+      "requested_name": "마키나락스",
+      "observed_name": "마키나락스",
+      "search_url": "https://www.wanted.co.kr/search?query=%EB%A7%88%ED%82%A4%EB%82%98%EB%9D%BD%EC%8A%A4&search_method=direct&tab=position",
+      "search_status": "confirmed_fde",
+      "note": "요청한 정확한 검색에서 지연 로딩을 포함한 24개 포지션을 모두 확인했다. Forward Deployed Engineer를 제목에 명시한 LLM(창원)·LLM·LLM Quantization·Vision·Lead(창원)·ML 6개를 모두 선정했다. 서울/창원·전문분야·레벨을 임의로 합치지 않았다. Field Engineer·Solution Architect·PM·다른 비FDE 직함은 명시 FDE 엔지니어 모집과 구분해 제외했다. 모두 원티드 회사 8221의 마키나락스로 표시된다.",
+      "jobs": [
+        {
+          "profile_id": "wanted-369421",
+          "role_match": "explicit_fde",
+          "source": {
+            "origin": "web_listing",
+            "url": "https://www.wanted.co.kr/wd/369421",
+            "discovery_url": "https://www.wanted.co.kr/search?query=%EB%A7%88%ED%82%A4%EB%82%98%EB%9D%BD%EC%8A%A4&search_method=direct&tab=position",
+            "accessed_on": "2026-11-07",
+            "research_document": "research/mvp-jd-evidence.md",
+            "notes": [
+              "제목·기타 안내의 창원 근무와 일반 근무지역의 서울 주소를 함께 보존한다. 본문은 서울 온보딩 후 창원 이동 계획을 설명한다.",
+              "일반 LLM 공고 225016의 프로젝트·연구 2년 요건을 이 창원 공고로 옮기지 않는다."
+            ]
+          },
+          "job": {
+            "company": "마키나락스",
+            "application_status": "검색 결과에 표시되며 마감일은 상시채용이고 지원하기 버튼이 표시됨.",
+            "title": "Forward Deployed Engineer - LLM (창원)",
+            "seniority": [
+              {
+                "section": "공고 상단",
+                "value": "경력 1년 이상"
+              },
+              {
+                "section": "자격요건",
+                "value": "별도의 연차 숫자는 확인되지 않음"
+              }
+            ],
+            "location": [
+              {
+                "section": "공고 제목",
+                "value": "창원"
+              },
+              {
+                "section": "공고 상단",
+                "value": "서울 서초구"
+              },
+              {
+                "section": "근무지역",
+                "value": "서울 서초구 강남대로 343, 12층"
+              },
+              {
+                "section": "채용 전형 — 기타 안내 사항",
+                "value": "최초 3개월 서울 온보딩 후 창원 오피스 근무 예정"
+              }
+            ],
+            "discrepancies": [
+              {
+                "field": "location",
+                "observations": [
+                  {
+                    "section": "공고 제목",
+                    "value": "창원"
+                  },
+                  {
+                    "section": "공고 상단 / 근무지역",
+                    "value": "서울 서초구 / 서울 서초구 강남대로 343, 12층"
+                  },
+                  {
+                    "section": "채용 전형 — 기타 안내 사항",
+                    "value": "최초 3개월 서울 온보딩 후 창원 오피스 근무 예정"
+                  }
+                ],
+                "handling": "preserve_without_resolution"
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E01",
+              "kind": "context",
+              "source_section": "포지션 상세 — FDE본부 소개",
+              "statement": "FDE본부는 산업 현장 데이터로 AI 문제를 정의하고 개발·현장 적용의 전체 머신러닝 과정을 수행하며 해결 경험을 자산·솔루션으로 전환하는 조직이다.",
+              "research_anchor": "wanted-369421-e01"
+            },
+            {
+              "id": "E02",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 문제 정의·Agent·모델 개선",
+              "statement": "데이터를 분석해 문제를 정의하고 산업 현장용 Agent를 연구·개발하며 RAG·파인튜닝으로 LLM 성능을 개선한다.",
+              "research_anchor": "wanted-369421-e02"
+            },
+            {
+              "id": "E03",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 산업 데이터·적용 체계",
+              "statement": "설비 로그·이미지·문서에 LLM/VLM을 적용한 분석·자동화 시스템을 개발하고 적용 사례를 늘리며 수행 효율 개선 체계를 만든다.",
+              "research_anchor": "wanted-369421-e03"
+            },
+            {
+              "id": "E04",
+              "kind": "required",
+              "source_section": "자격요건 — Python·실제 구현",
+              "statement": "Python으로 실제 문제를 해결하는 코드를 구현하고 여러 라이브러리·프레임워크를 활용한 문제 해결 경험을 요구한다.",
+              "research_anchor": "wanted-369421-e04"
+            },
+            {
+              "id": "E05",
+              "kind": "required",
+              "source_section": "자격요건 — AI 학습·협업",
+              "statement": "최신 AI·LLM 연구를 빠르게 이해해 서비스·시스템에 적용하고 동료와 문제 정의부터 결과 완성까지 긴밀하게 협업하는 역량을 요구한다.",
+              "research_anchor": "wanted-369421-e05"
+            },
+            {
+              "id": "E06",
+              "kind": "preferred",
+              "source_section": "우대사항",
+              "statement": "LLM/VLM 학습·평가, LLM·RAG 파이프라인 평가, 데이터 파이프라인·다양한 도메인 데이터, Agent 설계·개발 또는 구조 이해와 코드 리뷰 경험을 우대한다.",
+              "research_anchor": "wanted-369421-e06"
+            },
+            {
+              "id": "E07",
+              "kind": "context",
+              "source_section": "채용 전형 — 기타 안내 사항",
+              "statement": "최종 합격 후 최초 3개월은 서울에서 온보딩하고 이후 창원 오피스에서 근무할 예정이라고 명시한다.",
+              "research_anchor": "wanted-369421-e07"
+            }
+          ]
+        },
+        {
+          "profile_id": "wanted-225016",
+          "role_match": "explicit_fde",
+          "source": {
+            "origin": "web_listing",
+            "url": "https://www.wanted.co.kr/wd/225016",
+            "discovery_url": "https://www.wanted.co.kr/search?query=%EB%A7%88%ED%82%A4%EB%82%98%EB%9D%BD%EC%8A%A4&search_method=direct&tab=position",
+            "accessed_on": "2026-11-07",
+            "research_document": "research/mvp-jd-evidence.md",
+            "notes": []
+          },
+          "job": {
+            "company": "마키나락스",
+            "application_status": "검색 결과에 표시되며 마감일은 상시채용이고 지원하기 버튼이 표시됨.",
+            "title": "Forward Deployed Engineer - LLM",
+            "seniority": [
+              {
+                "section": "공고 상단",
+                "value": "경력 2-8년"
+              },
+              {
+                "section": "자격요건",
+                "value": "LLM 또는 VLM 관련 프로젝트 또는 연구 2년 이상"
+              }
+            ],
+            "location": [
+              {
+                "section": "공고 상단",
+                "value": "서울 서초구"
+              },
+              {
+                "section": "근무지역",
+                "value": "서울 서초구 강남대로 343, 12층"
+              }
+            ],
+            "discrepancies": []
+          },
+          "evidence": [
+            {
+              "id": "E01",
+              "kind": "context",
+              "source_section": "포지션 상세 — FDE본부 소개",
+              "statement": "FDE본부는 산업 현장 데이터로 AI 문제를 정의하고 개발·현장 적용의 전체 머신러닝 과정을 수행하며 해결 경험을 자산·솔루션으로 전환하는 조직이다.",
+              "research_anchor": "wanted-225016-e01"
+            },
+            {
+              "id": "E02",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 문제 정의·Agent·모델 개선",
+              "statement": "데이터를 분석해 문제를 정의하고 산업 현장용 Agent를 연구·개발하며 RAG·파인튜닝으로 LLM 성능을 개선한다.",
+              "research_anchor": "wanted-225016-e02"
+            },
+            {
+              "id": "E03",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 산업 데이터·적용 체계",
+              "statement": "설비 로그·이미지·문서 등 제조·산업 데이터에 LLM/VLM을 적용한 분석·자동화 시스템을 개발하고 실제 적용 사례와 수행 효율 개선 체계를 만든다.",
+              "research_anchor": "wanted-225016-e03"
+            },
+            {
+              "id": "E04",
+              "kind": "required",
+              "source_section": "자격요건 — LLM/VLM 경험·문제 해결",
+              "statement": "LLM 또는 VLM 프로젝트·연구 2년 이상, 모델 개발·실무 적용과 복잡한 문제를 구조화해 해결책을 주도적으로 실행한 경험을 요구한다.",
+              "research_anchor": "wanted-225016-e04"
+            },
+            {
+              "id": "E05",
+              "kind": "required",
+              "source_section": "자격요건 — Python·최신 기술 적용·협업",
+              "statement": "Python과 라이브러리·프레임워크로 문제를 구현·해결하고 최신 AI 기술을 시스템에 적용하며 동료와 문제 정의·결과 완성에 협업하는 역량을 요구한다.",
+              "research_anchor": "wanted-225016-e05"
+            },
+            {
+              "id": "E06",
+              "kind": "preferred",
+              "source_section": "우대사항 — 학습·평가·연동",
+              "statement": "LLM/VLM 학습·평가, 시스템 모니터링·평가 지표·품질 개선, API·백엔드·MLOps 연동 및 데이터 파이프라인 구축·운영 경험을 우대한다.",
+              "research_anchor": "wanted-225016-e06"
+            },
+            {
+              "id": "E07",
+              "kind": "preferred",
+              "source_section": "우대사항 — Agent·제품 운영·품질",
+              "statement": "여러 도메인 데이터, Agent 설계·개발 또는 높은 이해, 코드 리뷰와 실제 사용 가능한 LLM/VLM 제품의 개발·배포·운영 경험을 우대한다.",
+              "research_anchor": "wanted-225016-e07"
+            }
+          ]
+        },
+        {
+          "profile_id": "wanted-327404",
+          "role_match": "explicit_fde",
+          "source": {
+            "origin": "web_listing",
+            "url": "https://www.wanted.co.kr/wd/327404",
+            "discovery_url": "https://www.wanted.co.kr/search?query=%EB%A7%88%ED%82%A4%EB%82%98%EB%9D%BD%EC%8A%A4&search_method=direct&tab=position",
+            "accessed_on": "2026-11-07",
+            "research_document": "research/mvp-jd-evidence.md",
+            "notes": [
+              "자격요건의 첫 항목은 '년 이상의 ML/DS 경력'처럼 연차 숫자가 빠진 채 표시된다. 상단의 3년을 본문에 채워 넣지 않는다."
+            ]
+          },
+          "job": {
+            "company": "마키나락스",
+            "application_status": "검색 결과에 표시되며 마감일은 상시채용이고 지원하기 버튼이 표시됨.",
+            "title": "Forward Deployed Engineer - LLM Quantization",
+            "seniority": [
+              {
+                "section": "공고 상단",
+                "value": "경력 3년 이상"
+              },
+              {
+                "section": "자격요건",
+                "value": "년 이상의 ML/DS 경력 또는 그에 준하는 역량 (화면에 연차 숫자 누락)"
+              }
+            ],
+            "location": [
+              {
+                "section": "공고 상단",
+                "value": "서울 서초구"
+              },
+              {
+                "section": "근무지역",
+                "value": "서울 서초구 강남대로 343, 12층"
+              }
+            ],
+            "discrepancies": [
+              {
+                "field": "seniority",
+                "observations": [
+                  {
+                    "section": "공고 상단",
+                    "value": "경력 3년 이상"
+                  },
+                  {
+                    "section": "자격요건",
+                    "value": "년 이상의 ML/DS 경력 또는 그에 준하는 역량 (연차 숫자 누락)"
+                  }
+                ],
+                "handling": "preserve_without_resolution"
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E01",
+              "kind": "context",
+              "source_section": "포지션 상세 — FDE본부 소개",
+              "statement": "FDE본부는 산업 현장 데이터로 AI 문제를 정의하고 개발·현장 적용의 전체 머신러닝 과정을 수행하며 해결 경험을 자산·솔루션으로 전환하는 조직이다.",
+              "research_anchor": "wanted-327404-e01"
+            },
+            {
+              "id": "E02",
+              "kind": "responsibility",
+              "source_section": "주요업무 — On-device NPU",
+              "statement": "최신 LLM을 On-device NPU에 탑재하기 위한 모델 개발·변환·검증을 수행하고 다양한 모델 구조에 양자화를 적용한다.",
+              "research_anchor": "wanted-327404-e02"
+            },
+            {
+              "id": "E03",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 최적화 연구·정량 분석",
+              "statement": "새 모델 최적화 기법을 연구하고 딥러닝 프레임워크·도구로 성능을 정량 분석·개선하며 논문·특허 활동을 장려한다.",
+              "research_anchor": "wanted-327404-e03"
+            },
+            {
+              "id": "E04",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 협업·실험 공유",
+              "statement": "팀 안팎의 기술 공유·코드 리뷰와 실험 결과 토론을 수행한다.",
+              "research_anchor": "wanted-327404-e04"
+            },
+            {
+              "id": "E05",
+              "kind": "required",
+              "source_section": "자격요건 — ML/DS·모델·프레임워크",
+              "statement": "ML/DS 경력 또는 동등 역량, 딥러닝·LLM 이해와 개발·추론 프레임워크 경험을 요구하지만 본문의 연차 숫자는 누락되어 있다.",
+              "research_anchor": "wanted-327404-e05"
+            },
+            {
+              "id": "E06",
+              "kind": "required",
+              "source_section": "자격요건 — 양자화 적용",
+              "statement": "Post-Training Quantization 또는 Quantization-Aware Training 등 양자화 기술을 적용한 경험을 요구한다.",
+              "research_anchor": "wanted-327404-e06"
+            },
+            {
+              "id": "E07",
+              "kind": "preferred",
+              "source_section": "우대사항",
+              "statement": "생성형 AI 모델 최적화·양자화, On-device NPU 대상 모델·양자화 연구와 관련 주요 학회 논문 게재 경험을 우대한다.",
+              "research_anchor": "wanted-327404-e07"
+            }
+          ]
+        },
+        {
+          "profile_id": "wanted-335420",
+          "role_match": "explicit_fde",
+          "source": {
+            "origin": "web_listing",
+            "url": "https://www.wanted.co.kr/wd/335420",
+            "discovery_url": "https://www.wanted.co.kr/search?query=%EB%A7%88%ED%82%A4%EB%82%98%EB%9D%BD%EC%8A%A4&search_method=direct&tab=position",
+            "accessed_on": "2026-11-07",
+            "research_document": "research/mvp-jd-evidence.md",
+            "notes": []
+          },
+          "job": {
+            "company": "마키나락스",
+            "application_status": "검색 결과에 표시되며 마감일은 상시채용이고 지원하기 버튼이 표시됨.",
+            "title": "Forward Deployed Engineer - Vision",
+            "seniority": [
+              {
+                "section": "공고 상단",
+                "value": "경력 2년 이상"
+              },
+              {
+                "section": "자격요건",
+                "value": "컴퓨터 비전 또는 이미지 처리 프로젝트/연구 2년 이상"
+              }
+            ],
+            "location": [
+              {
+                "section": "공고 상단",
+                "value": "서울 서초구"
+              },
+              {
+                "section": "근무지역",
+                "value": "서울 서초구 강남대로 343, 12층"
+              }
+            ],
+            "discrepancies": []
+          },
+          "evidence": [
+            {
+              "id": "E01",
+              "kind": "context",
+              "source_section": "포지션 상세 — FDE본부 소개",
+              "statement": "FDE본부는 산업 현장 데이터로 AI 문제를 정의하고 개발·현장 적용의 전체 머신러닝 과정을 수행하며 해결 경험을 자산·솔루션으로 전환하는 조직이다.",
+              "research_anchor": "wanted-335420-e01"
+            },
+            {
+              "id": "E02",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 문제 정의·모델 연구",
+              "statement": "산업 이미지·비전 데이터를 분석해 결함 탐지 문제를 정의하고 분류·분할·이상탐지 모델을 연구·개발한다.",
+              "research_anchor": "wanted-335420-e02"
+            },
+            {
+              "id": "E03",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 데이터 품질·현장 적용",
+              "statement": "증강·전후처리로 불균형·노이즈를 해결하고 비전 모델의 산업 현장 적용 사례와 전체 수행 효율을 개선한다.",
+              "research_anchor": "wanted-335420-e03"
+            },
+            {
+              "id": "E04",
+              "kind": "required",
+              "source_section": "자격요건 — 비전 경력·문제 적용",
+              "statement": "비전·이미지 처리 프로젝트나 연구 2년 이상, 최신 논문을 실제 문제에 구현한 역량과 적은 데이터·불균형 환경에서 이상탐지 등으로 문제를 해결한 경험을 요구한다.",
+              "research_anchor": "wanted-335420-e04"
+            },
+            {
+              "id": "E05",
+              "kind": "required",
+              "source_section": "자격요건 — 분류·Python·딥러닝",
+              "statement": "이미지 분류 모델 개발·성능 개선 경험과 Python·딥러닝 프레임워크 숙련도, 주도적 문제 해결 역량을 요구한다.",
+              "research_anchor": "wanted-335420-e05"
+            },
+            {
+              "id": "E06",
+              "kind": "preferred",
+              "source_section": "우대사항",
+              "statement": "제조·부품·철강 이미지, 모델 경량화·양자화·MLOps·서빙, 결함 탐지·품질 검사 프로젝트와 비전 동향 이해·코드 리뷰 협업 경험을 우대한다.",
+              "research_anchor": "wanted-335420-e06"
+            },
+            {
+              "id": "E07",
+              "kind": "preferred",
+              "source_section": "공고 상단 — 기타사항 / 우대 언어",
+              "statement": "공고 상단에 외국어 능통자 우대와 영어 우대가 표시된다.",
+              "research_anchor": "wanted-335420-e07"
+            }
+          ]
+        },
+        {
+          "profile_id": "wanted-369427",
+          "role_match": "explicit_fde",
+          "source": {
+            "origin": "web_listing",
+            "url": "https://www.wanted.co.kr/wd/369427",
+            "discovery_url": "https://www.wanted.co.kr/search?query=%EB%A7%88%ED%82%A4%EB%82%98%EB%9D%BD%EC%8A%A4&search_method=direct&tab=position",
+            "accessed_on": "2026-11-07",
+            "research_document": "research/mvp-jd-evidence.md",
+            "notes": [
+              "이 Lead 공고는 유관 엔지니어링 10년·조직 운영·ML 기술 리딩·코드/설계 검토를 요구하는 기술 리더다.",
+              "일반 LLM 창원 공고 369421의 '최초 3개월 서울 온보딩' 기간을 이 Lead 공고에 적용하지 않는다. 이 공고는 서울 온보딩이 포함될 수 있다고만 명시한다."
+            ]
+          },
+          "job": {
+            "company": "마키나락스",
+            "application_status": "검색 결과에 표시되며 마감일은 상시채용이고 지원하기 버튼이 표시됨.",
+            "title": "Forward Deployed Engineer Lead (창원)",
+            "seniority": [
+              {
+                "section": "공고 상단",
+                "value": "경력 10년 이상"
+              },
+              {
+                "section": "자격요건",
+                "value": "AI/ML·데이터·소프트웨어 엔지니어링 유관 분야 경력 10년 이상"
+              }
+            ],
+            "location": [
+              {
+                "section": "공고 제목",
+                "value": "창원"
+              },
+              {
+                "section": "공고 상단",
+                "value": "서울 서초구"
+              },
+              {
+                "section": "근무지역",
+                "value": "서울 서초구 강남대로 343, 12층"
+              },
+              {
+                "section": "채용 전형 — 기타 안내 사항",
+                "value": "초기 온보딩 서울 근무 포함 가능; 온보딩 완료 후 창원 오피스; 영남권 고객 출장·현장 근무 가능"
+              }
+            ],
+            "discrepancies": [
+              {
+                "field": "location",
+                "observations": [
+                  {
+                    "section": "공고 제목",
+                    "value": "창원"
+                  },
+                  {
+                    "section": "공고 상단 / 근무지역",
+                    "value": "서울 서초구 / 서울 서초구 강남대로 343, 12층"
+                  },
+                  {
+                    "section": "채용 전형 — 기타 안내 사항",
+                    "value": "서울 온보딩 포함 가능, 완료 후 창원 오피스 근무"
+                  }
+                ],
+                "handling": "preserve_without_resolution"
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E01",
+              "kind": "context",
+              "source_section": "포지션 상세 — 창원 AI Engineering Team 소개",
+              "statement": "영남권 제조 고객의 실제 데이터로 AI 과제를 발굴해 PoC·시스템 구축·현장 배포·운영을 수행하며 창원 거점의 AI 엔지니어링 조직을 구축·성장시키는 기술 리더 역할이다.",
+              "research_anchor": "wanted-369427-e01"
+            },
+            {
+              "id": "E02",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 조직 구축·전 과정 리딩",
+              "statement": "창원 조직·업무 체계를 구축하고 고객 요구를 실행 가능한 AI/ML 문제로 구체화해 제안·설계·개발·검증·배포·안정화의 전체 SI 과정을 이끈다.",
+              "research_anchor": "wanted-369427-e02"
+            },
+            {
+              "id": "E03",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 재사용 자산",
+              "statement": "프로젝트의 반복 문제·해결 방식을 표준화해 재사용 가능한 기술 자산으로 발전시킨다.",
+              "research_anchor": "wanted-369427-e03"
+            },
+            {
+              "id": "E04",
+              "kind": "required",
+              "source_section": "자격요건 — 경력·조직·ML 리딩",
+              "statement": "유관 AI/ML·데이터·소프트웨어 경력 10년 이상, 조직 구성·운영·성과·성장 관리와 머신러닝 프로젝트 직접 수행 또는 기술 리딩 경험을 요구한다.",
+              "research_anchor": "wanted-369427-e04"
+            },
+            {
+              "id": "E05",
+              "kind": "required",
+              "source_section": "자격요건 — 아키텍처·리스크·기술 소통",
+              "statement": "고객 사업 요구를 AI 문제·시스템 구조로 전환하고 일정·범위·품질·인력·기술 리스크를 관리하며 고객·개발조직의 의사결정을 이끌 역량을 요구한다.",
+              "research_anchor": "wanted-369427-e05"
+            },
+            {
+              "id": "E06",
+              "kind": "required",
+              "source_section": "자격요건 — Python 검토·현장 대응",
+              "statement": "Python 데이터 분석·머신러닝 환경을 이해해 코드·시스템 설계를 검토하고 출장·외근·고객 현장 업무에 유연하게 대응할 수 있어야 한다.",
+              "research_anchor": "wanted-369427-e06"
+            },
+            {
+              "id": "E07",
+              "kind": "preferred",
+              "source_section": "우대사항 — 산업 AI·MLOps·시스템 연계",
+              "statement": "제조 AI·예지보전·공정 최적화·머신비전, 산업용 LLM/VLM·RAG·Agent, MLOps·온프렘·프라이빗 클라우드와 MES·ERP 등 제조 시스템 연계 경험을 우대한다.",
+              "research_anchor": "wanted-369427-e07"
+            },
+            {
+              "id": "E08",
+              "kind": "preferred",
+              "source_section": "우대사항 — 거점 구축·제안·표준화",
+              "statement": "신규·지역 조직을 초기부터 성장시킨 경험과 기술 제안·발표·Pre-sales, 프로젝트를 표준 프로세스·공통 모듈·제품 기능으로 자산화한 경험을 우대한다.",
+              "research_anchor": "wanted-369427-e08"
+            },
+            {
+              "id": "E09",
+              "kind": "context",
+              "source_section": "채용 전형 — 기타 안내 사항",
+              "statement": "초기 온보딩에 서울 근무가 포함될 수 있으나 완료 후 창원 오피스에서 근무하며 영남권 고객 출장·외근·일정 기간 현장 근무가 발생할 수 있다고 안내한다.",
+              "research_anchor": "wanted-369427-e09"
+            }
+          ]
+        },
+        {
+          "profile_id": "wanted-396814",
+          "role_match": "explicit_fde",
+          "source": {
+            "origin": "web_listing",
+            "url": "https://www.wanted.co.kr/wd/396814",
+            "discovery_url": "https://www.wanted.co.kr/search?query=%EB%A7%88%ED%82%A4%EB%82%98%EB%9D%BD%EC%8A%A4&search_method=direct&tab=position",
+            "accessed_on": "2026-11-07",
+            "research_document": "research/mvp-jd-evidence.md",
+            "notes": [
+              "상단은 신입 이상이며 자격요건은 ML 프로젝트·실험 경험을 요구한다. 본문에 없는 최소 실무 연차를 추가하지 않는다.",
+              "최적화·MPC·시뮬레이터·산업 도메인 경험은 우대사항이다."
+            ]
+          },
+          "job": {
+            "company": "마키나락스",
+            "application_status": "검색 결과에 표시되며 마감일은 상시채용이고 지원하기 버튼이 표시됨.",
+            "title": "Forward Deployed Engineer - ML",
+            "seniority": [
+              {
+                "section": "공고 상단",
+                "value": "신입 이상"
+              },
+              {
+                "section": "자격요건",
+                "value": "별도의 연차 숫자는 확인되지 않음; ML 프로젝트 주요 과정 주도 경험 요구"
+              }
+            ],
+            "location": [
+              {
+                "section": "공고 상단",
+                "value": "서울 서초구"
+              },
+              {
+                "section": "근무지역",
+                "value": "서울 서초구 강남대로 343, 12층"
+              }
+            ],
+            "discrepancies": []
+          },
+          "evidence": [
+            {
+              "id": "E01",
+              "kind": "context",
+              "source_section": "포지션 상세 — Physical Intelligence 팀 소개",
+              "statement": "FDE본부 Physical Intelligence 팀은 제조·에너지의 산업 데이터와 ML·최적화로 시스템 운영·의사결정을 개선하며 고객·도메인 전문가와 문제 정의부터 모델 검증까지 이끈다.",
+              "research_anchor": "wanted-396814-e01"
+            },
+            {
+              "id": "E02",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 고객 문제·시계열 모델",
+              "statement": "산업 현장 데이터를 분석하고 고객 요구를 ML 문제로 정의하며 시계열·다변량 센서 기반 예측·이상탐지·Dynamics Modeling 모델을 설계·개발한다.",
+              "research_anchor": "wanted-396814-e02"
+            },
+            {
+              "id": "E03",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 실험·운영 개선·제안",
+              "statement": "문제와 데이터에 맞는 모델·학습 전략을 체계적으로 실험·검증하고 ML·최적화로 운영을 개선하며 고객·전문가에게 기술적 해결 방향을 제안한다.",
+              "research_anchor": "wanted-396814-e03"
+            },
+            {
+              "id": "E04",
+              "kind": "required",
+              "source_section": "자격요건 — ML 기초·Python·시계열",
+              "statement": "ML·딥러닝 핵심 개념과 주요 알고리즘 이해, Python·PyTorch 모델 개발·실험 및 시계열 데이터 분석·모델링 경험을 요구한다.",
+              "research_anchor": "wanted-396814-e04"
+            },
+            {
+              "id": "E05",
+              "kind": "required",
+              "source_section": "자격요건 — 모델 설계·정량 평가",
+              "statement": "데이터와 모델 동작에 맞는 접근법을 설계하고 가설·실험·정량 평가로 성능을 분석·개선하며 ML 프로젝트의 주요 과정을 주도한 경험을 요구한다.",
+              "research_anchor": "wanted-396814-e05"
+            },
+            {
+              "id": "E06",
+              "kind": "required",
+              "source_section": "자격요건 — 불확실한 요구·협업",
+              "statement": "불확실한 요구를 기술 문제로 구체화하고 다양한 이해관계자와 협업해 해결하는 역량을 요구한다.",
+              "research_anchor": "wanted-396814-e06"
+            },
+            {
+              "id": "E07",
+              "kind": "preferred",
+              "source_section": "우대사항",
+              "statement": "강화학습·수학적 최적화·MPC, Dynamics Modeling·System Identification·시뮬레이터, 산업 시스템 데이터·모델 경험과 기술 의사결정·고객 또는 도메인 전문가 협업 경험을 우대한다.",
+              "research_anchor": "wanted-396814-e07"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "company_id": "sionic-ai",
+      "requested_name": "사이오닉에이아이",
+      "observed_name": "사이오닉에이아이",
+      "search_url": "https://www.wanted.co.kr/search?query=%EC%82%AC%EC%9D%B4%EC%98%A4%EB%8B%89%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&search_method=direct&tab=position",
+      "search_status": "confirmed_fde",
+      "note": "요청한 정확한 검색에서 7개 포지션을 모두 확인했고 명시 FDE 제목 1개를 선정했다. 다른 개발·영업 직무는 제외했다. 선정 공고는 상시 인재풀이라는 제한을 유지한다.",
+      "jobs": [
+        {
+          "profile_id": "wanted-394288",
+          "role_match": "explicit_fde",
+          "source": {
+            "origin": "web_listing",
+            "url": "https://www.wanted.co.kr/wd/394288",
+            "discovery_url": "https://www.wanted.co.kr/search?query=%EC%82%AC%EC%9D%B4%EC%98%A4%EB%8B%89%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&search_method=direct&tab=position",
+            "accessed_on": "2026-11-07",
+            "research_document": "research/mvp-jd-evidence.md",
+            "notes": [
+              "공고 제목과 주요업무에서 FDE 엔지니어 역할을 명시한다.",
+              "상시 인재풀 공고이므로 즉시 채용 중인 확정 공석으로 해석하지 않는다.",
+              "독립된 우대사항 섹션은 확인되지 않았다. 상단의 일본어·외국어 우대 표시는 별도로 보존한다."
+            ]
+          },
+          "job": {
+            "company": "사이오닉에이아이",
+            "title": "Forward Deployed Engineer(FDE) 상시 인재풀",
+            "seniority": [
+              {
+                "section": "공고 상단",
+                "value": "경력 1-3년"
+              },
+              {
+                "section": "채용 전형 — 등록 이후 절차",
+                "value": "구체적인 역할과 자격요건은 포지션 제안 시 안내"
+              }
+            ],
+            "location": [
+              {
+                "section": "공고 상단",
+                "value": "서울 강남구"
+              },
+              {
+                "section": "근무지역",
+                "value": "서울 강남구 남부순환로359길 29, 사이오닉에이아이"
+              }
+            ],
+            "application_status": "검색 결과에 표시됨. 마감일 상시채용·지원하기 버튼이 표시되나, 본문은 향후 수요에 따른 인재풀 등록임을 명시한다.",
+            "discrepancies": []
+          },
+          "evidence": [
+            {
+              "id": "E01",
+              "kind": "context",
+              "source_section": "포지션 상세 — 인재풀 운영 안내",
+              "statement": "현재 공고는 즉시 충원하는 확정 포지션이 아니라 FDE 상시 인재풀 등록이며, 채용 수요와 적합한 포지션이 생기면 개별 연락한다고 안내한다.",
+              "research_anchor": "wanted-394288-e01"
+            },
+            {
+              "id": "E02",
+              "kind": "context",
+              "source_section": "주요업무 — Sionic AI와 FDE 소개",
+              "statement": "기업의 AI 활용 과제를 찾고 제품·기술로 AI 전환을 지원하며, 국내와 일본·글로벌 고객 프로젝트 참여 기회를 소개한다.",
+              "research_anchor": "wanted-394288-e02"
+            },
+            {
+              "id": "E03",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 고객 문제 정의",
+              "statement": "고객의 업무 흐름·데이터·제약을 파악해 해결할 문제를 정의한다.",
+              "research_anchor": "wanted-394288-e03"
+            },
+            {
+              "id": "E04",
+              "kind": "responsibility",
+              "source_section": "주요업무 — STORM 기반 구현·설치·연동",
+              "statement": "STORM을 기반으로 고객 환경에 맞는 해결책을 설계·구현하고 설치·시스템 연동의 문제를 해결한다.",
+              "research_anchor": "wanted-394288-e04"
+            },
+            {
+              "id": "E05",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 제품 개선",
+              "statement": "현장의 반복 문제를 제품팀에 공유해 제품 개선으로 연결한다.",
+              "research_anchor": "wanted-394288-e05"
+            },
+            {
+              "id": "E06",
+              "kind": "required",
+              "source_section": "자격요건 — 문제 정의·학습·직접 해결",
+              "statement": "모호한 상황에서 문제를 정의하고 실행하며, 새 기술과 고객 사업을 빠르게 배우고 소프트웨어·시스템 이해를 바탕으로 직접 해결하는 역량을 요구한다.",
+              "research_anchor": "wanted-394288-e06"
+            },
+            {
+              "id": "E07",
+              "kind": "required",
+              "source_section": "자격요건 — 소통·결과 책임",
+              "statement": "고객·동료의 의견을 경청하고 판단을 적극적으로 공유하며, 맡은 일의 이유와 최종 결과를 책임지는 태도를 요구한다.",
+              "research_anchor": "wanted-394288-e07"
+            },
+            {
+              "id": "E08",
+              "kind": "context",
+              "source_section": "채용 전형 — 등록 이후 절차",
+              "statement": "인재풀 등록은 인터뷰·채용을 보장하지 않으며 구체적인 역할·요건·절차는 포지션 제안 시 안내한다고 명시한다.",
+              "research_anchor": "wanted-394288-e08"
+            },
+            {
+              "id": "E09",
+              "kind": "preferred",
+              "source_section": "공고 상단 — 기타사항 / 우대 언어",
+              "statement": "공고 상단에 외국어 능통자 우대와 일본어 우대가 표시된다.",
+              "research_anchor": "wanted-394288-e09"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "company_id": "vessl-ai",
+      "requested_name": "베슬에이아이",
+      "observed_name": "베슬에이아이(VESSL AI)",
+      "search_url": "https://www.wanted.co.kr/search?query=%EB%B2%A0%EC%8A%AC%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&search_method=direct&tab=position",
+      "search_status": "confirmed_fde",
+      "note": "요청한 정확한 검색에서 18개 포지션을 끝까지 확인하고 제목에 FDE를 명시한 Senior·Junior 2개를 모두 선정했다. 원티드 회사 20417의 표시명은 베슬에이아이(VESSL AI)이며 Technical Account Manager·SRE·다른 인프라 직무와 임의로 통합하지 않는다.",
+      "jobs": [
+        {
+          "profile_id": "wanted-388715",
+          "role_match": "explicit_fde",
+          "source": {
+            "origin": "web_listing",
+            "url": "https://www.wanted.co.kr/wd/388715",
+            "discovery_url": "https://www.wanted.co.kr/search?query=%EB%B2%A0%EC%8A%AC%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&search_method=direct&tab=position",
+            "accessed_on": "2026-11-07",
+            "research_document": "research/mvp-jd-evidence.md",
+            "notes": [
+              "Senior와 Junior는 별도 공고이며 같은 회사라는 이유로 합치지 않는다.",
+              "상단 지역 서울 서초구와 상세 주소 서울 강남구가 달라 원래 위치의 표시를 보존한다."
+            ]
+          },
+          "job": {
+            "company": "베슬에이아이(VESSL AI)",
+            "title": "Forward Deployed Engineer(Senior)",
+            "seniority": [
+              {
+                "section": "공고 상단",
+                "value": "경력 5년 이상"
+              },
+              {
+                "section": "자격요건",
+                "value": "고객 대면 기술 실무 5년 이상, 그중 AI/HPC 인프라 TAM/Solutions Architect 2년 이상"
+              }
+            ],
+            "location": [
+              {
+                "section": "공고 상단",
+                "value": "서울 서초구"
+              },
+              {
+                "section": "근무지역",
+                "value": "서울 강남구 테헤란로5길 7, 13층"
+              }
+            ],
+            "application_status": "검색 결과에 표시되며 마감일은 상시채용이고 지원하기 버튼이 표시됨.",
+            "discrepancies": [
+              {
+                "field": "location",
+                "observations": [
+                  {
+                    "section": "공고 상단",
+                    "value": "서울 서초구"
+                  },
+                  {
+                    "section": "근무지역",
+                    "value": "서울 강남구 테헤란로5길 7, 13층"
+                  }
+                ],
+                "handling": "preserve_without_resolution"
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E01",
+              "kind": "context",
+              "source_section": "주요업무 — About the role",
+              "statement": "전략 고객을 직접 맡는 동시에 FDE팀을 이끌어 D2E 구조를 조직 수준으로 확장하고 고객 경험을 재사용 가능한 자산과 GPU·서비스 결합 제안으로 발전시키는 Senior 역할이다.",
+              "research_anchor": "wanted-388715-e01"
+            },
+            {
+              "id": "E02",
+              "kind": "responsibility",
+              "source_section": "주요업무 — FDE 팀 리드·전략 어카운트",
+              "statement": "팀 채용·온보딩·성장·계정 배정·지원 부담을 조율하고 전략 고객의 PoC 지표부터 클러스터 인도·성능 벤치마킹·워크로드 최적화와 고객 보고까지 이끈다.",
+              "research_anchor": "wanted-388715-e02"
+            },
+            {
+              "id": "E03",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 이슈 라이프사이클과 RCA",
+              "statement": "플랫폼·고객 환경·하드웨어 중 장애 원인을 판정하고 에스컬레이션·RCA·RMA 판단·고객 소통과 SRE의 교체 실행 조율을 책임진다.",
+              "research_anchor": "wanted-388715-e03"
+            },
+            {
+              "id": "E04",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 자산 구축·자동화 로드맵",
+              "statement": "대응 패턴을 플레이북·진단 도구·AI 에이전트로 전환하고 검증 워크로드 솔루션 배포·자동화 우선순위·제품 개선을 이끌며 효율과 자산·제품 반영 지표를 관리한다.",
+              "research_anchor": "wanted-388715-e04"
+            },
+            {
+              "id": "E05",
+              "kind": "required",
+              "source_section": "자격요건 — 학력·고객 경력·리더십",
+              "statement": "관련 학사 또는 동등 경험, 고객 대면 기술 실무 5년 이상과 그중 AI/HPC TAM·Solutions Architect 2년 이상, 임원급 고객 소통 및 팀 리딩·멘토링 경험을 요구한다.",
+              "research_anchor": "wanted-388715-e05"
+            },
+            {
+              "id": "E06",
+              "kind": "required",
+              "source_section": "자격요건 — GPU·워크로드·Linux",
+              "statement": "GPU 클러스터 상태·결함·RMA 진단, 분산 학습·추론의 통신·스토리지·엔진 병목 해소와 Linux 로그 기반 트러블슈팅·RCA 작성 경험을 요구한다.",
+              "research_anchor": "wanted-388715-e06"
+            },
+            {
+              "id": "E07",
+              "kind": "required",
+              "source_section": "자격요건 — 프로덕션 코드·자산화",
+              "statement": "Python·Go 등 프로덕션 코드를 작성·운영하고 반복 고객 대응을 플레이북·진단 도구·솔루션 자료로 전환한 경험을 요구한다.",
+              "research_anchor": "wanted-388715-e07"
+            },
+            {
+              "id": "E08",
+              "kind": "preferred",
+              "source_section": "우대사항",
+              "statement": "MSP·전담 계정 지원, 진단·관측 도구 정착, 고속 네트워크·병렬 파일시스템, AI 자동화 효과 정량화, 추론 엔진·분산 학습·post-training 최적화와 영역을 넘는 직접 문제 해결을 우대한다.",
+              "research_anchor": "wanted-388715-e08"
+            },
+            {
+              "id": "E09",
+              "kind": "preferred",
+              "source_section": "공고 상단 — 기타사항 / 우대 언어",
+              "statement": "공고 상단에 외국어 능통자 우대와 영어 우대가 표시된다.",
+              "research_anchor": "wanted-388715-e09"
+            }
+          ]
+        },
+        {
+          "profile_id": "wanted-388716",
+          "role_match": "explicit_fde",
+          "source": {
+            "origin": "web_listing",
+            "url": "https://www.wanted.co.kr/wd/388716",
+            "discovery_url": "https://www.wanted.co.kr/search?query=%EB%B2%A0%EC%8A%AC%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&search_method=direct&tab=position",
+            "accessed_on": "2026-11-07",
+            "research_document": "research/mvp-jd-evidence.md",
+            "notes": [
+              "Senior와 Junior는 별도 공고이며 같은 회사라는 이유로 합치지 않는다.",
+              "상단 지역 서울 서초구와 상세 주소 서울 강남구가 달라 원래 위치의 표시를 보존한다.",
+              "상단 경력 1-5년과 본문 고객 대면 기술 실무 2년 이상을 하나로 정정하지 않는다."
+            ]
+          },
+          "job": {
+            "company": "베슬에이아이(VESSL AI)",
+            "title": "Forward Deployed Engineer (Junior)",
+            "seniority": [
+              {
+                "section": "공고 상단",
+                "value": "경력 1-5년"
+              },
+              {
+                "section": "자격요건",
+                "value": "2년 이상의 고객 대면 기술 실무 경험"
+              }
+            ],
+            "location": [
+              {
+                "section": "공고 상단",
+                "value": "서울 서초구"
+              },
+              {
+                "section": "근무지역",
+                "value": "서울 강남구 테헤란로5길 7, 13층"
+              }
+            ],
+            "application_status": "검색 결과에 표시되며 마감일은 상시채용이고 지원하기 버튼이 표시됨.",
+            "discrepancies": [
+              {
+                "field": "seniority",
+                "observations": [
+                  {
+                    "section": "공고 상단",
+                    "value": "경력 1-5년"
+                  },
+                  {
+                    "section": "자격요건",
+                    "value": "2년 이상의 고객 대면 기술 실무 경험"
+                  }
+                ],
+                "handling": "preserve_without_resolution"
+              },
+              {
+                "field": "location",
+                "observations": [
+                  {
+                    "section": "공고 상단",
+                    "value": "서울 서초구"
+                  },
+                  {
+                    "section": "근무지역",
+                    "value": "서울 강남구 테헤란로5길 7, 13층"
+                  }
+                ],
+                "handling": "preserve_without_resolution"
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E01",
+              "kind": "context",
+              "source_section": "주요업무 — About the role",
+              "statement": "GPU Cloud의 기술 검증·온보딩·운영·지속 사용을 같은 조직이 담당하는 D2E 구조에서 고객 인프라와 AI 워크로드 양쪽을 다루는 FDE 역할이다.",
+              "research_anchor": "wanted-388716-e01"
+            },
+            {
+              "id": "E02",
+              "kind": "responsibility",
+              "source_section": "주요업무 — PoC·온보딩·로테이션",
+              "statement": "전략 신규 고객의 성공 지표·PoC를 설계·실행하고 온보딩·워크로드 마이그레이션을 지원하며 기술 지원 로테이션에 참여한다.",
+              "research_anchor": "wanted-388716-e02"
+            },
+            {
+              "id": "E03",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 진단 도구·솔루션 자산",
+              "statement": "반복 이슈와 RCA 대응을 플레이북·솔루션으로 공통화하고 AI Agent 자동화 구현에 참여하며 자주 쓰는 워크로드를 검증한 솔루션으로 제작·배포한다.",
+              "research_anchor": "wanted-388716-e03"
+            },
+            {
+              "id": "E04",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 최적화·플랫폼 개선",
+              "statement": "고객 학습·추론 워크로드의 효율을 개선해 GPU와 엔지니어링을 결합한 제안으로 발전시키고 기술 이슈 해결 과정에서 제품 조직과 플랫폼을 개선한다.",
+              "research_anchor": "wanted-388716-e04"
+            },
+            {
+              "id": "E05",
+              "kind": "required",
+              "source_section": "자격요건 — 학력·고객 경험·소통",
+              "statement": "관련 학사 또는 동등 실무 경험, 고객 대면 기술 실무 2년 이상과 복잡한 기술을 설명해 고객 의사결정을 돕는 소통 역량을 요구한다.",
+              "research_anchor": "wanted-388716-e05"
+            },
+            {
+              "id": "E06",
+              "kind": "required",
+              "source_section": "자격요건 — Linux·코드·AI 워크로드",
+              "statement": "Linux 로그·시스템 상태를 통한 문제 진단, Python·Go 등 프로덕션 코드 경험과 AI 학습·추론 워크로드의 기본 이해를 요구한다.",
+              "research_anchor": "wanted-388716-e06"
+            },
+            {
+              "id": "E07",
+              "kind": "preferred",
+              "source_section": "우대사항 — 자동화·성능·인프라",
+              "statement": "고객 기술 문제의 끝까지 해결, AI 도구 자동화 효과 정량화, 추론 엔진 튜닝, 고성능 네트워크·병렬 파일시스템 운영과 분산 학습·post-training 효율 개선 경험을 우대한다.",
+              "research_anchor": "wanted-388716-e07"
+            },
+            {
+              "id": "E08",
+              "kind": "preferred",
+              "source_section": "우대사항 — 경계 확장·자기 주도 탐구",
+              "statement": "필요하면 소프트웨어·인프라·제품 영역까지 직접 작업하고 답이 없는 문제를 스스로 끝까지 탐구하는 태도를 우대한다.",
+              "research_anchor": "wanted-388716-e08"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "company_id": "genon",
+      "requested_name": "제논",
+      "observed_name": "제논",
+      "search_url": "https://www.wanted.co.kr/search?query=%EC%A0%9C%EB%85%BC&search_method=direct&tab=position",
+      "search_status": "confirmed_fde",
+      "note": "요청한 정확한 검색에서 14개 포지션을 모두 확인했으며 명시 FDE 제목 1개를 선정했다. 회사 탭에는 7개 관련 결과가 표시됐으나 본 공고 상단 회사 제논(원티드 company 2091)을 기준으로 삼았다. 다른 AI 연구·QA·PM 역할은 이 명시 엔지니어 공고와 구분해 제외했다.",
+      "jobs": [
+        {
+          "profile_id": "wanted-289537",
+          "role_match": "explicit_fde",
+          "source": {
+            "origin": "web_listing",
+            "url": "https://www.wanted.co.kr/wd/289537",
+            "discovery_url": "https://www.wanted.co.kr/search?query=%EC%A0%9C%EB%85%BC&search_method=direct&tab=position",
+            "accessed_on": "2026-11-07",
+            "research_document": "research/mvp-jd-evidence.md",
+            "notes": [
+              "직함 풀스택_FDE(Forward Deployed Engineer)를 그대로 유지한다.",
+              "생성형 AI 서비스 경험·컨테이너·폐쇄망 등은 우대사항이며 필수로 승격하지 않는다."
+            ]
+          },
+          "job": {
+            "company": "제논",
+            "title": "풀스택_FDE(Forward Deployed Engineer)",
+            "seniority": [
+              {
+                "section": "공고 상단",
+                "value": "경력 5-10년"
+              },
+              {
+                "section": "자격요건",
+                "value": "해당 분야 경력 5년 이상"
+              }
+            ],
+            "location": [
+              {
+                "section": "공고 상단",
+                "value": "서울 강남구"
+              },
+              {
+                "section": "근무지역",
+                "value": "서울특별시 강남구 남부순환로 2621 플래그원 13층"
+              }
+            ],
+            "application_status": "검색 결과에 표시되며 마감일은 상시채용이고 지원하기 버튼이 표시됨.",
+            "discrepancies": []
+          },
+          "evidence": [
+            {
+              "id": "E01",
+              "kind": "context",
+              "source_section": "포지션 상세",
+              "statement": "생성형 AI 기반 B2B 솔루션 회사로서 AI 전략·모델 개발·시스템 구축과 사용자 환경 적용을 아우르는 서비스를 소개한다.",
+              "research_anchor": "wanted-289537-e01"
+            },
+            {
+              "id": "E02",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 백엔드·프론트엔드",
+              "statement": "AI 서비스의 백엔드를 개발·운영하고 React SPA를 유지보수·커스터마이징한다.",
+              "research_anchor": "wanted-289537-e02"
+            },
+            {
+              "id": "E03",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 연동·고객사 사이트·품질",
+              "statement": "외부 API·서비스 연동과 고객사 사이트 형상 유지보수를 수행하고 테스트·코드 리뷰로 품질을 관리한다.",
+              "research_anchor": "wanted-289537-e03"
+            },
+            {
+              "id": "E04",
+              "kind": "required",
+              "source_section": "자격요건 — 학력·경력·CS",
+              "statement": "컴퓨터공학 또는 관련 전공 학사 이상, 해당 분야 경력 5년 이상과 자료구조·알고리즘·네트워크 등 CS 기초를 요구한다.",
+              "research_anchor": "wanted-289537-e04"
+            },
+            {
+              "id": "E05",
+              "kind": "required",
+              "source_section": "자격요건 — Python 서버·동시성·데이터",
+              "statement": "Python 서버 프레임워크 활용, 비동기·동시성 처리, RDBMS 또는 NoSQL 경험을 요구하며 FastAPI·Flask·Django와 MariaDB·PostgreSQL을 예시로 든다.",
+              "research_anchor": "wanted-289537-e05"
+            },
+            {
+              "id": "E06",
+              "kind": "required",
+              "source_section": "자격요건 — React SPA",
+              "statement": "React SPA 프로젝트 개발 경험을 요구하되 신규 UI 개발보다 유지보수 수준이라고 범위를 설명한다.",
+              "research_anchor": "wanted-289537-e06"
+            },
+            {
+              "id": "E07",
+              "kind": "preferred",
+              "source_section": "우대사항 — LLM·생성형 AI",
+              "statement": "LLM에 대한 관심 또는 새 분야에 열린 태도와 생성형 AI 서비스 개발 경험을 우대한다.",
+              "research_anchor": "wanted-289537-e07"
+            },
+            {
+              "id": "E08",
+              "kind": "preferred",
+              "source_section": "우대사항 — 인프라·구조·최적화",
+              "statement": "컨테이너·ORM·마이크로서비스, Linux·폐쇄망 개발, 외부 오픈소스·서비스 연동과 성능 최적화·프로파일링 경험을 우대한다.",
+              "research_anchor": "wanted-289537-e08"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "company_id": "lawcompany",
+      "requested_name": "로앤컴퍼니",
+      "observed_name": "로앤컴퍼니(lawtalk)",
+      "search_url": "https://www.wanted.co.kr/search?query=%EB%A1%9C%EC%95%A4%EC%BB%B4%ED%8D%BC%EB%8B%88&search_method=direct&tab=position",
+      "search_status": "confirmed_fde",
+      "note": "요청한 정확한 검색의 9개 포지션에서 FDE팀 직함 2개를 확인했다. Full Stack Engineer는 고객용 직접 구현·통합 및 배포·운영 책임 근거가 있어 explicit_fde로 선정했다. Project Manager(팀장)는 관리 역할이므로 adjacent로 별도 보존하며 초기 엔지니어 면접 대상과 구분한다. 다른 영업·CX·제품 개발 직무는 제외했다.",
+      "jobs": [
+        {
+          "profile_id": "wanted-393805",
+          "role_match": "explicit_fde",
+          "source": {
+            "origin": "web_listing",
+            "url": "https://www.wanted.co.kr/wd/393805",
+            "discovery_url": "https://www.wanted.co.kr/search?query=%EB%A1%9C%EC%95%A4%EC%BB%B4%ED%8D%BC%EB%8B%88&search_method=direct&tab=position",
+            "accessed_on": "2026-11-07",
+            "research_document": "research/mvp-jd-evidence.md",
+            "notes": [
+              "제목의 FDE팀 소속에 더해 포지션 소개와 주요업무에서 고객 문제 직접 청취·UI/API 구현·고객 시스템 통합을 명시하고, 자격요건은 배포·운영까지 완수한 경험을 요구한다.",
+              "상단 경력 3-8년과 본문 웹 서비스 개발 5년 이상은 원래 위치대로 보존한다.",
+              "개발 환경의 Kubernetes·AWS 등과 우대사항의 경험을 필수 요건으로 승격하지 않는다."
+            ]
+          },
+          "job": {
+            "company": "로앤컴퍼니(lawtalk)",
+            "title": "FDE팀 Full Stack Engineer",
+            "seniority": [
+              {
+                "section": "공고 상단",
+                "value": "경력 3-8년"
+              },
+              {
+                "section": "자격요건",
+                "value": "웹 서비스 개발 경력 5년 이상"
+              }
+            ],
+            "location": [
+              {
+                "section": "공고 상단",
+                "value": "서울 서초구"
+              },
+              {
+                "section": "근무지역",
+                "value": "서울 서초구 법원로4길 11-6, 로앤컴퍼니빌딩"
+              }
+            ],
+            "application_status": "검색 결과에 표시되며 마감일은 상시채용이고 지원하기 버튼이 표시됨.",
+            "discrepancies": [
+              {
+                "field": "seniority",
+                "observations": [
+                  {
+                    "section": "공고 상단",
+                    "value": "경력 3-8년"
+                  },
+                  {
+                    "section": "자격요건",
+                    "value": "웹 서비스 개발 경력 5년 이상"
+                  }
+                ],
+                "handling": "preserve_without_resolution"
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E01",
+              "kind": "context",
+              "source_section": "포지션 상세 — 포지션 소개",
+              "statement": "슈퍼로이어 엔터프라이즈 고객인 대형로펌·대기업의 업무 문제를 현장에서 듣고 맞춤 AI 기능을 실제 업무에 정착시키는 신설 FDE팀 초기 멤버 역할이다.",
+              "research_anchor": "wanted-393805-e01"
+            },
+            {
+              "id": "E02",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 맞춤 개발·AI 워크플로우",
+              "statement": "고객 요구에 맞춰 화면부터 API까지 기능을 개발하고 고객별 AI 워크플로우를 구현·검증한다.",
+              "research_anchor": "wanted-393805-e02"
+            },
+            {
+              "id": "E03",
+              "kind": "responsibility",
+              "source_section": "주요업무 — PoC·고객 연동",
+              "statement": "단기 PoC·데모를 만들어 기술·영업 검증을 지원하고 백엔드·DevOps와 협업해 DMS·SSO·사내 시스템을 연동한다.",
+              "research_anchor": "wanted-393805-e03"
+            },
+            {
+              "id": "E04",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 계약 전 검토·제품 환류",
+              "statement": "계약 전 기술 미팅에서 요구·범위·일정·실현가능성을 구체화하고 반복 요구를 제품 스쿼드에 전달하며 고객 방문·현장 지원을 수행할 수 있다.",
+              "research_anchor": "wanted-393805-e04"
+            },
+            {
+              "id": "E05",
+              "kind": "required",
+              "source_section": "자격요건 — 경력·풀스택",
+              "statement": "본문은 웹 서비스 개발 5년 이상과 React·TypeScript 프론트엔드 및 Node.js API의 실무 개발·운영 경험을 요구한다.",
+              "research_anchor": "wanted-393805-e05"
+            },
+            {
+              "id": "E06",
+              "kind": "required",
+              "source_section": "자격요건 — 전 과정 책임·소통",
+              "statement": "요구사항 정의부터 설계·개발·배포·운영까지 기능을 완수하고 불명확한 요구를 구체화하며 고객·비개발자에게 기술을 쉽게 설명한 경험·역량을 요구한다.",
+              "research_anchor": "wanted-393805-e06"
+            },
+            {
+              "id": "E07",
+              "kind": "preferred",
+              "source_section": "우대사항 — AI·엔터프라이즈",
+              "statement": "LLM·RAG·에이전트 기능, AI 코딩 도구를 활용한 실제 서비스 연결, B2B SaaS 맞춤 개발·SSO·DMS 연동과 고객 대면 기술 지원·FDE 경험을 우대한다.",
+              "research_anchor": "wanted-393805-e07"
+            },
+            {
+              "id": "E08",
+              "kind": "preferred",
+              "source_section": "우대사항 — 배포·도메인·문서",
+              "statement": "Kubernetes·AWS·Azure 배포·운영, 영문 기술·API 문서 활용과 법률 도메인·서비스 개발 경험을 우대한다.",
+              "research_anchor": "wanted-393805-e08"
+            },
+            {
+              "id": "E09",
+              "kind": "preferred",
+              "source_section": "공고 상단 — 기타사항 / 우대 언어",
+              "statement": "공고 상단에 외국어 능통자 우대와 영어 우대가 표시된다.",
+              "research_anchor": "wanted-393805-e09"
+            }
+          ]
+        },
+        {
+          "profile_id": "wanted-393846",
+          "role_match": "adjacent",
+          "source": {
+            "origin": "web_listing",
+            "url": "https://www.wanted.co.kr/wd/393846",
+            "discovery_url": "https://www.wanted.co.kr/search?query=%EB%A1%9C%EC%95%A4%EC%BB%B4%ED%8D%BC%EB%8B%88&search_method=direct&tab=position",
+            "accessed_on": "2026-11-07",
+            "research_document": "research/mvp-jd-evidence.md",
+            "notes": [
+              "팀 소개는 Forward Deployed Engineering 조직의 직접 구축·통합을 설명하지만 이 직무의 주요업무는 프로젝트·계약·범위·SLA 관리와 팀 리딩이다.",
+              "개발자 배경은 우대사항이며 본 역할의 필수 직접 코딩·배포 책임은 확인되지 않았다. 엔지니어 FDE 확정 공고로 분류하지 않고 adjacent로 보존한다."
+            ]
+          },
+          "job": {
+            "company": "로앤컴퍼니(lawtalk)",
+            "title": "FDE팀 Project Manager(팀장)",
+            "seniority": [
+              {
+                "section": "공고 상단",
+                "value": "경력 5년 이상"
+              },
+              {
+                "section": "자격요건",
+                "value": "B2B SaaS 또는 엔터프라이즈 솔루션 PM/PL 경력 5년 이상"
+              }
+            ],
+            "location": [
+              {
+                "section": "공고 상단",
+                "value": "서울 서초구"
+              },
+              {
+                "section": "근무지역",
+                "value": "서울 서초구 법원로4길 11-6, 로앤컴퍼니빌딩"
+              }
+            ],
+            "application_status": "검색 결과에 표시되며 마감일은 상시채용이고 지원하기 버튼이 표시됨.",
+            "discrepancies": []
+          },
+          "evidence": [
+            {
+              "id": "E01",
+              "kind": "context",
+              "source_section": "주요업무 — 팀소개",
+              "statement": "FDE팀은 대형로펌·기업 법무팀의 슈퍼로이어 도입을 지원하며 필요 시 고객 맞춤 구축·통합을 수행하고 현장 요구를 제품으로 환류하는 조직이라고 설명한다.",
+              "research_anchor": "wanted-393846-e01"
+            },
+            {
+              "id": "E02",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 프로젝트 총괄·계약 전 검토",
+              "statement": "엔터프라이즈 도입 프로젝트를 총괄하고 계약 전 고객 요구·환경·리스크·실현가능성·범위를 파악한다.",
+              "research_anchor": "wanted-393846-e02"
+            },
+            {
+              "id": "E03",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 계약조건·딜리버리 관리",
+              "statement": "범위·딜리버리·SLA·수용기준·변경관리를 계약조건에 반영하고 일정·리소스·SLA와 고객 단일 연락 창구를 관리한다.",
+              "research_anchor": "wanted-393846-e03"
+            },
+            {
+              "id": "E04",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 개발 범위·팀 리딩",
+              "statement": "맞춤 개발과 코어 제품의 범위를 판단하고 반복 요구를 제품팀에 전달하며 엔지니어와 팀 리딩·딜리버리를 실행한다.",
+              "research_anchor": "wanted-393846-e04"
+            },
+            {
+              "id": "E05",
+              "kind": "required",
+              "source_section": "자격요건",
+              "statement": "B2B SaaS·엔터프라이즈 솔루션 PM/PL 5년 이상, 요구·범위·이해관계자 소통 경험, 엔지니어와 협업할 기술 이해, 일정·리스크·품질 관리 경험을 요구한다.",
+              "research_anchor": "wanted-393846-e05"
+            },
+            {
+              "id": "E06",
+              "kind": "preferred",
+              "source_section": "우대사항",
+              "statement": "개발자 배경, 법률·AI·엔터프라이즈 SaaS 도메인, SOW·계약 범위 정의·컨설팅·딜리버리 조직 및 FDE·Solutions·Professional Services 조직 경험을 우대한다.",
+              "research_anchor": "wanted-393846-e06"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "company_id": "infoseize",
+      "requested_name": "인포시즈",
+      "observed_name": "인포시즈",
+      "search_url": "https://www.wanted.co.kr/search?query=%EC%9D%B8%ED%8F%AC%EC%8B%9C%EC%A6%88&search_method=direct&tab=position",
+      "search_status": "confirmed_fde",
+      "note": "요청한 정확한 검색에서 11개 포지션을 모두 확인하고 명시 FDE 엔지니어 공고 1개를 선정했다. Security Customer Engineer와 연구·플랫폼 개발 등 다른 제목의 역할은 이 명시 FDE 모집과 구분해 제외했다. 동명의 해외 Infosys로 추정하지 않고 원티드 회사 45460과 이 공고의 관찰값을 사용한다.",
+      "jobs": [
+        {
+          "profile_id": "wanted-361641",
+          "role_match": "explicit_fde",
+          "source": {
+            "origin": "web_listing",
+            "url": "https://www.wanted.co.kr/wd/361641",
+            "discovery_url": "https://www.wanted.co.kr/search?query=%EC%9D%B8%ED%8F%AC%EC%8B%9C%EC%A6%88&search_method=direct&tab=position",
+            "accessed_on": "2026-11-07",
+            "research_document": "research/mvp-jd-evidence.md",
+            "notes": [
+              "공고 제목과 포지션 상세에서 Forward Deployed Engineer(FDE)를 명시한다.",
+              "Python·SQL은 기술 스택 표시다. 본문 자격요건에 없는 필수 기술 연차를 추가하지 않는다."
+            ]
+          },
+          "job": {
+            "company": "인포시즈",
+            "title": "Forward Deployed Engineer (FDE)",
+            "seniority": [
+              {
+                "section": "공고 상단",
+                "value": "경력 2-15년"
+              }
+            ],
+            "location": [
+              {
+                "section": "공고 상단",
+                "value": "서울 강남구"
+              },
+              {
+                "section": "근무지역",
+                "value": "서울 강남구 역삼동 725-17"
+              }
+            ],
+            "application_status": "검색 결과에 표시되며 마감일은 상시채용이고 지원하기 버튼이 표시됨.",
+            "discrepancies": []
+          },
+          "evidence": [
+            {
+              "id": "E01",
+              "kind": "context",
+              "source_section": "포지션 상세 — FDE 소개",
+              "statement": "산업 현장의 모호한 문제를 구조화하고 AI를 실제 운영 가능한 시스템으로 연결하는 FDE 역할을 소개한다.",
+              "research_anchor": "wanted-361641-e01"
+            },
+            {
+              "id": "E02",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 고객 운영·데이터 분석",
+              "statement": "고객의 운영 문제·업무 흐름·데이터 구조를 분석하고 모델링해 해결 방향을 설계한다.",
+              "research_anchor": "wanted-361641-e02"
+            },
+            {
+              "id": "E03",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 운영 적용·정착",
+              "statement": "AI·데이터 솔루션을 실제 운영 환경에 적용하고 안정적으로 정착시키며 현장의 예외와 불확실성을 기술로 해결한다.",
+              "research_anchor": "wanted-361641-e03"
+            },
+            {
+              "id": "E04",
+              "kind": "responsibility",
+              "source_section": "주요업무 — 협업·제품 개선",
+              "statement": "고객과 내부 팀의 협업을 주도하고 운영·의사결정 구조를 개선하며 현장 인사이트를 제품·시스템 개선에 반영한다.",
+              "research_anchor": "wanted-361641-e04"
+            },
+            {
+              "id": "E05",
+              "kind": "required",
+              "source_section": "자격요건",
+              "statement": "문제를 끝까지 탐구하고 기술·도메인·사업을 함께 생각하며 불확실한 상황에서도 실제 현장에서 작동하는 AI 제품을 만들려는 태도를 요구한다.",
+              "research_anchor": "wanted-361641-e05"
+            },
+            {
+              "id": "E06",
+              "kind": "preferred",
+              "source_section": "우대사항",
+              "statement": "초기 제품·신사업을 처음부터 구축하거나 실제 사용되는 Agent·AI 제품을 개발하고 복잡한 데이터를 제품·운영에 활용한 경험을 우대한다.",
+              "research_anchor": "wanted-361641-e06"
+            },
+            {
+              "id": "E07",
+              "kind": "required",
+              "source_section": "포지션 상세 — 필수 사전 질문",
+              "statement": "방법이 정해지지 않은 문제를 스스로 해결한 경험을 약 500자로 제출하고 문제 판단·막혔을 때의 대응·결과를 설명하도록 요구한다.",
+              "research_anchor": "wanted-361641-e07"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

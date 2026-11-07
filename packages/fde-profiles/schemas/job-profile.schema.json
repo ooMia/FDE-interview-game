@@ -1,0 +1,755 @@
+{
+  "$defs": {
+    "Competency": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Name",
+          "type": "string"
+        },
+        "priority": {
+          "enum": [
+            "essential",
+            "supporting"
+          ],
+          "title": "Priority",
+          "type": "string"
+        },
+        "weight": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "rationale": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "pattern": "^E[0-9]{2}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "observable_signals": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "Observable Signals",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "anchors": {
+          "$ref": "#/$defs/ScoreAnchors"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "priority",
+        "weight",
+        "rationale",
+        "evidence_refs",
+        "observable_signals",
+        "anchors"
+      ],
+      "title": "Competency",
+      "type": "object"
+    },
+    "Discrepancy": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "enum": [
+            "seniority",
+            "location",
+            "other"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/Observation"
+          },
+          "minItems": 2,
+          "title": "Observations",
+          "type": "array"
+        },
+        "handling": {
+          "const": "preserve_without_resolution",
+          "title": "Handling",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "observations",
+        "handling"
+      ],
+      "title": "Discrepancy",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^E[0-9]{2}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "context",
+            "responsibility",
+            "required",
+            "preferred"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_section": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Source Section",
+          "type": "string"
+        },
+        "statement": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Statement",
+          "type": "string"
+        },
+        "research_anchor": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Research Anchor"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "source_section",
+        "statement",
+        "research_anchor"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "InterviewerPersona": {
+      "additionalProperties": false,
+      "properties": {
+        "persona_id": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Persona Id",
+          "type": "string"
+        },
+        "fictional": {
+          "const": true,
+          "title": "Fictional",
+          "type": "boolean"
+        },
+        "role": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Role",
+          "type": "string"
+        },
+        "objective": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Objective",
+          "type": "string"
+        },
+        "tone": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Tone",
+          "type": "array"
+        },
+        "questioning_style": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "Questioning Style",
+          "type": "array"
+        },
+        "priority_competency_ids": {
+          "items": {
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Priority Competency Ids",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "reactions": {
+          "$ref": "#/$defs/Reactions"
+        },
+        "clarification_style": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Clarification Style",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "pattern": "^E[0-9]{2}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "persona_id",
+        "fictional",
+        "role",
+        "objective",
+        "tone",
+        "questioning_style",
+        "priority_competency_ids",
+        "reactions",
+        "clarification_style",
+        "evidence_refs"
+      ],
+      "title": "InterviewerPersona",
+      "type": "object"
+    },
+    "Job": {
+      "additionalProperties": false,
+      "properties": {
+        "company": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Company"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Title"
+        },
+        "seniority": {
+          "items": {
+            "$ref": "#/$defs/Observation"
+          },
+          "title": "Seniority",
+          "type": "array"
+        },
+        "location": {
+          "items": {
+            "$ref": "#/$defs/Observation"
+          },
+          "title": "Location",
+          "type": "array"
+        },
+        "application_status": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Application Status"
+        },
+        "discrepancies": {
+          "items": {
+            "$ref": "#/$defs/Discrepancy"
+          },
+          "title": "Discrepancies",
+          "type": "array"
+        }
+      },
+      "required": [
+        "company",
+        "title",
+        "seniority",
+        "location",
+        "application_status",
+        "discrepancies"
+      ],
+      "title": "Job",
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "section": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Section",
+          "type": "string"
+        },
+        "value": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "section",
+        "value"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "PastedTextSource": {
+      "additionalProperties": false,
+      "properties": {
+        "discovery_url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://\\S+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Discovery Url"
+        },
+        "accessed_on": {
+          "format": "date",
+          "title": "Accessed On",
+          "type": "string"
+        },
+        "research_document": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Research Document"
+        },
+        "notes": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "origin": {
+          "const": "pasted_text",
+          "title": "Origin",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://\\S+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Url"
+        }
+      },
+      "required": [
+        "discovery_url",
+        "accessed_on",
+        "research_document",
+        "notes",
+        "origin",
+        "url"
+      ],
+      "title": "PastedTextSource",
+      "type": "object"
+    },
+    "Reactions": {
+      "additionalProperties": false,
+      "properties": {
+        "interest": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Interest",
+          "type": "string"
+        },
+        "doubt": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Doubt",
+          "type": "string"
+        },
+        "concern": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Concern",
+          "type": "string"
+        }
+      },
+      "required": [
+        "interest",
+        "doubt",
+        "concern"
+      ],
+      "title": "Reactions",
+      "type": "object"
+    },
+    "RoleGoal": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Statement",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "pattern": "^E[0-9]{2}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "statement",
+        "evidence_refs"
+      ],
+      "title": "RoleGoal",
+      "type": "object"
+    },
+    "SampleQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^Q[0-9]{2}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "regular",
+          "title": "Type",
+          "type": "string"
+        },
+        "prompt": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Prompt",
+          "type": "string"
+        },
+        "observe": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Observe",
+          "type": "string"
+        },
+        "competency_ids": {
+          "items": {
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Competency Ids",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "evidence_refs": {
+          "items": {
+            "pattern": "^E[0-9]{2}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "prompt",
+        "observe",
+        "competency_ids",
+        "evidence_refs"
+      ],
+      "title": "SampleQuestion",
+      "type": "object"
+    },
+    "ScoreAnchors": {
+      "additionalProperties": false,
+      "properties": {
+        "0": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "0",
+          "type": "string"
+        },
+        "1": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "1",
+          "type": "string"
+        },
+        "2": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "2",
+          "type": "string"
+        },
+        "3": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "3",
+          "type": "string"
+        },
+        "4": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "4",
+          "type": "string"
+        }
+      },
+      "required": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "title": "ScoreAnchors",
+      "type": "object"
+    },
+    "WebListingSource": {
+      "additionalProperties": false,
+      "properties": {
+        "discovery_url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://\\S+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Discovery Url"
+        },
+        "accessed_on": {
+          "format": "date",
+          "title": "Accessed On",
+          "type": "string"
+        },
+        "research_document": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Research Document"
+        },
+        "notes": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "origin": {
+          "const": "web_listing",
+          "title": "Origin",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://\\S+$",
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "discovery_url",
+        "accessed_on",
+        "research_document",
+        "notes",
+        "origin",
+        "url"
+      ],
+      "title": "WebListingSource",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "JD facts and explicitly fictional practice design, using the v1 JSON shape.",
+  "properties": {
+    "profile_id": {
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "title": "Profile Id",
+      "type": "string"
+    },
+    "source": {
+      "discriminator": {
+        "mapping": {
+          "pasted_text": "#/$defs/PastedTextSource",
+          "web_listing": "#/$defs/WebListingSource"
+        },
+        "propertyName": "origin"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/WebListingSource"
+        },
+        {
+          "$ref": "#/$defs/PastedTextSource"
+        }
+      ],
+      "title": "Source"
+    },
+    "job": {
+      "$ref": "#/$defs/Job"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "minItems": 1,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "profile_version": {
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "title": "Profile Version",
+      "type": "string"
+    },
+    "disclaimer": {
+      "const": "페르소나·평가기준·가중치는 JD를 근거로 설계한 연습용 가정이며 실제 회사의 면접관이나 채점표를 재현하지 않습니다.",
+      "title": "Disclaimer",
+      "type": "string"
+    },
+    "role_goals": {
+      "items": {
+        "$ref": "#/$defs/RoleGoal"
+      },
+      "minItems": 1,
+      "title": "Role Goals",
+      "type": "array"
+    },
+    "competencies": {
+      "items": {
+        "$ref": "#/$defs/Competency"
+      },
+      "minItems": 1,
+      "title": "Competencies",
+      "type": "array"
+    },
+    "persona": {
+      "$ref": "#/$defs/InterviewerPersona"
+    },
+    "sample_questions": {
+      "items": {
+        "$ref": "#/$defs/SampleQuestion"
+      },
+      "minItems": 1,
+      "title": "Sample Questions",
+      "type": "array"
+    },
+    "design_notes": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "minItems": 2,
+      "title": "Design Notes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "profile_id",
+    "source",
+    "job",
+    "evidence",
+    "schema_version",
+    "profile_version",
+    "disclaimer",
+    "role_goals",
+    "competencies",
+    "persona",
+    "sample_questions",
+    "design_notes"
+  ],
+  "title": "JD-based fictional interviewer profile v1",
+  "type": "object"
+}

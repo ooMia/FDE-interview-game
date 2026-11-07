@@ -1,0 +1,59 @@
+"""Check the exported contract through its file-authoring CLI."""
+
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+from jsonschema import Draft202012Validator, FormatChecker
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture
+def project(tmp_path):
+    target = tmp_path / "project"
+    shutil.copytree(
+        ROOT, target,
+        ignore=shutil.ignore_patterns("graft", ".git", ".venv", "__pycache__", ".pytest_cache", "dist"),
+    )
+    return target
+
+
+def cli(project, command):
+    return subprocess.run(
+        [sys.executable, str(project / "tools/profile_docs.py"), command],
+        text=True, capture_output=True, cwd=project,
+    )
+
+
+def test_schema_command_exports_contract_and_existing_documents_still_validate(project):
+    exported = cli(project, "schema")
+    assert exported.returncode == 0, exported.stderr
+    schema = json.loads((project / "schemas/job-profile.schema.json").read_text())
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    Draft202012Validator.check_schema(schema)
+    for path in (project / "profiles").glob("*.json"):
+        validator.validate(json.loads(path.read_text()))
+    invalid = json.loads((project / "profiles/wanted-375402.json").read_text())
+    invalid["source"]["url"] = None
+    assert not validator.is_valid(invalid)
+    invalid = json.loads((project / "profiles/wanted-375402.json").read_text())
+    del invalid["competencies"][0]["anchors"]["4"]
+    assert not validator.is_valid(invalid)
+    checked = cli(project, "check")
+    assert checked.returncode == 0, checked.stderr
+
+
+def test_check_rejects_a_hand_edited_schema_instead_of_using_stale_rules(project):
+    result = cli(project, "schema")
+    assert result.returncode == 0, result.stderr
+    path = project / "schemas/job-profile.schema.json"
+    changed = json.loads(path.read_text())
+    changed["title"] = "hand-edited schema"
+    path.write_text(json.dumps(changed))
+    result = cli(project, "check")
+    assert result.returncode != 0
+    assert "schema" in result.stderr.lower() and "stale" in result.stderr.lower()
