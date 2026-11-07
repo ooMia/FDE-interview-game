@@ -3,6 +3,7 @@
 설치·실행·검증은 [루트 README](../../README.md), 모듈 책임과 제품 제약은 [구조 문서](../../docs/architecture.md)를 따른다.
 현재 앱 조립은 `src/server/main.py`, HTTP 라우터는 `src/server/api/`에 있다.
 새로운 동작의 테스트는 `tests/`에 두고 외부 모델 없이 검증할 수 있게 구성한다.
+면접 세션·질문 묶음·평가 상태·모델 대화 세션의 의미는 [게임 용어집](../../GLOSSARY.md)을 정본으로 삼고, 구현 상세는 이 앱의 계약에 둔다.
 
 <!-- trail:start -->
 ## Trail — repo context graph

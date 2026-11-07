@@ -1,42 +1,75 @@
-"""Resolve the Windows Ollama host through the OS resolver (mDNS on macOS)."""
+"""Discover Windows Ollama without treating a DNS miss as a server failure."""
 
-import socket
+import errno
 import sys
-from ipaddress import IPv4Address, IPv4Network
+from ipaddress import IPv4Address
+
+from zeroconf import AddressResolverIPv4, Error as ZeroconfError, IPVersion, Zeroconf
+
+from server.settings import get_settings
 
 
-def resolve_windows_ollama_url() -> str:
-    """Resolve sean.local afresh; require one usable IPv4 in 192.168.0.0/24.
+class HostResolutionError(RuntimeError):
+    """A local discovery/selection failure, before any Ollama HTTP request."""
 
-    Raise RuntimeError on DNS failure, missing LAN address or ambiguity.
-    Resolution uses the OS resolver's timeout policy; HTTP timeouts are separate.
-    """
-    hostname = "sean.local"
-    network = IPv4Network("192.168.0.0/24")
+    def __init__(self, code: str, message: str, addresses: tuple[str, ...] = ()):
+        super().__init__(message)
+        self.code = code
+        self.addresses = addresses
+
+
+def _discover_ipv4(hostname: str, observation_seconds: float) -> set[IPv4Address]:
     try:
-        results = socket.getaddrinfo(
-            hostname, 11434, socket.AF_INET, socket.SOCK_STREAM
+        with Zeroconf(ip_version=IPVersion.V4Only) as zc:
+            resolver = AddressResolverIPv4(hostname.rstrip(".") + ".")
+            # The library timeout is milliseconds, not seconds.
+            if not resolver.request(zc, observation_seconds * 1000):
+                return set()
+            return {IPv4Address(ip) for ip in resolver.parsed_addresses(IPVersion.V4Only)}
+    except (OSError, ZeroconfError) as exc:
+        code = (
+            "discovery_permission_denied"
+            if isinstance(exc, OSError) and exc.errno in (errno.EPERM, errno.EACCES)
+            else "discovery_failed"
         )
-    except socket.gaierror as exc:
-        raise RuntimeError(f"Cannot resolve Windows Ollama host {hostname}: {exc}") from exc
+        raise HostResolutionError(code, f"mDNS discovery failed for {hostname}: {exc}") from exc
 
-    addresses = {IPv4Address(result[4][0]) for result in results}
+
+def resolve_windows_ollama_url(*, observation_seconds: float | None = None) -> str:
+    """Select one usable configured LAN IPv4, with no IP fallback.
+
+    All platforms use python-zeroconf mDNS, with no OS command or DNS fallback.
+    observation_seconds is the query timeout; resolution may finish earlier.
+    HostResolutionError codes distinguish discovery, no candidate and ambiguity.
+    """
+    settings = get_settings()
+    if observation_seconds is None:
+        observation_seconds = settings.ollama_discovery_timeout_seconds
+    if not 0 < observation_seconds <= 60:
+        raise ValueError("observation_seconds must be in (0, 60]")
+    hostname = settings.ollama_hostname
+    network = settings.ollama_ipv4_network
+    addresses = _discover_ipv4(hostname, observation_seconds)
     candidates = sorted(
         address for address in addresses
         if address in network
         and address not in (network.network_address, network.broadcast_address)
     )
+    observed = tuple(map(str, sorted(addresses)))
     if len(candidates) != 1:
-        raise RuntimeError(
+        code = "no_lan_address" if not candidates else "ambiguous_lan_address"
+        raise HostResolutionError(
+            code,
             f"Expected one usable IPv4 for {hostname} in {network}; "
-            f"found {len(candidates)}: {', '.join(map(str, candidates)) or 'none'}"
+            f"found {len(candidates)}; observed: {', '.join(observed) or 'none'}",
+            observed,
         )
-    return f"http://{candidates[0]}:11434"
+    return f"{settings.ollama_scheme}://{candidates[0]}:{settings.ollama_port}"
 
 
 if __name__ == "__main__":
     try:
         print(resolve_windows_ollama_url())
-    except RuntimeError as exc:
-        print(str(exc), file=sys.stderr)
+    except HostResolutionError as exc:
+        print(f"{exc.code}: {exc}", file=sys.stderr)
         sys.exit(1)

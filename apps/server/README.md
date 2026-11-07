@@ -1,13 +1,34 @@
 # Instructions
 
+## 환경 설정
+
+최초 실행 전에 `apps/server`에서 `.env.example`을 `.env`로 복사한다(기존 `.env`는 유지).
+
+```sh
+cp .env.example .env
+uv sync --locked
+```
+
+[서버 환경변수 예제](.env.example)에 필수 여부·값 형식·조회 명령·실패 영향이 주석으로 있다.
+`pydantic-settings`가 실행 위치와 무관하게 `apps/server/.env`를 읽고, 셸 환경변수가 우선한다.
+루트 `.env`는 MCP/Tunnel 자격증명용이며 서버에서 읽지 않는다. 실제 `.env`는 Git에서 제외한다.
+컨테이너에서는 같은 `FDE_*` 환경변수를 직접 주입한다. 서버 코드는 환경별 기본 문자열을 숨겨두지 않으므로
+설정이 없거나 잘못되면 시작/진단 전에 ValidationError가 발생한다. probe에서는 `invalid_settings`와 `http_attempted=false`로 표시한다.
+
+호스트명·선택 대역·프로토콜·포트·진단 모델·조회/HTTP timeout·기본 keep_alive·API 제목을 설정할 수 있다.
+세션 요청의 명시 설정은 기본값보다 우선한다. 서버 초기화 설정 변경 후에는 재시작한다.
+API 경로·role·이벤트·오류 식별자는 환경값이 아닌 프로토콜 계약이다.
+
+## 실행
+
 ```sh
 uv run uvicorn server.main:app --reload
 ```
 
 ## Windows Ollama 주소
 
-`apps/server`에서 실행하면 `sean.local`을 OS 이름 해석기로 조회하고
-`192.168.0.0/24`의 사용 가능한 IPv4 하나를 선택해 URL을 출력한다.
+`apps/server`에서 실행하면 `FDE_OLLAMA_HOSTNAME`을 조회하고
+`FDE_OLLAMA_IPV4_NETWORK`의 사용 가능한 IPv4 하나를 선택해 설정된 protocol/port의 URL을 출력한다.
 
 ```sh
 uv run --locked python -m server.ollama_host
@@ -28,8 +49,99 @@ with httpx.Client(base_url=url, timeout=10, trust_env=False) as client:
 PY
 ```
 
-주소는 호출마다 다시 조회하며 고정 IP fallback은 없다. 같은 IP의 중복 응답은 합치고,
-후보 없음·여러 후보·이름 해석 실패는 오류로 처리한다.
-macOS에서는 `dns-sd -G v4 sean.local`로 원본 응답도 확인할 수 있다(Ctrl+C로 종료).
+모든 OS에서 오픈소스 `python-zeroconf`의 공개 `AddressResolverIPv4`로 mDNS A 레코드를 직접 조회한다.
+OS 명령 실행, OS별 분기, 시스템 DNS resolver, 고정 IP fallback은 사용하지 않는다.
+조회 timeout은 `FDE_OLLAMA_DISCOVERY_TIMEOUT_SECONDS`이며 응답이 있으면 먼저 끝날 수 있다. 기존 Python 인자의
+`observation_seconds` 이름은 호환성을 위해 유지하며 현재 의미는 조회 timeout이다.
+주소는 호출마다 재조회하고, 같은 IP의 중복 응답은 합친다. 후보 없음·여러 후보는 오류다.
+조회마다 Zeroconf 인스턴스를 닫아 소켓·작업 스레드를 정리한다.
+
+같은 mDNS 네트워크에서 대상이 `sean.local`을 응답해야 한다. UDP 5353 multicast가 차단된
+네트워크·VLAN·일부 컨테이너 환경에서 자동 발견을 보장하지 않는다.
+현재 실기 검증은 macOS → Windows 경로이며 Windows/Linux 클라이언트 실기는 별도다.
+[공식 호스트 조회 예제](https://github.com/python-zeroconf/python-zeroconf/blob/master/examples/resolve_address.py)
+
 조회 자체는 Ollama 실행 여부를 검사하지 않는다.
 실제 연결 증거는 [작업 기록](../../docs/tasks/2026-11-08-dynamic-windows-host.md)을 참고한다.
+
+## Ollama 요청·응답 타입
+
+타입 정본은 [`server.ollama_types`](src/server/ollama_types.py)다.
+공식 `ollama` SDK의 공개 `Message`, `Options`, `ChatResponse`와 모델 조회 응답을 재사용한다.
+앱 세션 요청·구조화 결과·오류·stream 이벤트는 Pydantic으로 정의한다.
+
+```python
+from pydantic import BaseModel, ConfigDict
+from server.ollama_types import ModelConfig, RuntimeOptions, build_chat_request
+
+class Reply(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    reply: str
+
+config = ModelConfig(
+    model="gemma4:e4b-it-q4_K_M",
+    system_prompt="한국어로 답하고 지정된 JSON 형식을 따른다.",
+    options=RuntimeOptions(temperature=0, num_ctx=8192, num_predict=512),
+    think=False,
+)
+request = build_chat_request(config, [], "면접 질문을 하나 만들어줘.", Reply)
+payload = request.model_dump(mode="json", exclude_none=True)
+# payload는 httpx POST /api/chat의 json= 또는 AsyncClient.chat(**payload)에 사용 가능.
+# 네트워크 응답 JSON은 다음과 같이 검증한다:
+# parsed = parse_structured_response(response.json(), Reply)
+# parsed.value: Reply, parsed.raw: SDK ChatResponse (사고/지표 포함; 내부용)
+```
+
+`build_chat_request`는 설정·이력을 복사하고 system/user 메시지와 JSON Schema를 조립한다.
+호출 전 registry에서 `PromptRequest.response_schema_id`를 응답 타입으로 해석해야 한다.
+`parse_structured_response`는 `done=true`, 종료 이유 `stop`, assistant content와 응답 타입을 검증한다.
+실패는 `ValueError`/Pydantic `ValidationError`로 전달된다. 이 단계에서 세션을 변경하지 않는다.
+원본 HTTP JSON을 넘기면 wire 타입까지 검사할 수 있다. SDK 객체를 넘기면 SDK가 이미 적용한 타입 변환은 되돌릴 수 없다.
+
+앱 요청은 strict 및 extra-forbid다. `RuntimeOptions`는 SDK 옵션을 상속하며 실험용 추가 필드는 JSON 값만 허용한다.
+현재 앱 정책은 `num_ctx`·`num_predict` 양의 정수, temperature 유한한 0 이상 수다.
+옵션의 모델별 지원 여부와 think 지원값은 별도 검증해야 하며, 타입 검사 성공이 Ollama 수용을 보장하지 않는다.
+`think=None`은 요청에서 생략되어 모델 기본값을 사용한다. `expose_thinking`은 생성 옵션과 별개다.
+
+`StructuredResult[T]`는 기본적으로 thinking을 포함하지 않는다. 선택적으로 노출할 때만 값을 넣는다.
+`ParsedResponse[T].raw`에는 사고 원문이 있을 수 있으므로 그대로 웹 응답에 보내지 않는다.
+stream 타입은 이벤트 계약만 정의하며 실제 streaming·세션 관리·라우터는 아직 구현하지 않았다.
+
+JSON Schema는 정적 사본 없이 `PromptRequest.model_json_schema()` 또는
+`StructuredResult[Reply].model_json_schema()`로 생성한다.
+[조사와 전체 호출 계약](../../docs/research/ollama-server-interface.md)을 참고한다.
+
+## Windows 응답 단계별 검증
+
+`apps/server`에서 실행한다. 모델을 생성하거나 Windows 설정을 변경하지 않는 조회다.
+
+```sh
+uv run --locked python -m server.ollama_probe
+```
+
+동적 주소 선택 후 `/api/version`, `/api/tags`, `/api/ps`, `/api/show`를 각각 조회한다.
+show의 대상 모델은 `FDE_OLLAMA_PROBE_MODEL`이다. 이 모델이 없을 때의 실패를 전체 서버 다운으로 해석하지 않는다.
+모든 응답이 HTTP 200 및 대응 타입 검증을 통과해야 종료 코드 0, 그 외는 1이다.
+SDK 타입의 기본 변환 정책이 적용되며, 메타데이터 검증은 실제 추론·구조화 생성 검증을 대신하지 않는다.
+
+| 출력 stage/code | 확인된 실패 | 아직 단정할 수 없는 것 |
+| --- | --- | --- |
+| configuration / invalid_settings | 필수 환경값 누락·타입/범위 오류 | Windows 상태 |
+| discovery / discovery_permission_denied | mDNS 소켓 권한 오류가 전달됨 | Windows 상태 |
+| discovery / discovery_failed | 라이브러리의 mDNS 소켓·탐색 오류가 전달됨 | Ollama 실행 여부 |
+| discovery / no_lan_address | 조회 timeout 내 사용 가능한 지정 대역 응답 없음 | 서버 중단·방화벽 문제 |
+| discovery / ambiguous_lan_address | 지정 대역 후보 여러 개 | 올바른 Windows 대상 |
+| connect / permission_denied | 로컬 권한 거부 errno 확인 | 원격 접속 불가 여부 |
+| connect / connection_refused | 접속이 거부됨 | 프로세스 중단과 방화벽 reject 중 원인 |
+| connect / connect_timeout, connection_error | 연결 성립 실패 | 방화벽·경로·서버 중 원인 |
+| response / read_timeout, protocol_error | 연결 이후 응답 대기·프로토콜 실패 | 모델/서버 전체 상태 |
+| transport / transport_timeout, transport_error | 기타 전송 실패 | 원격 서버 중단 여부 |
+| http / http_status, upstream_error | HTTP 오류 또는 error 응답 | 정상 응답 타입 적합성 |
+| json / invalid_json | HTTP 200 본문을 JSON으로 해석 불가 | 응답 타입 적합성 |
+| schema / schema_validation | JSON은 유효하나 지정 타입 검증 실패 | 네트워크 문제 |
+| validated / ok | 해당 경로 HTTP·JSON·타입 검증 성공 | 다른 경로나 모델 추론 성공 |
+
+주소 선택 실패에서는 `http_attempted=false`다. HTTP 요청을 보내지 않은 실패를
+“Windows 응답 실패”나 “서버 다운”으로 보고하지 않는다.
+mDNS 조회 timeout은 `FDE_OLLAMA_HTTP_TIMEOUT_SECONDS`의 HTTP connect/read timeout과 다르다. 주소를 얻지 못한 경우 HTTP 요청은 하지 않는다.
+증거: [타입 작업 기록의 실제 응답 재검증](../../docs/tasks/2026-11-08-ollama-types.md#실제-windows-응답-재검증과-실패-분류).
