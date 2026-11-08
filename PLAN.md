@@ -110,3 +110,25 @@
 2단계 구현 검증: 서버 테스트 193개 통과·Pyright 0 오류·변경 파일 Ruff 통과. 기존 Ruff I001 2건은 별도 기록했다. 실험 호출까지 3개 API가 실행되며 프로필·면접 7개는 501이다. `ExperimentRequest`·`ExperimentResult`는 Gateway의 API 계층 역참조를 피하도록 `ollama_types.py`가 소유하고 HTTP 계약에서 재노출한다. JSON Schema 검증은 `jsonschema`, 오프라인 참조 registry는 직접 사용하는 `referencing`을 명시 의존성으로 선언했다. 생성 제한 시간 환경변수는 새로 설정해야 한다. 2단계 종료 당시에는 3단계 Windows 실기·전체 인수 확인을 별도로 남겼으며, 아래 3단계 완료 증거가 후속 결과다.
 
 3단계 완료 증거: 서버 테스트 193개·Pyright·전체 Ruff·git diff --check 통과. Windows Ollama 0.34.3에서 모델 목록 5개·선택 모델 상세 조회 200, gemma4:e4b-it-q4_K_M의 구조화 생성·사고 표시 on/off 성공을 확인했다. 초기 120초 요청은 504였고, 같은 모델의 프로세스 한정 300초 진단은 첫 성공 147.105초였다. 기존 120초 설정으로 돌아온 warm 요청 3회도 모두 200·스키마 검증 성공이었다. thinking.values=[false,true]를 관측해 선택했고 실제 사고 반환·숨김을 구분했다. 실제 .env·모델 설치·Windows 설정 변경·커밋·푸시는 수행하지 않았다. 관측 시간·metrics·미검증 경계는 [작업 기록](docs/tasks/2026-11-08-model-experiment-execution.md#3단계-회귀-검사와-실기-확인)을 참조한다.
+
+
+# 실험 화면 API 연결을 위한 다음 구현
+
+## 1. API 호출과 개발 연결을 준비한다
+
+- [x] native fetch 기반 목록·상세·실험 호출 모듈과 최소 TypeScript 계약을 준비한다.
+- [x] 상대 경로 `/api`를 로컬 BE로 전달하고 개발 프록시 timeout·proxyTimeout을 330초로 둔다.
+- [x] 서버 예제 생성 제한을 300초로 변경한다. 실제 `.env`는 변경하지 않고 적용·재시작을 안내한다.
+- [x] API 오류·422 detail·네트워크 오류를 보존하고 자동 재시도하지 않는다.
+- 검증·실기 결과: [작업 기록](docs/tasks/2026-11-08-web-api-foundation.md).
+
+## 2. 실험 화면의 입력과 실행을 연결한다
+
+- [ ] JSON ChatRequest를 정본으로 삼고 모델·think·temperature 폼을 동기화한다. 모델 목록·상세와 지원 여부 미확인을 표시한다.
+- [ ] UUID request_id와 expose_thinking을 별도로 보내며 단일 요청 실행·입력 잠금·경과 시간·화면 이동 중 메모리 상태 유지를 구현한다.
+- [ ] 송신 스냅샷·value·content·thinking·raw_response·metrics와 실패를 표시한다. 기존 B1–B4 PoC를 유지한다.
+
+## 3. 화면 검증과 실행 문서를 마무리한다
+
+- [ ] 입력 동기화·중복 실행 방지·화면 이동·성공·실패에 대한 UI 테스트와 브라우저 실기를 수행한다.
+- [ ] 실행 문서와 구조 문서에 화면 연결 완료 범위를 반영한다.

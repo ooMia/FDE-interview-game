@@ -32,7 +32,7 @@ vp install --frozen-lockfile
 vp dev
 ```
 
-접속 주소는 Vite가 출력하는 주소를 따른다. 웹과 API의 연결은 아직 구현되지 않았다.
+접속 주소는 Vite가 출력하는 주소를 따른다. `/api` 개발 프록시와 API 호출 모듈은 준비되어 있으며 화면 연결은 다음 단계다. [웹 개발 연결 안내](apps/web/README.md)를 참고한다.
 
 웹 PoC는 1280×680 고정 화면이다. 선호한 B 배치를 기준으로 B1(기준)·B2(질문 확대)·B3(기록 확대)·B4(둘 다 확대)를 하단에서 비교하거나 `/?variant=B2`처럼 직접 연다. 기본값과 이전 `?variant=B` 주소는 B1이다. 준비·면접·결과·실험은 합성 데이터로 배치를 확인하는 화면이며 시계와 평가는 예시다. [구역별 기능 매핑·검증 기록](docs/tasks/2026-11-08-web-layout-poc.md)을 참고한다.
 
@@ -42,6 +42,7 @@ vp dev
 
 ```sh
 vp check
+vp test
 vp run build
 ```
 
