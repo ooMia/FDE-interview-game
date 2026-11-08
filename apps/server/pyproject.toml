@@ -26,6 +26,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "pyright>=1.1.414",
     "pytest>=9.2.0",
     "ruff>=0.17.4",
 ]
@@ -37,3 +38,7 @@ markers = [
     "unit: isolated logic and validation with external I/O replaced",
     "integration: real configuration, app, SDK and module wiring without a Windows dependency",
 ]
+
+[tool.pyright]
+reportMissingParameterType = "error"
+reportUnknownParameterType = "error"
