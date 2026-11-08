@@ -1,7 +1,7 @@
 # FDE Interview
 
 JD 기반의 가상 면접관과 면접을 연습하는 미니 게임 프로젝트.
-현재는 React 레이아웃 PoC와 FastAPI `/api/health`가 구현되어 있다. 면접 기능은 아직 연결되지 않았다.
+현재는 React 레이아웃 PoC, FastAPI `/api/health`, 프로필·면접·모델·실험 HTTP 계약이 등록되어 있다. 신규 API 10개 경로는 `501 not_implemented`를 반환하며, 면접 실행과 웹 연동은 아직 구현되지 않았다.
 
 ## 제품과 JD 프로필 모듈
 
