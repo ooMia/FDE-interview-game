@@ -8,7 +8,7 @@
 
 **Tech Stack:** Python 3.12+, FastAPI, Pydantic, jsonschema, referencing, React, TypeScript, Vite+, 기존 React Testing Library/jsdom.
 
-**Spec:** [설계와 수용 조건](../specs/2026-11-08-profile-preparation-design.md). 검토 요청 상태이며, 승인 전 구현하지 않는다.
+**Spec:** [설계와 수용 조건](../specs/2026-11-08-profile-preparation-design.md). 사용자의 단계별 구현 요청으로 승인됨.
 
 ## Global Constraints
 
