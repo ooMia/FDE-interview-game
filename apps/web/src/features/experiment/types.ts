@@ -1,6 +1,5 @@
-/** JSON wire values. Server Pydantic/JSON Schema validation remains authoritative. */
-export type JsonValue = null | boolean | number | string | JsonValue[] | JsonObject;
-export type JsonObject = { [key: string]: JsonValue };
+import type { JsonValue, JsonObject } from "../../api/client";
+export type { JsonValue, JsonObject } from "../../api/client";
 export type Think = boolean | string | null;
 
 export interface ModelSummary {

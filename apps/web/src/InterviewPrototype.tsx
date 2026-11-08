@@ -2,6 +2,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import "./App.css";
 import Experiment from "./features/experiment/Experiment";
+import Preparation from "./features/preparation/Preparation";
+import type { ProfileSummary } from "./features/preparation/types";
 
 const variants = [
   { id: "B1", name: "기준", questionHeight: 190, historyWidth: 288 },
@@ -11,7 +13,7 @@ const variants = [
 ] as const;
 const screens = { prepare: "준비", interview: "면접", result: "결과", experiment: "실험" };
 type Screen = keyof typeof screens;
-const jobs = ["예시 A · AI 솔루션 FDE", "예시 B · 플랫폼 FDE"];
+
 const question =
   "고객의 ‘AI를 도입하고 싶다’는 요청을 받았습니다. 첫 미팅에서 무엇을 확인하고, PoC의 성공 기준을 어떻게 정하시겠어요?";
 
@@ -39,7 +41,8 @@ export default function InterviewPrototype() {
   const [variant, setVariant] = useState(readVariant);
   const [screen, setScreen] = useState<Screen>("interview");
   const [experimentOpened, setExperimentOpened] = useState(false);
-  const [selected, setSelected] = useState([0]);
+  const [preparationOpened, setPreparationOpened] = useState(false);
+  const [previewProfile, setPreviewProfile] = useState<ProfileSummary | null>(null);
   const [draft, setDraft] = useState("");
   const [answers, setAnswers] = useState<string[]>([]);
   const [interrupted, setInterrupted] = useState(false);
@@ -109,6 +112,7 @@ export default function InterviewPrototype() {
               aria-current={screen === id ? "page" : undefined}
               onClick={() => {
                 if (id === "experiment") setExperimentOpened(true);
+                if (id === "prepare") setPreparationOpened(true);
                 setScreen(id as Screen);
               }}
             >
@@ -137,7 +141,11 @@ export default function InterviewPrototype() {
               <br />
               기술 리드
             </h3>
-            <p className="muted">{jobs[selected[0] ?? 0]}</p>
+            <p className="muted">
+              {previewProfile
+                ? `${previewProfile.company ?? "회사 미기재"} · ${previewProfile.title ?? "직무명 미기재"}`
+                : "예시 A · AI 솔루션 FDE"}
+            </p>
             <div className="rule" />
             <p className="persona-note">
               “기술을 고르기 전에,
@@ -216,55 +224,14 @@ export default function InterviewPrototype() {
         </main>
       )}
 
-      {screen === "prepare" && (
-        <main className="prepare-grid">
-          <Panel area="jobs" title="JD 선택">
-            <p className="muted">선택한 순서대로 독립된 면접을 진행합니다.</p>
-            {jobs.map((job, index) => (
-              <label className="job" key={job}>
-                <input
-                  type="checkbox"
-                  checked={selected.includes(index)}
-                  onChange={() =>
-                    setSelected(
-                      selected.includes(index)
-                        ? selected.filter((item) => item !== index)
-                        : [...selected, index],
-                    )
-                  }
-                />
-                <span>
-                  <strong>{job}</strong>
-                  <small>합성 JD · 실제 카탈로그 미연결</small>
-                </span>
-              </label>
-            ))}
-            <label className="field">
-              새 JD 원문
-              <textarea placeholder="새 JD를 붙여넣는 구역 · 프로필 생성은 추후 연결" />
-            </label>
-          </Panel>
-          <Panel area="materials" title="지원 자료">
-            <p className="muted">선택한 JD 면접에 공통으로 사용할 텍스트</p>
-            <textarea
-              aria-label="지원 자료 텍스트"
-              placeholder="이력서·포트폴리오 텍스트를 붙여넣으세요. PoC 확인에는 합성 데이터를 사용하세요."
-            />
-            <small className="muted">이 화면의 입력은 메모리에만 유지됩니다.</small>
-          </Panel>
-          <Panel area="queue" title="진행 순서">
-            <p className="eyebrow">{selected.length}개의 독립된 면접</p>
-            <ol className="queue-list">
-              {selected.map((index) => (
-                <li key={index}>{jobs[index]}</li>
-              ))}
-            </ol>
-            <p className="muted">첫 번째 JD의 면접 배치를 미리 봅니다.</p>
-            <button className="primary" disabled={selected.length === 0} onClick={start}>
-              면접 미리보기 <span>→</span>
-            </button>
-          </Panel>
-        </main>
+      {preparationOpened && (
+        <Preparation
+          active={screen === "prepare"}
+          onPreview={(profile) => {
+            setPreviewProfile(profile);
+            start();
+          }}
+        />
       )}
 
       {screen === "result" && (
@@ -342,8 +309,13 @@ export default function InterviewPrototype() {
 
       <footer className="app-footer">
         <span>
-          <i /> {screen === "experiment" ? "실제 API 연결" : "합성 데이터 · API 미연결"} ·{" "}
-          {screens[screen]} 화면
+          <i />{" "}
+          {screen === "experiment"
+            ? "실제 API 연결"
+            : screen === "prepare"
+              ? "프로필 조회 API 연결 · 면접은 PoC"
+              : "합성 데이터 · API 미연결"}{" "}
+          · {screens[screen]} 화면
         </span>
         <span>입력은 새로고침 시 사라집니다.</span>
         {screen === "interview" && (

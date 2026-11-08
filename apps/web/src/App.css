@@ -466,3 +466,40 @@ input[type="checkbox"] {
 .experiment-grid summary {
   cursor: pointer;
 }
+
+/* Lists/details scroll within the fixed preparation panels. */
+.prepare-grid .panel > * {
+  flex-shrink: 0;
+}
+.profile-list,
+.profile-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.profile-card .job {
+  flex: 1;
+  min-width: 0;
+}
+.profile-card strong,
+.profile-detail,
+.queue-list li {
+  overflow-wrap: anywhere;
+}
+.prepare-grid .queue-list {
+  flex: 0 0 auto;
+}
+.prepare-grid .materials textarea {
+  flex: 1 1 auto;
+  min-height: 160px;
+}
+.profile-detail {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 12px;
+}
