@@ -35,6 +35,7 @@ class Settings(BaseSettings):
     ollama_scheme: Literal["http", "https"]
     ollama_discovery_timeout_seconds: float = Field(gt=0, le=60)
     ollama_http_timeout_seconds: float = Field(gt=0)
+    ollama_generation_timeout_seconds: float = Field(gt=0)
     ollama_probe_model: NonEmpty
     ollama_keep_alive: KeepAlive
 

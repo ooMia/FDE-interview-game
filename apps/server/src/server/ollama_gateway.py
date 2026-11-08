@@ -5,10 +5,23 @@ from collections.abc import Callable
 from typing import cast
 
 import httpx
+from jsonschema.exceptions import ValidationError as SchemaValidationError
 from pydantic import ValidationError
+from referencing.exceptions import Unresolvable
 
+from .experiment_response import (
+    parse_experiment_response,
+    validate_experiment_schema,
+)
 from .ollama_host import HostResolutionError, resolve_windows_ollama_url
-from .ollama_types import ErrorCode, ModelDetail, ModelList, ModelShowRequest
+from .ollama_types import (
+    ErrorCode,
+    ExperimentRequest,
+    ExperimentResult,
+    ModelDetail,
+    ModelList,
+    ModelShowRequest,
+)
 from .settings import Settings, get_settings
 
 
@@ -41,7 +54,12 @@ class OllamaGateway:
         self.transport = transport
 
     async def _request(
-        self, method: str, path: str, body: dict[str, object] | None = None
+        self,
+        method: str,
+        path: str,
+        body: dict[str, object] | None = None,
+        *,
+        timeout: float | None = None,
     ) -> dict[str, object]:
         try:
             base_url = await asyncio.to_thread(self.resolver)
@@ -52,7 +70,9 @@ class OllamaGateway:
         try:
             async with httpx.AsyncClient(
                 base_url=base_url,
-                timeout=self.settings.ollama_http_timeout_seconds,
+                timeout=timeout
+                if timeout is not None
+                else self.settings.ollama_http_timeout_seconds,
                 transport=self.transport,
                 trust_env=False,
                 follow_redirects=False,
@@ -70,7 +90,7 @@ class OllamaGateway:
             raise OllamaCallError(
                 "connection", "Ollama connection failed.", retryable=True
             ) from exc
-        if response.status_code == 404 and path == "/api/show":
+        if response.status_code == 404 and path in ("/api/show", "/api/chat"):
             raise OllamaCallError("model_missing", "Model was not found.")
         if response.status_code in (429, 503):
             raise OllamaCallError(
@@ -81,7 +101,7 @@ class OllamaGateway:
                 "upstream_error", "Ollama returned an unsuccessful response."
             )
         try:
-            payload: object = response.json()
+            payload: object = await asyncio.to_thread(response.json)
         except ValueError as exc:
             raise OllamaCallError(
                 "invalid_output", "Invalid Ollama JSON response."
@@ -116,6 +136,41 @@ class OllamaGateway:
             raise OllamaCallError(
                 "invalid_output", "Invalid Ollama model details."
             ) from exc
+
+    async def chat(self, body: ExperimentRequest) -> ExperimentResult:
+        timeout = self.settings.ollama_generation_timeout_seconds
+        try:
+            async with asyncio.timeout(timeout):
+                await asyncio.to_thread(validate_experiment_schema, body.request.format)
+                payload = await self._request(
+                    "POST",
+                    "/api/chat",
+                    body.request.model_dump(mode="json", exclude_none=True),
+                    timeout=timeout,
+                )
+                try:
+                    return await asyncio.to_thread(
+                        parse_experiment_response, payload, body
+                    )
+                except (
+                    ValueError,
+                    SchemaValidationError,
+                    Unresolvable,
+                    RecursionError,
+                ) as exc:
+                    raise OllamaCallError(
+                        "invalid_output", "Invalid Ollama structured response."
+                    ) from exc
+        except TimeoutError as exc:
+            raise OllamaCallError(
+                "timeout",
+                "Ollama generation timed out.",
+                retryable=True,
+                request_id=body.request_id,
+            ) from exc
+        except OllamaCallError as exc:
+            exc.request_id = body.request_id
+            raise
 
 
 def get_ollama_gateway() -> OllamaGateway:

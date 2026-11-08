@@ -3,14 +3,12 @@
 from typing import Annotated, Literal, Self
 
 from fde_profile import JobProfile
-from pydantic import AwareDatetime, Field, JsonValue, model_validator
+from pydantic import AwareDatetime, Field, model_validator
 
 from .. import ollama_types
 from ..ollama_types import (
-    ChatRequest,
     Contract,
     ErrorCode,
-    GenerationMetrics,
     Identifier,
     ModelConfig,
 )
@@ -18,6 +16,8 @@ from ..ollama_types import (
 ModelDetail = ollama_types.ModelDetail
 ModelList = ollama_types.ModelList
 ModelShowRequest = ollama_types.ModelShowRequest
+ExperimentRequest = ollama_types.ExperimentRequest
+ExperimentResult = ollama_types.ExperimentResult
 ProfileDetail = JobProfile
 Level = Annotated[int, Field(ge=0, le=4)]
 
@@ -106,21 +106,6 @@ class InterviewResult(Contract):
         ):
             raise ValueError("Interrupted interviews have no final assessment")
         return self
-
-
-class ExperimentRequest(Contract):
-    request_id: Identifier
-    request: ChatRequest
-    expose_thinking: bool = False
-
-
-class ExperimentResult(Contract):
-    request_id: Identifier
-    value: JsonValue
-    content: str
-    thinking: str | None = None
-    raw_response: dict[str, JsonValue]
-    metrics: GenerationMetrics = Field(default_factory=GenerationMetrics)
 
 
 class ApiError(Contract):

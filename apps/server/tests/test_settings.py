@@ -34,6 +34,10 @@ def test_environment_overrides_dotenv_and_does_not_depend_on_cwd(
         ("FDE_OLLAMA_SCHEME", "ftp"),
         ("FDE_OLLAMA_DISCOVERY_TIMEOUT_SECONDS", "nan"),
         ("FDE_OLLAMA_HTTP_TIMEOUT_SECONDS", "-1"),
+        ("FDE_OLLAMA_GENERATION_TIMEOUT_SECONDS", "0"),
+        ("FDE_OLLAMA_GENERATION_TIMEOUT_SECONDS", "-1"),
+        ("FDE_OLLAMA_GENERATION_TIMEOUT_SECONDS", "nan"),
+        ("FDE_OLLAMA_GENERATION_TIMEOUT_SECONDS", "inf"),
         ("FDE_OLLAMA_PROBE_MODEL", ""),
     ],
 )
@@ -110,3 +114,13 @@ def test_default_dotenv_source_is_example(
     )
     expected = Settings(_env_file=None)
     assert Settings() == expected
+
+
+def test_generation_deadline_is_required_and_environment_overrides_example(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("FDE_OLLAMA_GENERATION_TIMEOUT_SECONDS", "45")
+    assert Settings().ollama_generation_timeout_seconds == 45
+    monkeypatch.delenv("FDE_OLLAMA_GENERATION_TIMEOUT_SECONDS")
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None)

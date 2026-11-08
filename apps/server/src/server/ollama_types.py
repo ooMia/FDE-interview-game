@@ -150,6 +150,7 @@ class ChatRequest(Contract):
 class ModelRequest(Contract):
     model: Identifier
 
+
 ModelShowRequest = ModelRequest
 
 
@@ -164,6 +165,21 @@ class GenerationMetrics(Contract):
     prompt_eval_duration: int | None = Field(default=None, ge=0)
     eval_count: int | None = Field(default=None, ge=0)
     eval_duration: int | None = Field(default=None, ge=0)
+
+
+class ExperimentRequest(Contract):
+    request_id: Identifier
+    request: ChatRequest
+    expose_thinking: bool = False
+
+
+class ExperimentResult(Contract):
+    request_id: Identifier
+    value: JsonValue
+    content: str
+    thinking: str | None = None
+    raw_response: dict[str, JsonValue]
+    metrics: GenerationMetrics = Field(default_factory=GenerationMetrics)
 
 
 class StructuredResult[T: BaseModel](Contract):
@@ -302,6 +318,8 @@ __all__ = [
     "CreateSessionRequest",
     "DeltaEvent",
     "ErrorResponse",
+    "ExperimentRequest",
+    "ExperimentResult",
     "FailedEvent",
     "GenerationMetrics",
     "ListResponse",
