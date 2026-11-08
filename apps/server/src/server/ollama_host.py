@@ -4,8 +4,7 @@ import errno
 import sys
 from ipaddress import IPv4Address
 
-from zeroconf import AddressResolverIPv4, IPVersion, Zeroconf
-from zeroconf import Error as ZeroconfError
+from zeroconf import AddressResolverIPv4, Error as ZeroconfError, IPVersion, Zeroconf
 
 from server.settings import get_settings
 
@@ -13,7 +12,12 @@ from server.settings import get_settings
 class HostResolutionError(RuntimeError):
     """A local discovery/selection failure, before any Ollama HTTP request."""
 
-    def __init__(self, code: str, message: str, addresses: tuple[str, ...] = ()):
+    code: str
+    addresses: tuple[str, ...]
+
+    def __init__(
+        self, code: str, message: str, addresses: tuple[str, ...] = ()
+    ) -> None:
         super().__init__(message)
         self.code = code
         self.addresses = addresses
