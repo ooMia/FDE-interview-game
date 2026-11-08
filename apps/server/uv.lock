@@ -415,6 +415,20 @@ wheels = [
 ]
 
 [[package]]
+name = "fde-profile"
+version = "0.1.0"
+source = { editable = "../../packages/fde-profile" }
+dependencies = [
+    { name = "pydantic" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "pydantic", specifier = ">=2.12,<3" }]
+
+[package.metadata.requires-dev]
+dev = [{ name = "pytest", specifier = ">=8,<10" }]
+
+[[package]]
 name = "googleapis-common-protos"
 version = "1.76.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1377,6 +1391,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi", extra = ["standard"] },
+    { name = "fde-profile" },
     { name = "httpx" },
     { name = "ollama" },
     { name = "pydantic" },
@@ -1395,6 +1410,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", extras = ["standard"], specifier = ">=0.162.2" },
+    { name = "fde-profile", editable = "../../packages/fde-profile" },
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "ollama", specifier = ">=0.6.3" },
     { name = "pydantic", specifier = ">=2.14.3" },
