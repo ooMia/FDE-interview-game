@@ -1,0 +1,123 @@
+"""Small asynchronous Ollama boundary; no retries or retained model state."""
+
+import asyncio
+from collections.abc import Callable
+from typing import cast
+
+import httpx
+from pydantic import ValidationError
+
+from .api.contracts import ModelDetail, ModelList, ModelShowRequest
+from .ollama_host import HostResolutionError, resolve_windows_ollama_url
+from .ollama_types import ErrorCode
+from .settings import Settings, get_settings
+
+
+class OllamaCallError(Exception):
+    def __init__(
+        self,
+        code: ErrorCode,
+        message: str,
+        *,
+        retryable: bool = False,
+        request_id: str | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.code: ErrorCode = code
+        self.message = message
+        self.retryable = retryable
+        self.request_id = request_id
+
+
+class OllamaGateway:
+    def __init__(
+        self,
+        settings: Settings,
+        *,
+        resolver: Callable[[], str],
+        transport: httpx.AsyncBaseTransport | None = None,
+    ) -> None:
+        self.settings = settings
+        self.resolver = resolver
+        self.transport = transport
+
+    async def _request(
+        self, method: str, path: str, body: dict[str, object] | None = None
+    ) -> dict[str, object]:
+        try:
+            base_url = await asyncio.to_thread(self.resolver)
+        except HostResolutionError as exc:
+            raise OllamaCallError(
+                "host_resolution", "Ollama host resolution failed.", retryable=True
+            ) from exc
+        try:
+            async with httpx.AsyncClient(
+                base_url=base_url,
+                timeout=self.settings.ollama_http_timeout_seconds,
+                transport=self.transport,
+                trust_env=False,
+                follow_redirects=False,
+            ) as client:
+                response = await client.request(method, path, json=body)
+        except httpx.TimeoutException as exc:
+            raise OllamaCallError(
+                "timeout", "Ollama request timed out.", retryable=True
+            ) from exc
+        except httpx.DecodingError as exc:
+            raise OllamaCallError(
+                "invalid_output", "Invalid Ollama response encoding."
+            ) from exc
+        except httpx.TransportError as exc:
+            raise OllamaCallError(
+                "connection", "Ollama connection failed.", retryable=True
+            ) from exc
+        if response.status_code == 404 and path == "/api/show":
+            raise OllamaCallError("model_missing", "Model was not found.")
+        if response.status_code in (429, 503):
+            raise OllamaCallError(
+                "overloaded", "Ollama is unavailable or overloaded.", retryable=True
+            )
+        if not response.is_success:
+            raise OllamaCallError(
+                "upstream_error", "Ollama returned an unsuccessful response."
+            )
+        try:
+            payload: object = response.json()
+        except ValueError as exc:
+            raise OllamaCallError(
+                "invalid_output", "Invalid Ollama JSON response."
+            ) from exc
+        if not isinstance(payload, dict):
+            raise OllamaCallError("invalid_output", "Invalid Ollama response object.")
+        if "error" in payload:
+            raise OllamaCallError("upstream_error", "Ollama returned an error.")
+        # JSON object keys are strings; isinstance above verifies the container.
+        return cast(dict[str, object], payload)
+
+    async def list_models(self) -> ModelList:
+        payload = await self._request("GET", "/api/tags")
+        if not isinstance(payload.get("models"), list):
+            raise OllamaCallError("invalid_output", "Invalid Ollama model list.")
+        try:
+            return ModelList.model_validate(payload)
+        except ValidationError as exc:
+            raise OllamaCallError(
+                "invalid_output", "Invalid Ollama model list."
+            ) from exc
+
+    async def show_model(self, body: ModelShowRequest) -> ModelDetail:
+        payload = await self._request(
+            "POST", "/api/show", body.model_dump(mode="json", exclude_none=True)
+        )
+        if not isinstance(payload.get("details"), dict):
+            raise OllamaCallError("invalid_output", "Invalid Ollama model details.")
+        try:
+            return ModelDetail.model_validate(payload)
+        except ValidationError as exc:
+            raise OllamaCallError(
+                "invalid_output", "Invalid Ollama model details."
+            ) from exc
+
+
+def get_ollama_gateway() -> OllamaGateway:
+    return OllamaGateway(get_settings(), resolver=resolve_windows_ollama_url)

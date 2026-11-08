@@ -183,7 +183,11 @@ pytest fixture 인자도 사용하는 함수마다 `pytest.MonkeyPatch`,
 서버 실행 후 `/docs`와 `/openapi.json`에서 현재 계약을 확인한다.
 Pydantic 타입과 등록된 라우터가 정본이며 별도 스키마 사본이나 TypeScript SDK는 없다.
 
-신규 경로의 성공 응답은 선언만 되어 있다. 유효한 요청은 공통 `501 not_implemented`,
-잘못된 입력은 FastAPI 기본 `422`를 반환한다. 기존 `/api/health`는 정상 응답을 유지한다.
-프로필 조회·면접 진행·모델 호출·웹 연결은 아직 실행되지 않는다.
+모델 목록 `GET /api/models`와 상세 `POST /api/models/show`는 요청마다 호스트를 조회하고
+Ollama `/api/tags`, `/api/show`를 실행한다. 상세 요청 예시는 `{"model":"team/model:q4"}`이다.
+연결·호스트 실패는 503, timeout은 504, 모델 없음은 404, 잘못된 upstream 응답은 502다.
+모델 설치·자동 재시도는 하지 않는다. 상세의 확장 메타데이터는 보존하며 지원 여부를 추정하지 않는다.
+나머지 8개 경로는 유효한 요청에 `501 not_implemented`, 잘못된 입력은 기본 `422`를 반환한다.
+기존 `/api/health`는 정상 응답을 유지한다. 실험 호출·프로필·면접·웹 연결은 아직 미구현이다.
+[실행 구현과 검증 기록](../../docs/tasks/2026-11-08-model-experiment-execution.md)을 참조한다.
 [화면별 API 매핑·결정·검증·인계](../../docs/tasks/2026-11-08-core-api-contracts.md)를 참고한다.

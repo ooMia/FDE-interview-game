@@ -42,8 +42,6 @@ CASES: list[tuple[str, str, dict[str, object] | None]] = [
     ),
     ("POST", "/api/interviews/i1/interrupt", None),
     ("GET", "/api/interviews/i1/result", None),
-    ("GET", "/api/models", None),
-    ("POST", "/api/models/show", {"model": "example"}),
     (
         "POST",
         "/api/experiments/chat",
