@@ -5,9 +5,10 @@ import json
 import httpx
 import pytest
 from fastapi.testclient import TestClient
-from ollama import Client
+from ollama import ChatResponse, Client
 from pydantic import BaseModel, ConfigDict
 from server.ollama_types import (
+    ChatRequest,
     ModelConfig,
     RuntimeOptions,
     build_chat_request,
@@ -43,7 +44,7 @@ def test_request_sdk_and_structured_parser_interoperate() -> None:
         think=False,
     )
     payload = build_chat_request(config, [], "Hello", Reply)
-    requests = []
+    requests: list[dict[str, object]] = []
 
     def respond(request: httpx.Request) -> httpx.Response:
         requests.append(json.loads(request.content))
@@ -60,10 +61,16 @@ def test_request_sdk_and_structured_parser_interoperate() -> None:
 
     # SDK encoding/decoding remains real; replace only remote HTTP I/O.
     sdk = Client(host="http://synthetic.test", transport=httpx.MockTransport(respond))
-    raw = sdk.chat(**payload.model_dump(mode="json", exclude_none=True))
+    raw: ChatResponse = sdk.chat(**payload.model_dump(mode="json", exclude_none=True))
     parsed = parse_structured_response(raw, Reply)
     assert parsed.value.answer == "Hello"
     assert parsed.raw.eval_count == 4
-    assert requests[0]["format"] == Reply.model_json_schema()
-    assert requests[0]["messages"][0]["content"] == config.system_prompt
-    assert requests[0]["keep_alive"] == settings.ollama_keep_alive
+
+    captured_request = requests[0]
+    app_request = captured_request.copy()
+    assert app_request.pop("tools", None) == []
+
+    wire_request = ChatRequest.model_validate(app_request)
+    assert wire_request.format == Reply.model_json_schema()
+    assert wire_request.messages[0].content == config.system_prompt
+    assert captured_request.get("keep_alive") == settings.ollama_keep_alive
