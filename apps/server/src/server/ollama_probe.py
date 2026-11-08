@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 import httpx
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, TypeAdapter, ValidationError
 
 from .ollama_host import HostResolutionError, resolve_windows_ollama_url
 from .ollama_types import (
@@ -17,6 +17,8 @@ from .ollama_types import (
     VersionResponse,
 )
 from .settings import get_settings
+
+_JSON_OBJECT = TypeAdapter(dict[str, object])
 
 
 def _transport_failure(exc: httpx.TransportError) -> tuple[str, str]:
@@ -70,8 +72,10 @@ def check_endpoint(
         data = response.json()
     except ValueError:
         return {**result, "stage": "json", "code": "invalid_json"}
-    if isinstance(data, dict) and data.get("error") is not None:
-        return {**result, "stage": "http", "code": "upstream_error"}
+    if isinstance(data, dict):
+        json_object = _JSON_OBJECT.validate_python(data, strict=True)
+        if json_object.get("error") is not None:
+            return {**result, "stage": "http", "code": "upstream_error"}
     try:
         parsed = response_type.model_validate(data)
     except ValidationError as exc:
