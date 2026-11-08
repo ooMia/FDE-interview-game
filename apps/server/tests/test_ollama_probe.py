@@ -85,7 +85,7 @@ def test_discovery_failure_reports_no_http_attempt(
     def unexpected_client(*args: object, **kwargs: object) -> Never:
         raise AssertionError("HTTP must not be attempted")
 
-    monkeypatch.setattr(probe.httpx, "Client", unexpected_client)
+    monkeypatch.setattr(httpx, "Client", unexpected_client)
     assert probe.main() == 1
     report = json.loads(capsys.readouterr().out)
     assert report["http_attempted"] is False
