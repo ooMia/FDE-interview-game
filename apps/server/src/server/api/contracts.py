@@ -3,9 +3,9 @@
 from typing import Annotated, Literal, Self
 
 from fde_profile import JobProfile
-from ollama import ListResponse, ShowResponse
-from pydantic import AwareDatetime, ConfigDict, Field, JsonValue, model_validator
+from pydantic import AwareDatetime, Field, JsonValue, model_validator
 
+from .. import ollama_types
 from ..ollama_types import (
     ChatRequest,
     Contract,
@@ -13,19 +13,13 @@ from ..ollama_types import (
     GenerationMetrics,
     Identifier,
     ModelConfig,
-    ModelRequest,
 )
 
+ModelDetail = ollama_types.ModelDetail
+ModelList = ollama_types.ModelList
+ModelShowRequest = ollama_types.ModelShowRequest
 ProfileDetail = JobProfile
-ModelList = ListResponse
-ModelShowRequest = ModelRequest
 Level = Annotated[int, Field(ge=0, le=4)]
-
-
-class ModelDetail(ShowResponse):
-    """SDK fields plus provider extension metadata, without inferred support."""
-
-    model_config = ConfigDict(extra="allow")
 
 
 class ProfileSummary(Contract):

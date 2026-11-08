@@ -7,9 +7,8 @@ from typing import cast
 import httpx
 from pydantic import ValidationError
 
-from .api.contracts import ModelDetail, ModelList, ModelShowRequest
 from .ollama_host import HostResolutionError, resolve_windows_ollama_url
-from .ollama_types import ErrorCode
+from .ollama_types import ErrorCode, ModelDetail, ModelList, ModelShowRequest
 from .settings import Settings, get_settings
 
 

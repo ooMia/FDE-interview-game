@@ -36,6 +36,15 @@ class Contract(BaseModel):
     )
 
 
+ModelList = ListResponse
+
+
+class ModelDetail(ShowResponse):
+    """SDK fields plus provider extension metadata, without inferred support."""
+
+    model_config = ConfigDict(extra="allow")
+
+
 class RuntimeOptions(Options):
     """SDK options plus JSON-only experimental options; bounded MVP generation."""
 
@@ -140,6 +149,8 @@ class ChatRequest(Contract):
 
 class ModelRequest(Contract):
     model: Identifier
+
+ModelShowRequest = ModelRequest
 
 
 class VersionResponse(Contract):
@@ -296,7 +307,10 @@ __all__ = [
     "ListResponse",
     "Message",
     "ModelConfig",
+    "ModelDetail",
+    "ModelList",
     "ModelRequest",
+    "ModelShowRequest",
     "Options",
     "ParsedResponse",
     "ProcessResponse",
