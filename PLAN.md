@@ -140,7 +140,7 @@
 
 # JD 프로필 조회 API와 준비 화면을 연결한다
 
-상태: 구현·작업별 리뷰 완료, 전체 리뷰 중. [구현 계획](docs/superpowers/plans/2026-11-08-profile-preparation.md)과 [설계·완료 기준](docs/superpowers/specs/2026-11-08-profile-preparation-design.md)을 따른다.
+상태: 완료. 작업별 명세·품질 리뷰와 전체 리뷰 승인. [구현 계획](docs/superpowers/plans/2026-11-08-profile-preparation.md)과 [설계·완료 기준](docs/superpowers/specs/2026-11-08-profile-preparation-design.md)을 따른다.
 
 - [x] 1. MVP 카탈로그 파일 로더와 선택적 콘텐츠 경로 설정을 구현한다.
 - [x] 2. 프로필 목록·상세 API와 안전한 404/503 응답을 연결한다.
@@ -148,4 +148,4 @@
 
 실행 방식: 작업별 새 구현 서브에이전트 → 명세·품질 리뷰 → 전체 리뷰. 같은 작업에서 실제 수정·검증이 3회 연속 실패하면 모델 격상 없이 중단·보고한다. 실제 면접 시작·새 JD 생성·영속 저장은 후속 범위다.
 
-3단계 구현·검증 증거는 [작업 기록](docs/tasks/2026-11-08-profile-preparation.md)에 기록한다. 작업별·전체 리뷰 완료 판정은 후속 리뷰 결과로 별도 확정한다.
+3단계 구현·검증 증거는 [작업 기록](docs/tasks/2026-11-08-profile-preparation.md)에 기록한다. 작업별·전체 리뷰는 수정 사항 없이 승인됐다. 검증과 리뷰 범위는 작업 기록을 따른다.
