@@ -1,10 +1,11 @@
 """Ollama SDK wire types and validated server contracts; no network or session state."""
 
 from collections.abc import Mapping, Sequence
-from typing import Annotated, Generic, Literal, TypeVar
+from typing import Annotated, Literal, Self, TypeVar
 
 from ollama import (
     ChatResponse,
+    Image,
     ListResponse,
     Message,
     Options,
@@ -17,10 +18,12 @@ from pydantic import (
     Field,
     JsonValue,
     StringConstraints,
+    TypeAdapter,
     model_validator,
 )
 
 from server.settings import get_settings
+
 
 Identifier = Annotated[str, StringConstraints(min_length=1, pattern=r"\S")]
 Think = bool | Identifier | None
@@ -40,10 +43,16 @@ class RuntimeOptions(Options):
     model_config = ConfigDict(
         extra="allow", strict=True, allow_inf_nan=False, validate_assignment=True
     )
-    __pydantic_extra__: dict[str, JsonValue] = Field(init=False)
     temperature: float | None = Field(default=None, ge=0)
     num_ctx: int | None = Field(default=None, gt=0)
     num_predict: int | None = Field(default=None, gt=0)
+
+    @model_validator(mode="after")
+    def validate_extensions(self) -> Self:
+        TypeAdapter(
+            dict[str, JsonValue], config=ConfigDict(allow_inf_nan=False)
+        ).validate_python(self.__pydantic_extra__ or {}, strict=True)
+        return self
 
 
 class ModelConfig(Contract):
@@ -98,15 +107,19 @@ class SessionView(Contract):
     busy: bool
 
 
-class ChatMessage(Message):
+class ChatMessage(BaseModel):
     """Text chat subset; preserve SDK thinking field separately from content."""
 
     model_config = ConfigDict(extra="forbid", strict=True)
     role: Literal["system", "user", "assistant"]
     content: str
+    thinking: str | None = None
+    images: Sequence[Image] | None = None
+    tool_calls: Sequence[Message.ToolCall] | None = None
+    tool_name: str | None = None
 
     @model_validator(mode="after")
-    def text_only(self):
+    def text_only(self) -> Self:
         if self.images or self.tool_calls or self.tool_name:
             raise ValueError("Only text messages are supported by this contract")
         return self
@@ -143,7 +156,7 @@ class GenerationMetrics(Contract):
     eval_duration: int | None = Field(default=None, ge=0)
 
 
-class StructuredResult(Contract, Generic[T]):
+class StructuredResult[T: BaseModel](Contract):
     request_id: Identifier
     session: SessionView
     value: T
@@ -153,7 +166,7 @@ class StructuredResult(Contract, Generic[T]):
     metrics: GenerationMetrics = Field(default_factory=GenerationMetrics)
 
 
-class ParsedResponse(Contract, Generic[T]):
+class ParsedResponse[T: BaseModel](Contract):
     """Internal validated result; raw contains thinking, so not a UI response."""
 
     value: T
@@ -193,7 +206,7 @@ class DeltaEvent(Contract):
     delta: str
 
 
-class CompletedEvent(Contract, Generic[T]):
+class CompletedEvent[T: BaseModel](Contract):
     type: Literal["completed"] = "completed"
     result: StructuredResult[T]
 
@@ -212,7 +225,7 @@ type StreamEvent[T: BaseModel] = Annotated[
 ]
 
 
-def build_chat_request(
+def build_chat_request[T: BaseModel](
     config: ModelConfig,
     history: Sequence[Message],
     text: str,
@@ -237,7 +250,7 @@ def build_chat_request(
     )
 
 
-def parse_structured_response(
+def parse_structured_response[T: BaseModel](
     response: Mapping[str, JsonValue] | ChatResponse,
     response_type: type[T],
 ) -> ParsedResponse[T]:
@@ -253,7 +266,8 @@ def parse_structured_response(
         raise ValueError("Ollama returned an error")
     if data.get("done") is not True or data.get("done_reason") != "stop":
         raise ValueError("Expected a completed generation with done_reason=stop")
-    if not isinstance(data.get("model"), str) or not data["model"].strip():
+    model = data.get("model")
+    if not isinstance(model, str) or not model.strip():
         raise ValueError("Missing response model")
     message = ChatMessage.model_validate(data.get("message"))
     if message.role != "assistant":
