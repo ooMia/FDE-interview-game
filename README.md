@@ -13,6 +13,8 @@ JD 기반의 가상 면접관과 면접을 연습하는 미니 게임 프로젝�
 Python 버전은 `apps/server/.python-version`, 웹 패키지 관리자 버전은 `apps/web/package.json`을 기준으로 한다.
 아래 명령은 저장소 루트에서 시작한다.
 
+최초 서버 설정은 [서버 환경 설정](apps/server/README.md#환경-설정)을 먼저 따른다. 기존 `.env`는 덮어쓰지 않는다.
+
 터미널 1 — 서버:
 
 ```sh

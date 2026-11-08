@@ -1,11 +1,11 @@
-# Instructions
+# FDE 서버
 
 ## 환경 설정
 
 최초 실행 전에 `apps/server`에서 `.env.example`을 `.env`로 복사한다(기존 `.env`는 유지).
 
 ```sh
-cp .env.example .env
+cp -n .env.example .env
 uv sync --locked
 ```
 
@@ -22,7 +22,7 @@ API 경로·role·이벤트·오류 식별자는 환경값이 아닌 프로토�
 ## 실행
 
 ```sh
-uv run uvicorn server.main:app --reload
+uv run --locked uvicorn server.main:app --reload --reload-dir src
 ```
 
 ## Windows Ollama 주소
@@ -197,7 +197,7 @@ Ollama `/api/tags`, `/api/show`를 실행한다. 상세 요청 예시는 `{"mode
 false이면 최상위 사고는 null이고 raw_response에서도 thinking 키를 재귀적으로 제거한다.
 실제 모델의 사고 옵션 지원 여부를 추정하지 않는다.
 
-**기존 apps/server/.env에도 `FDE_OLLAMA_GENERATION_TIMEOUT_SECONDS=120`을 추가해야 한다.**
+**기존 apps/server/.env의 `FDE_OLLAMA_GENERATION_TIMEOUT_SECONDS`도 예제 기준 300초로 설정한 뒤 서버를 재시작한다.**
 유한한 양수(초)로, 콜드 로드를 포함한 주소 조회·HTTP·응답 검증 전체 제한 시간이며 초과 시 504다.
 CPU 검증·JSON 디코딩은 작업 스레드에서 수행한다. 제한 시간 초과나 취소가 원격 GPU 계산이나
 이미 실행 중인 작업 스레드의 종료를 보장하지 않는다. 모델 조회·probe timeout은 기존 설정을 쓴다.
@@ -220,7 +220,8 @@ CPU 검증·JSON 디코딩은 작업 스레드에서 수행한다. 제한 시간
 ```
 
 나머지 프로필·면접 7개 경로는 유효한 요청에 `501 not_implemented`, 잘못된 입력은 기본 `422`를 반환한다.
-기존 `/api/health`는 정상 응답을 유지한다. 프로필·면접 진행·웹 연결은 아직 미구현이다.
+기존 `/api/health`는 정상 응답을 유지한다. 프로필·면접 진행은 아직 미구현이다. 웹 실험 화면은 모델 조회·구조화 생성 API를 호출한다.
+[웹 실행·사용 안내](../web/README.md)를 따른다.
 [실행 구현과 검증 기록](../../docs/tasks/2026-11-08-model-experiment-execution.md)을 참조한다.
 [화면별 API 매핑·결정·검증·인계](../../docs/tasks/2026-11-08-core-api-contracts.md)를 참고한다.
 
@@ -238,5 +239,6 @@ CPU 검증·JSON 디코딩은 작업 스레드에서 수행한다. 제한 시간
 실제 관측 모델·버전·결과와 자동 검사 범위는 [실행 검증 기록](../../docs/tasks/2026-11-08-model-experiment-execution.md#3단계-회귀-검사와-실기-확인)을 참조한다.
 
 관측한 실기에서는 초기 120초 요청이 timeout이었고, 같은 모델의 프로세스 한정 300초 진단은 첫 성공까지 약 147초였다.
-이후 기존 120초 설정의 warm 요청 3회는 모두 성공했다. 초기 로드와 실제 환경에 따라 생성 제한 시간을 명시적으로 조정할 수 있으며,
-이 결과만으로 예제 기본값이나 실제 `.env`를 자동 변경하지 않는다. 세부 측정은 위 검증 기록에 남겼다.
+이후 당시 120초 설정의 warm 요청 3회는 모두 성공했다. 후속 웹 연결 준비에서 예제 기본값은 300초로 변경했다.
+이는 임시 보수적 기본값이며 cold/warm·thinking별 지연 상한을 보장하지 않는다. 실제 `.env`에는 별도 적용·재시작이 필요하다.
+세부 측정은 위 검증 기록, 현재 예제는 [.env.example](.env.example)을 따른다.
