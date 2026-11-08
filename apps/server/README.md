@@ -74,9 +74,11 @@ OS 명령 실행, OS별 분기, 시스템 DNS resolver, 고정 IP fallback은 �
 from pydantic import BaseModel, ConfigDict
 from server.ollama_types import ModelConfig, RuntimeOptions, build_chat_request
 
+
 class Reply(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     reply: str
+
 
 config = ModelConfig(
     model="gemma4:e4b-it-q4_K_M",
