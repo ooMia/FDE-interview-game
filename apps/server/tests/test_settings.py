@@ -122,3 +122,27 @@ def test_generation_deadline_is_required_and_environment_overrides_example(
     monkeypatch.delenv("FDE_OLLAMA_GENERATION_TIMEOUT_SECONDS")
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+
+def test_profile_content_directory_is_optional_when_unset(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("FDE_PROFILE_CONTENT_DIR", raising=False)
+    assert Settings(_env_file=None).profile_content_dir is None
+
+
+@pytest.mark.parametrize("value", ["", " ", "\t\n"])
+def test_profile_content_directory_rejects_blank_values(
+    monkeypatch: pytest.MonkeyPatch,
+    value: str,
+) -> None:
+    monkeypatch.setenv("FDE_PROFILE_CONTENT_DIR", value)
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None)
+
+
+def test_profile_content_directory_environment_overrides_example(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("FDE_PROFILE_CONTENT_DIR", "synthetic/content")
+    assert Settings().profile_content_dir == "synthetic/content"

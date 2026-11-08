@@ -13,11 +13,19 @@ uv sync --locked
 `pydantic-settings`가 실행 위치와 무관하게 `apps/server/.env`를 읽고, 셸 환경변수가 우선한다.
 루트 `.env`는 MCP/Tunnel 자격증명용이며 서버에서 읽지 않는다. 실제 `.env`는 Git에서 제외한다.
 컨테이너에서는 같은 `FDE_*` 환경변수를 직접 주입한다. 서버 코드는 환경별 기본 문자열을 숨겨두지 않으므로
-설정이 없거나 잘못되면 시작/진단 전에 ValidationError가 발생한다. probe에서는 `invalid_settings`와 `http_attempted=false`로 표시한다.
+필수 설정이 없거나 값이 잘못되면 시작/진단 전에 ValidationError가 발생한다. probe에서는 `invalid_settings`와 `http_attempted=false`로 표시한다.
 
 호스트명·선택 대역·프로토콜·포트·진단 모델·조회/HTTP timeout·전체 생성 deadline·기본 keep_alive·API 제목을 설정할 수 있다.
 세션 요청의 명시 설정은 기본값보다 우선한다. 서버 초기화 설정 변경 후에는 재시작한다.
 API 경로·role·이벤트·오류 식별자는 환경값이 아닌 프로토콜 계약이다.
+
+선택적 `FDE_PROFILE_CONTENT_DIR`는 JD 콘텐츠 루트다. 예제의 `../../content/jd-research`처럼
+상대 경로는 실행 위치와 무관하게 `apps/server` 기준으로 해석한다.
+`catalog/initial-mvp.json`, `schemas/mvp-catalog.schema.json`, 카탈로그에서 채택한
+`profiles/<profile_id>.json`이 필요하며 참고·제외·그 밖의 JSON은 자동 등록하지 않는다.
+미설정은 `None`으로 허용하며 프로필 API만 503을 반환하도록 연결하는 설정이다.
+빈 값이나 공백은 설정 오류다. 경로·콘텐츠 변경을 반영하려면 서버를 재시작한다.
+실제 `.env`에는 별도 적용해야 하며, 현재 파일 로더·설정 구현만으로 HTTP 동작이 바뀌지는 않는다.
 
 ## 실행
 

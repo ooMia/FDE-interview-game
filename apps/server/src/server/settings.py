@@ -23,6 +23,7 @@ class Settings(BaseSettings):
         hide_input_in_errors=True,
     )
     api_title: NonEmpty
+    profile_content_dir: NonEmpty | None = None
     ollama_hostname: Annotated[
         str,
         StringConstraints(
