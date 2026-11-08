@@ -448,3 +448,21 @@ input[type="checkbox"] {
   background: #f4f5ee;
   color: #253b2d;
 }
+
+.experiment-grid pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    11px/1.6 ui-monospace,
+    monospace;
+}
+.experiment-grid .request textarea {
+  min-height: 180px;
+  resize: none;
+}
+.experiment-grid details {
+  font-size: 12px;
+}
+.experiment-grid summary {
+  cursor: pointer;
+}

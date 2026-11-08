@@ -1,6 +1,7 @@
 // Throwaway PoC: four B-layout combinations on /?variant=B1|B2|B3|B4.
 import { useEffect, useState, type ReactNode } from "react";
 import "./App.css";
+import Experiment from "./features/experiment/Experiment";
 
 const variants = [
   { id: "B1", name: "기준", questionHeight: 190, historyWidth: 288 },
@@ -37,6 +38,7 @@ function Panel({ area, title, children }: { area: string; title: string; childre
 export default function InterviewPrototype() {
   const [variant, setVariant] = useState(readVariant);
   const [screen, setScreen] = useState<Screen>("interview");
+  const [experimentOpened, setExperimentOpened] = useState(false);
   const [selected, setSelected] = useState([0]);
   const [draft, setDraft] = useState("");
   const [answers, setAnswers] = useState<string[]>([]);
@@ -105,7 +107,10 @@ export default function InterviewPrototype() {
             <button
               key={id}
               aria-current={screen === id ? "page" : undefined}
-              onClick={() => setScreen(id as Screen)}
+              onClick={() => {
+                if (id === "experiment") setExperimentOpened(true);
+                setScreen(id as Screen);
+              }}
             >
               <span>0{index + 1}</span> {name}
             </button>
@@ -333,56 +338,12 @@ export default function InterviewPrototype() {
         </main>
       )}
 
-      {screen === "experiment" && (
-        <main className="experiment-grid">
-          <Panel area="settings" title="생성 설정">
-            <p className="muted">면접 화면과 분리한 설정 배치 예시</p>
-            <label className="field">
-              모델
-              <input defaultValue="example-model" />
-            </label>
-            <label className="field">
-              사고 옵션
-              <select defaultValue="default">
-                <option value="default">모델 기본값</option>
-                <option value="true">사용 요청</option>
-                <option value="false">사용 안 함 요청</option>
-              </select>
-            </label>
-            <label className="field">
-              Temperature
-              <input type="number" defaultValue="0.7" min="0" step="0.1" />
-            </label>
-            <small className="muted">모델 목록·옵션 지원 여부 미확인</small>
-          </Panel>
-          <Panel area="request" title="JSON 요청 편집">
-            <textarea
-              className="code"
-              aria-label="JSON 요청 예시"
-              defaultValue={
-                '{\n  "model": "example-model",\n  "stream": true,\n  "messages": [\n    {\n      "role": "user",\n      "content": "합성 답변 예시"\n    }\n  ]\n}'
-              }
-            />
-            <small className="muted">독립된 편집 예시 · 생성 설정과 동기화·실행 미연결</small>
-          </Panel>
-          <Panel area="raw" title="원문 응답 열람">
-            <p className="muted">합성 응답 · 사고와 최종 내용을 분리합니다.</p>
-            <article>
-              <small>사고 출력 / thinking</small>
-              <pre>고객의 목표를 구체화할{"\n"}확인 질문을 구성한다.</pre>
-            </article>
-            <article>
-              <small>최종 내용 / content</small>
-              <pre>성공 여부를 판단할 지표를{"\n"}하나만 골라 주시겠어요?</pre>
-            </article>
-            <small className="muted">실제 요청·응답·통계 기록은 추후 연결</small>
-          </Panel>
-        </main>
-      )}
+      {experimentOpened && <Experiment active={screen === "experiment"} />}
 
       <footer className="app-footer">
         <span>
-          <i /> 합성 데이터 · API 미연결 · {screens[screen]} 화면
+          <i /> {screen === "experiment" ? "실제 API 연결" : "합성 데이터 · API 미연결"} ·{" "}
+          {screens[screen]} 화면
         </span>
         <span>입력은 새로고침 시 사라집니다.</span>
         {screen === "interview" && (
