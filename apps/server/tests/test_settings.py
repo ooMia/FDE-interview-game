@@ -1,13 +1,19 @@
+from pathlib import Path
+from typing import Never
+
 import pytest
 
 pytestmark = pytest.mark.integration
 from pydantic import ValidationError
+
 from server.settings import Settings
 
 
 def test_environment_overrides_dotenv_and_does_not_depend_on_cwd(
-    tmp_path, monkeypatch, example_server_environment
-):
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    example_server_environment: dict[str, str | None],
+) -> None:
     local = tmp_path / ".env"
     local.write_text(
         "\n".join(f"{key}={value}" for key, value in example_server_environment.items())
@@ -31,20 +37,27 @@ def test_environment_overrides_dotenv_and_does_not_depend_on_cwd(
         ("FDE_OLLAMA_PROBE_MODEL", ""),
     ],
 )
-def test_rejects_invalid_environment(name, value, monkeypatch):
+def test_rejects_invalid_environment(
+    name: str, value: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
     monkeypatch.setenv(name, value)
     with pytest.raises(ValidationError):
         Settings()
 
 
-def test_missing_required_setting_fails_without_hidden_host_fallback(monkeypatch):
+def test_missing_required_setting_fails_without_hidden_host_fallback(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     monkeypatch.delenv("FDE_OLLAMA_HOSTNAME", raising=False)
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
 
 
-def test_model_request_default_uses_environment_but_explicit_value_wins(monkeypatch):
+def test_model_request_default_uses_environment_but_explicit_value_wins(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     from pydantic import BaseModel
+
     from server.ollama_types import ModelConfig, build_chat_request
 
     class Reply(BaseModel):
@@ -56,14 +69,16 @@ def test_model_request_default_uses_environment_but_explicit_value_wins(monkeypa
     assert build_chat_request(config, [], "hello", Reply).keep_alive == "1m"
 
 
-def test_probe_config_error_does_not_attempt_network(monkeypatch, capsys):
+def test_probe_config_error_does_not_attempt_network(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
     import json
 
     import server.ollama_probe as probe
 
     monkeypatch.setenv("FDE_OLLAMA_PORT", "invalid")
 
-    def unexpected():
+    def unexpected() -> Never:
         raise AssertionError("Do not resolve on config failure")
 
     monkeypatch.setattr(probe, "resolve_windows_ollama_url", unexpected)
@@ -73,9 +88,10 @@ def test_probe_config_error_does_not_attempt_network(monkeypatch, capsys):
     assert report["http_attempted"] is False
 
 
-def test_example_environment_is_valid_without_requiring_specific_values(monkeypatch):
+def test_example_environment_is_valid_without_requiring_specific_values(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     import os
-    from pathlib import Path
 
     # Validate the example directly, without environment overrides.
     for key in os.environ:
@@ -84,8 +100,13 @@ def test_example_environment_is_valid_without_requiring_specific_values(monkeypa
     Settings(_env_file=Path(__file__).resolve().parents[1] / ".env.example")
 
 
-def test_default_dotenv_source_is_example(example_server_environment):
-    from pathlib import Path
-    assert Settings.model_config["env_file"] == Path(__file__).resolve().parents[1] / ".env.example"
+def test_default_dotenv_source_is_example(
+    example_server_environment: dict[str, str | None],
+) -> None:
+
+    assert (
+        Settings.model_config.get("env_file")
+        == Path(__file__).resolve().parents[1] / ".env.example"
+    )
     expected = Settings(_env_file=None)
     assert Settings() == expected

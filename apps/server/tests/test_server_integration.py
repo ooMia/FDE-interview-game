@@ -7,6 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 from ollama import Client
 from pydantic import BaseModel, ConfigDict
+
 from server.ollama_types import (
     ModelConfig,
     RuntimeOptions,
@@ -18,7 +19,7 @@ from server.settings import get_settings
 pytestmark = pytest.mark.integration
 
 
-def test_fastapi_health_and_openapi_use_validated_settings():
+def test_fastapi_health_and_openapi_use_validated_settings() -> None:
     from server.main import app
 
     with TestClient(app) as client:
@@ -30,7 +31,7 @@ def test_fastapi_health_and_openapi_use_validated_settings():
         assert "/api/health" in schema["paths"]
 
 
-def test_request_sdk_and_structured_parser_interoperate():
+def test_request_sdk_and_structured_parser_interoperate() -> None:
     class Reply(BaseModel):
         model_config = ConfigDict(extra="forbid", strict=True)
         answer: str
@@ -45,7 +46,7 @@ def test_request_sdk_and_structured_parser_interoperate():
     payload = build_chat_request(config, [], "Hello", Reply)
     requests = []
 
-    def respond(request):
+    def respond(request: httpx.Request) -> httpx.Response:
         requests.append(json.loads(request.content))
         return httpx.Response(
             200,

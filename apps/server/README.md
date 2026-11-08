@@ -163,3 +163,14 @@ uv run --locked pytest  # 두 그룹 전체
 통합 테스트의 원격 HTTP만 MockTransport로 대체하므로 Windows·인터넷·모델 설치가 필요하지 않다.
 두 그룹 모두 합성 데이터와 예제 환경변수를 사용한다. 실제 Windows 연결은 위 `python -m server.ollama_probe`로 별도 확인한다.
 테스트 미수집(exit code 5)을 성공으로 보고하지 않는다.
+
+## 함수 타입 작성 기준
+
+서버 소스와 테스트의 함수는 인자와 반환 타입을 명시한다(`self`·`cls`는 생략).
+pytest fixture 인자도 사용하는 함수마다 `pytest.MonkeyPatch`,
+`pytest.CaptureFixture[str]`, `pathlib.Path` 등으로 명시한다.
+여러 종류의 값을 담는 테스트 상태는 `TypedDict`로 구조를 표현하고,
+항상 예외를 발생시키는 목 함수는 `Never`, 자신을 반환하는 메서드는 `Self`를 사용한다.
+
+`uv run --locked pyright`는 소스와 테스트 모두에서 인자 타입 누락과
+미확정 타입을 오류로 검사한다. 이 설정은 전체 strict 모드와는 별개다.

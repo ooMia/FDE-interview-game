@@ -1,16 +1,20 @@
 """All server tests load example settings; developer dotenv is never read."""
+
 import os
 from pathlib import Path
 
 import pytest
 from dotenv import dotenv_values
+
 from server.settings import Settings
 
 EXAMPLE_ENV = Path(__file__).resolve().parents[1] / ".env.example"
 
 
 @pytest.fixture(autouse=True)
-def example_server_environment(monkeypatch):
+def example_server_environment(
+    monkeypatch: pytest.MonkeyPatch,
+) -> dict[str, str | None]:
     for key in list(os.environ):
         if key.startswith("FDE_"):
             monkeypatch.delenv(key)

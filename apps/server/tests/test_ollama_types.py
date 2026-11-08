@@ -1,8 +1,10 @@
 import pytest
+from pydantic import JsonValue
 
 pytestmark = pytest.mark.unit
 from ollama import ChatResponse, Message
 from pydantic import BaseModel, ConfigDict, ValidationError
+
 from server.ollama_types import (
     ConfigureSessionRequest,
     ModelConfig,
@@ -20,7 +22,7 @@ class Reply(BaseModel):
     answer: str
 
 
-def response(**changes):
+def response(**changes: JsonValue) -> dict[str, JsonValue]:
     return {
         "model": "test:model",
         "done": True,
@@ -35,12 +37,14 @@ def response(**changes):
     }
 
 
-def test_builds_sdk_compatible_request_with_schema_and_independent_history():
+def test_builds_sdk_compatible_request_with_schema_and_independent_history() -> None:
     config = ModelConfig(
         model="test:model",
         system_prompt="system",
         think=False,
-        options=RuntimeOptions(temperature=0, experimental={"enabled": True}),
+        options=RuntimeOptions.model_validate(
+            {"temperature": 0, "experimental": {"enabled": True}}
+        ),
     )
     history = [
         Message(role="user", content="first"),
@@ -75,14 +79,14 @@ def test_builds_sdk_compatible_request_with_schema_and_independent_history():
         {"model": "m", "options": {"experimental": object()}},
     ],
 )
-def test_rejects_invalid_config(data):
+def test_rejects_invalid_config(data: dict[str, object]) -> None:
     with pytest.raises(ValidationError):
         ModelConfig.model_validate(data)
 
 
-def test_configure_requires_explicit_history_policy_and_prompt_uses_schema_id():
+def test_configure_requires_explicit_history_policy_and_prompt_uses_schema_id() -> None:
     with pytest.raises(ValidationError):
-        ConfigureSessionRequest(config=ModelConfig(model="m"))
+        ConfigureSessionRequest.model_validate({"config": ModelConfig(model="m")})
     prompt = PromptRequest(
         request_id="r1",
         text="exact text ",
@@ -97,7 +101,7 @@ def test_configure_requires_explicit_history_policy_and_prompt_uses_schema_id():
         )
 
 
-def test_parses_validated_value_and_keeps_thinking_separate():
+def test_parses_validated_value_and_keeps_thinking_separate() -> None:
     parsed = parse_structured_response(response(), Reply)
     assert isinstance(parsed.raw, ChatResponse)
     assert parsed.value == Reply(answer="ok")
@@ -125,12 +129,14 @@ def test_parses_validated_value_and_keeps_thinking_separate():
         },
     ],
 )
-def test_rejects_incomplete_malformed_or_nonstructured_response(changes):
+def test_rejects_incomplete_malformed_or_nonstructured_response(
+    changes: dict[str, JsonValue],
+) -> None:
     with pytest.raises((ValidationError, ValueError)):
         parse_structured_response(response(**changes), Reply)
 
 
-def test_result_schema_round_trips_without_leaking_thinking_by_default():
+def test_result_schema_round_trips_without_leaking_thinking_by_default() -> None:
     parsed = parse_structured_response(response(), Reply)
     view = SessionView(
         session_id="s", revision=1, generation=0, committed_turns=1, busy=False
@@ -149,7 +155,7 @@ def test_result_schema_round_trips_without_leaking_thinking_by_default():
     assert "value" in StructuredResult[Reply].model_json_schema()["properties"]
 
 
-def test_sdk_signature_accepts_request_and_default_think_is_omitted():
+def test_sdk_signature_accepts_request_and_default_think_is_omitted() -> None:
     import inspect
 
     from ollama import AsyncClient
@@ -160,8 +166,9 @@ def test_sdk_signature_accepts_request_and_default_think_is_omitted():
     assert "think" not in kwargs
 
 
-def test_stream_event_discriminator_and_json_schema():
+def test_stream_event_discriminator_and_json_schema() -> None:
     from pydantic import TypeAdapter
+
     from server.ollama_types import DeltaEvent, StreamEvent
 
     adapter = TypeAdapter(StreamEvent[Reply])
@@ -181,14 +188,14 @@ def test_stream_event_discriminator_and_json_schema():
         adapter.validate_python({"type": "unknown"})
 
 
-def test_raw_metrics_are_strict_and_extensions_are_json_only():
+def test_raw_metrics_are_strict_and_extensions_are_json_only() -> None:
     with pytest.raises(ValidationError):
         parse_structured_response(response(eval_count="5"), Reply)
     with pytest.raises(ValidationError):
-        RuntimeOptions(experiment={"nested": float("nan")})
+        RuntimeOptions.model_validate({"experiment": {"nested": float("nan")}})
 
 
-def test_model_queries_reuse_public_sdk_types():
+def test_model_queries_reuse_public_sdk_types() -> None:
     from server.ollama_types import ListResponse, ProcessResponse, ShowResponse
 
     assert ListResponse.model_validate({"models": []}).models == []

@@ -2,7 +2,7 @@
 
 from ipaddress import IPv4Network
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import Field, StringConstraints
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -37,6 +37,10 @@ class Settings(BaseSettings):
     ollama_http_timeout_seconds: float = Field(gt=0)
     ollama_probe_model: NonEmpty
     ollama_keep_alive: KeepAlive
+
+    def __init__(self, **values: Any) -> None:
+        """Fields may come from environment sources, not constructor arguments."""
+        super().__init__(**values)
 
 
 def get_settings() -> Settings:
