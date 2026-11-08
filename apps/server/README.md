@@ -15,7 +15,7 @@ uv sync --locked
 컨테이너에서는 같은 `FDE_*` 환경변수를 직접 주입한다. 서버 코드는 환경별 기본 문자열을 숨겨두지 않으므로
 설정이 없거나 잘못되면 시작/진단 전에 ValidationError가 발생한다. probe에서는 `invalid_settings`와 `http_attempted=false`로 표시한다.
 
-호스트명·선택 대역·프로토콜·포트·진단 모델·조회/HTTP timeout·기본 keep_alive·API 제목을 설정할 수 있다.
+호스트명·선택 대역·프로토콜·포트·진단 모델·조회/HTTP timeout·전체 생성 deadline·기본 keep_alive·API 제목을 설정할 수 있다.
 세션 요청의 명시 설정은 기본값보다 우선한다. 서버 초기화 설정 변경 후에는 재시작한다.
 API 경로·role·이벤트·오류 식별자는 환경값이 아닌 프로토콜 계약이다.
 
@@ -187,7 +187,56 @@ Pydantic 타입과 등록된 라우터가 정본이며 별도 스키마 사본�
 Ollama `/api/tags`, `/api/show`를 실행한다. 상세 요청 예시는 `{"model":"team/model:q4"}`이다.
 연결·호스트 실패는 503, timeout은 504, 모델 없음은 404, 잘못된 upstream 응답은 502다.
 모델 설치·자동 재시도는 하지 않는다. 상세의 확장 메타데이터는 보존하며 지원 여부를 추정하지 않는다.
-나머지 8개 경로는 유효한 요청에 `501 not_implemented`, 잘못된 입력은 기본 `422`를 반환한다.
-기존 `/api/health`는 정상 응답을 유지한다. 실험 호출·프로필·면접·웹 연결은 아직 미구현이다.
+실험 `POST /api/experiments/chat`은 호출자가 보낸 대화·모델·설정으로 `/api/chat`을 한 번 실행한다.
+서버에 이력을 저장하지 않으며 새 대화는 과거 메시지를 제외해서 요청한다.
+`request_id`는 오류를 포함한 응답의 상관관계 ID이며 중복 실행 방지·결과 캐시를 보장하지 않는다.
+`format`은 Draft 2020-12 JSON Schema다. 잘못된 스키마·지원하지 않는 dialect·외부/깨진 참조는
+송신 전에 기본 형태의 422로 거부한다. fragment 및 내장 $id를 통한 내부 참조는 허용하며 원격 스키마는 조회하지 않는다.
+완료된 assistant 응답의 JSON 값과 스키마를 검증한 결과만 반환한다. 잘리거나 잘못된 출력은 502다.
+`think` 생략/false/문자열은 그대로 전달하며 `expose_thinking`은 응답 표시만 제어한다.
+false이면 최상위 사고는 null이고 raw_response에서도 thinking 키를 재귀적으로 제거한다.
+실제 모델의 사고 옵션 지원 여부를 추정하지 않는다.
+
+**기존 apps/server/.env에도 `FDE_OLLAMA_GENERATION_TIMEOUT_SECONDS=120`을 추가해야 한다.**
+유한한 양수(초)로, 콜드 로드를 포함한 주소 조회·HTTP·응답 검증 전체 제한 시간이며 초과 시 504다.
+CPU 검증·JSON 디코딩은 작업 스레드에서 수행한다. 제한 시간 초과나 취소가 원격 GPU 계산이나
+이미 실행 중인 작업 스레드의 종료를 보장하지 않는다. 모델 조회·probe timeout은 기존 설정을 쓴다.
+
+요청 예시(모델명은 `/api/models`에 반환된 설치 모델로 바꾼다):
+
+```json
+{
+  "request_id": "synthetic-1",
+  "request": {
+    "model": "example",
+    "messages": [{"role": "user", "content": "Return a JSON object with reply equal to hello."}],
+    "format": {
+      "type": "object", "properties": {"reply": {"type": "string"}},
+      "required": ["reply"], "additionalProperties": false
+    }
+  },
+  "expose_thinking": false
+}
+```
+
+나머지 프로필·면접 7개 경로는 유효한 요청에 `501 not_implemented`, 잘못된 입력은 기본 `422`를 반환한다.
+기존 `/api/health`는 정상 응답을 유지한다. 프로필·면접 진행·웹 연결은 아직 미구현이다.
 [실행 구현과 검증 기록](../../docs/tasks/2026-11-08-model-experiment-execution.md)을 참조한다.
 [화면별 API 매핑·결정·검증·인계](../../docs/tasks/2026-11-08-core-api-contracts.md)를 참고한다.
+
+## 모델 API 실기 확인
+
+`apps/server`에서 위 실행 명령으로 서버를 시작하고 `http://127.0.0.1:8000/docs`를 연다.
+
+1. `GET /api/models`를 실행한다. 반환된 설치 모델의 정확한 이름을 선택한다. 빈 목록이면 중단하고 모델을 자동 설치하지 않는다.
+2. `POST /api/models/show`에 `{"model":"선택한 모델명"}`을 보낸다. `capabilities`와 `thinking` 메타데이터를 확인한다. 옵션 값이 없으면 지원 여부를 미확인으로 남긴다.
+3. `POST /api/experiments/chat`에 위 JSON 예시를 보내되 `request.model`을 선택한 모델명으로 바꾼다. 합성 질문만 사용하고, 200 응답의 `value`가 스키마를 만족하며 `raw_response.done=true`, `done_reason=stop`인지 확인한다.
+4. 상세 메타데이터가 허용한 `think` 값만 사용해 반복한다. `think`는 생성 설정이고 `expose_thinking`은 표시 설정이다. false일 때 최상위 `thinking=null`이고 raw_response에도 thinking 키가 없어야 한다. true일 때 모델이 사고를 반환했다면 별도 필드에서 확인한다.
+
+요청 설정 전달은 자동 테스트로, 실제 모델 적용은 실기 관찰로 구분한다. 실패 시 HTTP 상태·안전한 오류 코드·request_id를 기록한다.
+504는 생성 제한 시간 초과이며 성공으로 처리하지 않는다. 재현을 위해 `.env.example`의 timeout 주석도 확인한다.
+실제 관측 모델·버전·결과와 자동 검사 범위는 [실행 검증 기록](../../docs/tasks/2026-11-08-model-experiment-execution.md#3단계-회귀-검사와-실기-확인)을 참조한다.
+
+관측한 실기에서는 초기 120초 요청이 timeout이었고, 같은 모델의 프로세스 한정 300초 진단은 첫 성공까지 약 147초였다.
+이후 기존 120초 설정의 warm 요청 3회는 모두 성공했다. 초기 로드와 실제 환경에 따라 생성 제한 시간을 명시적으로 조정할 수 있으며,
+이 결과만으로 예제 기본값이나 실제 `.env`를 자동 변경하지 않는다. 세부 측정은 위 검증 기록에 남겼다.
