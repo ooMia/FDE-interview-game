@@ -3,6 +3,16 @@ import { defineConfig, lazyPlugins } from "vite-plus";
 
 // https://vite.dev/config/
 export default defineConfig({
+  server: {
+    proxy: {
+      "/api": {
+        target: "http://127.0.0.1:8000",
+        // Allow the server's 300-second generation deadline to return its error.
+        timeout: 330_000,
+        proxyTimeout: 330_000,
+      },
+    },
+  },
   fmt: {},
   lint: {
     plugins: ["react", "typescript", "oxc"],
