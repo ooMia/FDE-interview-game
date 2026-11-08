@@ -1,14 +1,13 @@
 """Exercise the public schema against real profiles and invalid authoring input."""
 
+import json
 from copy import deepcopy
 from datetime import date, datetime
-import json
 from pathlib import Path
 
+import fde_profiles
 import pytest
 from pydantic import ValidationError
-
-import fde_profiles
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = sorted((ROOT / "profiles").glob("*.json"))

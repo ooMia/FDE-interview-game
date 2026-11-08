@@ -10,11 +10,10 @@ from pathlib import Path
 from string import Template
 from urllib.parse import unquote, urlsplit
 
+from fde_profiles import JobProfile
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError, ValidationError
 from pydantic import ValidationError as ProfileValidationError
-
-from fde_profiles import JobProfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = ROOT / "schemas/job-profile.schema.json"

@@ -2,7 +2,6 @@ import pytest
 
 pytestmark = pytest.mark.integration
 from pydantic import ValidationError
-
 from server.settings import Settings
 
 
@@ -46,7 +45,6 @@ def test_missing_required_setting_fails_without_hidden_host_fallback(monkeypatch
 
 def test_model_request_default_uses_environment_but_explicit_value_wins(monkeypatch):
     from pydantic import BaseModel
-
     from server.ollama_types import ModelConfig, build_chat_request
 
     class Reply(BaseModel):

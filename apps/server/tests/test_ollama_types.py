@@ -3,7 +3,6 @@ import pytest
 pytestmark = pytest.mark.unit
 from ollama import ChatResponse, Message
 from pydantic import BaseModel, ConfigDict, ValidationError
-
 from server.ollama_types import (
     ConfigureSessionRequest,
     ModelConfig,
@@ -163,7 +162,6 @@ def test_sdk_signature_accepts_request_and_default_think_is_omitted():
 
 def test_stream_event_discriminator_and_json_schema():
     from pydantic import TypeAdapter
-
     from server.ollama_types import DeltaEvent, StreamEvent
 
     adapter = TypeAdapter(StreamEvent[Reply])
