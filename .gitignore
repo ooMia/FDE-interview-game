@@ -8,8 +8,8 @@
 graft/
 .ruff_cache/
 
-# graft's local repository settings — not committed.
-/.graft/
+# Graft metadata is local, including nested application directories.
+.graft/
 
 # Python build and test caches.
 __pycache__/
@@ -19,3 +19,6 @@ __pycache__/
 
 # Generated Pyright stubs; the typed packages own their source annotations.
 /typings/
+
+# Personal editor settings are not a shared project contract.
+/.vscode/settings.json
