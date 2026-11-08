@@ -50,7 +50,7 @@ Task 1은 콘텐츠 읽기·검증과 설정, Task 2는 HTTP 변환·오류, Tas
 - Produces: `Settings.profile_content_dir: NonEmpty | None = None`. 상대 경로 해석은 Task 2의 소비자가 담당한다.
 - Test fixture: `profile_tree(tmp_path: Path) -> Path`. 기존 Schema를 복사하고 완전히 합성인 유효 JobProfile JSON으로 `sample-b`, `sample-a`, `reference-only`를 만든다. 카탈로그는 이 순서의 채택 2개, reference-only 참고 1개, 파일 없는 excluded-only 제외 1개를 가진다. 실제 JD 내용은 fixture에 복사하지 않는다.
 
-- [ ] **Step 1: `profile_tree`와 로더 실패 테스트 작성.** 정상 순서·비채택 제외의 핵심 단언:
+- [x] **Step 1: `profile_tree`와 로더 실패 테스트 작성.** 정상 순서·비채택 제외의 핵심 단언:
 
 ```python
 def test_loads_only_selected_profiles_in_catalog_order(profile_tree: Path) -> None:
@@ -61,11 +61,11 @@ def test_loads_only_selected_profiles_in_catalog_order(profile_tree: Path) -> No
 추가 테스트: `test_empty_selection_is_valid`, `test_missing_or_invalid_catalog_fails`, `test_one_invalid_selected_profile_rejects_entire_catalog`, `test_duplicate_or_overlapping_selection_fails`, `test_id_filename_mismatch_fails`, `test_unsafe_id_and_escaping_symlink_fail`.
 각각 빈 채택→`[]`; 카탈로그/Schema/채택 파일 누락·JSON/JobProfile 오류·중복 ID·참고/제외 중첩·ready/선정 불일치·`../outside`·루트 밖 symlink→`ProfileCatalogError`를 단언한다. 누락한 제외 파일은 정상 로드에 영향을 주지 않아야 한다.
 
-- [ ] **Step 2: RED 확인.** `cd apps/server && uv run --locked pytest tests/test_profile_catalog.py -q`. 미구현 로더로 실패함을 확인한다.
-- [ ] **Step 3: 로더와 설정 구현.** 기존 Schema로 카탈로그 검증(원격 참조 차단) 후 채택 ID만 순서대로 읽는다. ID slug·resolve 경로 경계·전역 중복/참고/제외 중첩·본문 ID를 검사한다. 반환 전 전체 검증을 마치며 파일 I/O·JSON·스키마·모델 오류만 `ProfileCatalogError`로 변환한다. 프로그래밍 오류를 포괄 catch하지 않는다.
-- [ ] **Step 4: 설정 동작 테스트 추가·통과 확인.** `FDE_PROFILE_CONTENT_DIR` 미설정은 None, 빈 값/공백은 ValidationError, 환경변수는 예제보다 우선함을 `test_settings.py`에서 단언한다. 예제에는 `../../content/jd-research`, apps/server 기준 상대 경로, 필수 파일, 미설정 시 프로필만 503, 재시작 필요를 주석으로 남긴다. 예제 상단의 “모두 필수” 설명에도 이 선택적 항목의 예외를 반영한다. 실제 `.env`는 읽거나 수정하지 않는다.
-- [ ] **Step 5: GREEN 및 회귀 확인.** `apps/server`에서 `uv run --locked pytest`, `uv run --locked pyright`, `uv run --locked ruff check .`. 모두 exit 0, pytest 수집 0건·skip으로 핵심 검증을 대체하지 않는다.
-- [ ] **Step 6: 해당 작업 파일만 커밋.** `feat(server): load selected JD profiles from catalog`. 보고서에 RED/GREEN 명령·결과·설정 미적용 경계를 남긴다.
+- [x] **Step 2: RED 확인.** `cd apps/server && uv run --locked pytest tests/test_profile_catalog.py -q`. 미구현 로더로 실패함을 확인한다.
+- [x] **Step 3: 로더와 설정 구현.** 기존 Schema로 카탈로그 검증(원격 참조 차단) 후 채택 ID만 순서대로 읽는다. ID slug·resolve 경로 경계·전역 중복/참고/제외 중첩·본문 ID를 검사한다. 반환 전 전체 검증을 마치며 파일 I/O·JSON·스키마·모델 오류만 `ProfileCatalogError`로 변환한다. 프로그래밍 오류를 포괄 catch하지 않는다.
+- [x] **Step 4: 설정 동작 테스트 추가·통과 확인.** `FDE_PROFILE_CONTENT_DIR` 미설정은 None, 빈 값/공백은 ValidationError, 환경변수는 예제보다 우선함을 `test_settings.py`에서 단언한다. 예제에는 `../../content/jd-research`, apps/server 기준 상대 경로, 필수 파일, 미설정 시 프로필만 503, 재시작 필요를 주석으로 남긴다. 예제 상단의 “모두 필수” 설명에도 이 선택적 항목의 예외를 반영한다. 실제 `.env`는 읽거나 수정하지 않는다.
+- [x] **Step 5: GREEN 및 회귀 확인.** `apps/server`에서 `uv run --locked pytest`, `uv run --locked pyright`, `uv run --locked ruff check .`. 모두 exit 0, pytest 수집 0건·skip으로 핵심 검증을 대체하지 않는다.
+- [x] **Step 6: 해당 작업 파일만 커밋.** `feat(server): load selected JD profiles from catalog`. 보고서에 RED/GREEN 명령·결과·설정 미적용 경계를 남긴다.
 
 ### Task 2: 프로필 목록·상세 API를 실행한다
 
@@ -84,12 +84,12 @@ def test_loads_only_selected_profiles_in_catalog_order(profile_tree: Path) -> No
 
 Task 2 실행 보정: 상세는 검증된 JobProfile을 JSONResponse로 직렬화하며 response_model=ProfileDetail 선언은 유지한다. 기존 중첩 숫자 별칭 재검증 문제를 패키지 변경 없이 회피한다. 응답을 JobProfile.model_validate_json으로 왕복 검증하고 anchors의 0–4 별칭을 테스트한다.
 
-- [ ] **Step 1: 합성 파일을 실제로 읽는 HTTP 테스트 작성.** `profile_tree`와 환경변수를 사용하고 socket connect를 금지한다. `test_lists_and_returns_selected_profile`은 GET 목록 200 및 ID 순서 `["sample-b", "sample-a"]`, 상세 200·ID/version·`persona.fictional=true`를 단언한다. `test_unknown_reference_and_excluded_profiles_return_404`는 `missing`, `reference-only`, `excluded-only` 모두 404·안전한 ApiError임을 단언한다.
-- [ ] **Step 2: RED 확인.** `cd apps/server && uv run --locked pytest tests/test_profile_routes.py -q`. 기존 501 응답과 기대 200/404의 불일치를 확인한다.
-- [ ] **Step 3: dependency·라우트·예외 변환 구현.** sync 함수로 파일 작업을 worker thread에서 실행한다. 상세는 검증된 목록에서 ID를 찾아 반환하며 요청 ID로 파일 경로를 만들지 않는다. `main.py`에 ProfileCatalogError→503 중앙 handler 하나를 등록한다. 새 오류에 Ollama 타입/게이트웨이를 의존시키지 않는다.
-- [ ] **Step 4: 경계·OpenAPI 테스트 추가.** `test_unconfigured_catalog_does_not_break_health_or_experiments`는 설정 미지정 상태의 프로필 503·health 200·기존 gateway override 실험 200을 검증한다. `test_catalog_failure_is_safe_503`은 누락/파손 파일의 예외·로컬 경로가 응답에 없음을 단언한다. `test_relative_content_path_is_independent_of_cwd`는 chdir 후에도 동일 결과, `test_summary_preserves_null_facts`는 company/title null을 확인한다. `test_profile_openapi`는 목록 200/503, 상세 200/404/503 및 501 제거를 확인한다. 기존 placeholder CASES에는 면접 5개만 남긴다.
-- [ ] **Step 5: GREEN 및 회귀 확인.** Task 1과 같은 서버 전체 pytest·Pyright·Ruff 명령을 통과한다. 프로필 2개·모델/실험 3개가 구현되고 면접 5개만 501임을 README에 반영한다.
-- [ ] **Step 6: 해당 작업 파일만 커밋.** `feat(server): serve selected JD profile APIs`.
+- [x] **Step 1: 합성 파일을 실제로 읽는 HTTP 테스트 작성.** `profile_tree`와 환경변수를 사용하고 socket connect를 금지한다. `test_lists_and_returns_selected_profile`은 GET 목록 200 및 ID 순서 `["sample-b", "sample-a"]`, 상세 200·ID/version·`persona.fictional=true`를 단언한다. `test_unknown_reference_and_excluded_profiles_return_404`는 `missing`, `reference-only`, `excluded-only` 모두 404·안전한 ApiError임을 단언한다.
+- [x] **Step 2: RED 확인.** `cd apps/server && uv run --locked pytest tests/test_profile_routes.py -q`. 기존 501 응답과 기대 200/404의 불일치를 확인한다.
+- [x] **Step 3: dependency·라우트·예외 변환 구현.** sync 함수로 파일 작업을 worker thread에서 실행한다. 상세는 검증된 목록에서 ID를 찾아 반환하며 요청 ID로 파일 경로를 만들지 않는다. `main.py`에 ProfileCatalogError→503 중앙 handler 하나를 등록한다. 새 오류에 Ollama 타입/게이트웨이를 의존시키지 않는다.
+- [x] **Step 4: 경계·OpenAPI 테스트 추가.** `test_unconfigured_catalog_does_not_break_health_or_experiments`는 설정 미지정 상태의 프로필 503·health 200·기존 gateway override 실험 200을 검증한다. `test_catalog_failure_is_safe_503`은 누락/파손 파일의 예외·로컬 경로가 응답에 없음을 단언한다. `test_relative_content_path_is_independent_of_cwd`는 chdir 후에도 동일 결과, `test_summary_preserves_null_facts`는 company/title null을 확인한다. `test_profile_openapi`는 목록 200/503, 상세 200/404/503 및 501 제거를 확인한다. 기존 placeholder CASES에는 면접 5개만 남긴다.
+- [x] **Step 5: GREEN 및 회귀 확인.** Task 1과 같은 서버 전체 pytest·Pyright·Ruff 명령을 통과한다. 프로필 2개·모델/실험 3개가 구현되고 면접 5개만 501임을 README에 반영한다.
+- [x] **Step 6: 해당 작업 파일만 커밋.** `feat(server): serve selected JD profile APIs`.
 
 ### Task 3: 준비 화면을 연결하고 실행 검증을 기록한다
 
