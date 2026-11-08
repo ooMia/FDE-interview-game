@@ -1,11 +1,11 @@
 # FDE Interview
 
 JD 기반의 가상 면접관과 면접을 연습하는 미니 게임 프로젝트.
-현재는 React 기본 화면과 FastAPI `/api/health`가 구현되어 있다.
+현재는 React 레이아웃 PoC와 FastAPI `/api/health`가 구현되어 있다. 면접 기능은 아직 연결되지 않았다.
 
 ## 제품과 JD 프로필 모듈
 
-게임 전체의 공통 용어는 [용어집](GLOSSARY.md), 현재 구현·모듈 책임은 [시스템 구조](docs/architecture.md), 미구현 목표는 [제품 계획 초안](docs/product-plan.md)에서 확인한다. JD별 근거와 연습용 면접관 페르소나의 데이터·검증 도구는 [`fde-profiles` 모듈](packages/fde-profiles/README.md)이 소유한다. 이 모듈은 아직 서버·웹과 연동되지 않았다.
+게임 전체의 공통 용어는 [용어집](GLOSSARY.md), 현재 구현·모듈 책임은 [시스템 구조](docs/architecture.md), 미구현 목표는 [제품 계획 초안](docs/product-plan.md)에서 확인한다. 앱에서 재사용할 프로필 자료형·검증 계약은 [`fde-profile`](packages/fde-profile/README.md)이 제공하고, JD별 근거·카탈로그·생성 문서는 [`jd-research` 콘텐츠 작업 공간](content/jd-research/README.md)이 관리한다. 현재 서버는 프로필 자료형을 API 계약에 재사용하지만, JD 콘텐츠의 실제 조회와 면접 실행은 별도 구현 대상이다.
 
 ## 로컬 준비
 
@@ -33,6 +33,8 @@ vp dev
 ```
 
 접속 주소는 Vite가 출력하는 주소를 따른다. 웹과 API의 연결은 아직 구현되지 않았다.
+
+웹 PoC는 1280×680 고정 화면이다. 선호한 B 배치를 기준으로 B1(기준)·B2(질문 확대)·B3(기록 확대)·B4(둘 다 확대)를 하단에서 비교하거나 `/?variant=B2`처럼 직접 연다. 기본값과 이전 `?variant=B` 주소는 B1이다. 준비·면접·결과·실험은 합성 데이터로 배치를 확인하는 화면이며 시계와 평가는 예시다. [구역별 기능 매핑·검증 기록](docs/tasks/2026-11-08-web-layout-poc.md)을 참고한다.
 
 ## 검증
 

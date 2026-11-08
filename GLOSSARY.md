@@ -4,7 +4,7 @@
 
 - **구현 상태·모듈 소유권:** [시스템 구조](docs/architecture.md)
 - **제품 목표·잠정 수치·실행 정책 초안:** `docs/product-plan.md`
-- **프로필 필드·검증·버전 계약:** `packages/fde-profiles/docs/profile-format.md`
+- **프로필의 Python 계약:** `packages/fde-profile/src/fde_profile/models.py` · **JD 콘텐츠 작성·검증 지침:** `content/jd-research/docs/profile-format.md`
 - **모델 요청·응답과 이력 처리 제안:** `docs/research/ollama-server-interface.md`
 
 규칙: **용어집은 개념의 의미**, 각 소유 모듈은 **데이터 구조와 동작**, 제품 계획은 **목표 및 미확정 정책**을 맡는다. 새 용어를 도입하거나 의미를 바꿀 때 관련 화면·API·스키마·문서에서 동일한 개념을 가리키는지 확인한다. 아래의 수치 예시는 확정된 게임 규칙이 아니다.
