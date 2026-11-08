@@ -23,9 +23,10 @@ API 경로·role·이벤트·오류 식별자는 환경값이 아닌 프로토�
 상대 경로는 실행 위치와 무관하게 `apps/server` 기준으로 해석한다.
 `catalog/initial-mvp.json`, `schemas/mvp-catalog.schema.json`, 카탈로그에서 채택한
 `profiles/<profile_id>.json`이 필요하며 참고·제외·그 밖의 JSON은 자동 등록하지 않는다.
-미설정은 `None`으로 허용하며 프로필 API만 503을 반환하도록 연결하는 설정이다.
-빈 값이나 공백은 설정 오류다. 경로·콘텐츠 변경을 반영하려면 서버를 재시작한다.
-실제 `.env`에는 별도 적용해야 하며, 현재 파일 로더·설정 구현만으로 HTTP 동작이 바뀌지는 않는다.
+미설정은 `None`으로 허용하며 프로필 API만 `503 profile_unavailable`을 반환한다.
+health·모델·실험 API는 프로필 콘텐츠에 의존하지 않는다. 빈 값이나 공백은 설정 오류다.
+프로필 요청마다 설정된 카탈로그와 채택된 파일 전체를 읽고 검증한다.
+실제 `.env`의 설정 적용은 별도로 수행한다.
 
 ## 실행
 
@@ -227,8 +228,18 @@ CPU 검증·JSON 디코딩은 작업 스레드에서 수행한다. 제한 시간
 }
 ```
 
-나머지 프로필·면접 7개 경로는 유효한 요청에 `501 not_implemented`, 잘못된 입력은 기본 `422`를 반환한다.
-기존 `/api/health`는 정상 응답을 유지한다. 프로필·면접 진행은 아직 미구현이다. 웹 실험 화면은 모델 조회·구조화 생성 API를 호출한다.
+프로필 목록 `GET /api/profiles`는 카탈로그의 회사·프로필 순서대로 요약 배열을 반환한다.
+요약은 `profile_id`, `profile_version`, `company`, `title`, `persona_role`을 포함하며
+확인되지 않은 `company`·`title`은 `null`을 보존한다.
+상세 `GET /api/profiles/{profile_id}`는 채택된 프로필의 기존 `JobProfile` JSON 전체를 반환한다.
+미등록·참고·제외 ID는 `404 not_found` / `Profile was not found.`다.
+경로 미설정·누락 파일·잘못된 콘텐츠는 `503 profile_unavailable` /
+`Profile catalog is unavailable.`이며 로컬 경로나 내부 예외를 노출하지 않는다.
+두 오류 모두 `request_id=null`, `retryable=false`다. 요청 ID로 파일 경로를 만들지 않는다.
+
+프로필 2개와 모델·실험 3개 경로가 구현되어 있다.
+면접 5개 경로만 유효한 요청에 `501 not_implemented`, 잘못된 입력은 기본 `422`를 반환한다.
+기존 `/api/health`는 정상 응답을 유지한다. 면접 진행은 아직 미구현이다. 웹 실험 화면은 모델 조회·구조화 생성 API를 호출한다.
 [웹 실행·사용 안내](../web/README.md)를 따른다.
 [실행 구현과 검증 기록](../../docs/tasks/2026-11-08-model-experiment-execution.md)을 참조한다.
 [화면별 API 매핑·결정·검증·인계](../../docs/tasks/2026-11-08-core-api-contracts.md)를 참고한다.

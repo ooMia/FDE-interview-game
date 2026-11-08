@@ -1,6 +1,7 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from .api.contracts import ApiError
 from .api.errors import ollama_error_response
 from .api.experiments import router as experiments_router
 from .api.health import router as health_router
@@ -8,6 +9,7 @@ from .api.interviews import router as interviews_router
 from .api.models import router as models_router
 from .api.profiles import router as profiles_router
 from .ollama_gateway import OllamaCallError
+from .profile_catalog import ProfileCatalogError
 from .settings import get_settings
 
 app = FastAPI(title=get_settings().api_title)
@@ -16,6 +18,16 @@ app = FastAPI(title=get_settings().api_title)
 @app.exception_handler(OllamaCallError)
 async def handle_ollama_error(request: Request, exc: OllamaCallError) -> JSONResponse:
     return ollama_error_response(exc)
+
+
+@app.exception_handler(ProfileCatalogError)
+async def handle_profile_catalog_error(
+    request: Request, exc: ProfileCatalogError
+) -> JSONResponse:
+    error = ApiError(
+        code="profile_unavailable", message="Profile catalog is unavailable."
+    )
+    return JSONResponse(status_code=503, content=error.model_dump(mode="json"))
 
 
 app.include_router(health_router, prefix="/api")

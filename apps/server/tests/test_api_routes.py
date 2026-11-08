@@ -22,8 +22,6 @@ def client(monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
 
 
 CASES: list[tuple[str, str, dict[str, object] | None]] = [
-    ("GET", "/api/profiles", None),
-    ("GET", "/api/profiles/example", None),
     (
         "POST",
         "/api/interviews",
@@ -62,9 +60,7 @@ def test_routes_are_explicit_placeholders(
 def test_openapi_declares_success_and_placeholder(client: TestClient) -> None:
     paths = client.get("/openapi.json").json()["paths"]
     for method, path, _ in CASES:
-        template = path.replace("/profiles/example", "/profiles/{profile_id}").replace(
-            "/interviews/i1", "/interviews/{interview_id}"
-        )
+        template = path.replace("/interviews/i1", "/interviews/{interview_id}")
         operation = paths[template][method.lower()]
         assert "schema" in operation["responses"]["200"]["content"]["application/json"]
         assert operation["responses"]["501"]["content"]["application/json"]["schema"][

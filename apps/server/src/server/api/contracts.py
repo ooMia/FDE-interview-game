@@ -25,8 +25,8 @@ Level = Annotated[int, Field(ge=0, le=4)]
 class ProfileSummary(Contract):
     profile_id: Identifier
     profile_version: Identifier
-    company: str
-    title: str
+    company: str | None
+    title: str | None
     persona_role: str
 
 
@@ -109,7 +109,10 @@ class InterviewResult(Contract):
 
 
 class ApiError(Contract):
-    code: ErrorCode | Literal["not_implemented", "not_found", "conflict"]
+    code: (
+        ErrorCode
+        | Literal["not_implemented", "not_found", "conflict", "profile_unavailable"]
+    )
     message: str
     request_id: Identifier | None = None
     retryable: bool = False
