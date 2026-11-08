@@ -22,8 +22,7 @@ from pydantic import (
     model_validator,
 )
 
-from server.settings import get_settings
-
+from .settings import get_settings
 
 Identifier = Annotated[str, StringConstraints(min_length=1, pattern=r"\S")]
 Think = bool | Identifier | None

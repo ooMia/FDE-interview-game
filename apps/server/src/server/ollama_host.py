@@ -11,7 +11,7 @@ from zeroconf import (
 )
 from zeroconf import Error as ZeroconfError
 
-from server.settings import get_settings
+from .settings import get_settings
 
 
 class HostResolutionError(RuntimeError):

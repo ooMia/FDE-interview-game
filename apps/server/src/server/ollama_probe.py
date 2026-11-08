@@ -9,14 +9,14 @@ from typing import Any
 import httpx
 from pydantic import BaseModel, ValidationError
 
-from server.ollama_host import HostResolutionError, resolve_windows_ollama_url
-from server.ollama_types import (
+from .ollama_host import HostResolutionError, resolve_windows_ollama_url
+from .ollama_types import (
     ListResponse,
     ProcessResponse,
     ShowResponse,
     VersionResponse,
 )
-from server.settings import get_settings
+from .settings import get_settings
 
 
 def _transport_failure(exc: httpx.TransportError) -> tuple[str, str]:
