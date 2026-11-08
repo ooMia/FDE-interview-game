@@ -6,7 +6,6 @@ from typing import Never
 
 import httpx
 import pytest
-
 from server.ollama_gateway import OllamaCallError, OllamaGateway
 from server.ollama_types import ExperimentRequest
 from server.settings import get_settings
@@ -94,13 +93,12 @@ def test_chat_transport_failures(error: httpx.TransportError, code: str) -> None
 def test_deadline_and_client_cleanup(
     phase: str, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    import server.ollama_gateway as module
+    from server.experiment_response import parse_experiment_response as original_parse
     from server.ollama_types import ExperimentResult
 
     release = threading.Event()
     closed: list[bool] = []
     entered_http = asyncio.Event()
-    original_parse = module.parse_experiment_response
     original_json = httpx.Response.json
     loop_thread = threading.get_ident()
 
@@ -124,7 +122,10 @@ def test_deadline_and_client_cleanup(
         return original_parse(payload, request)
 
     if phase == "validation":
-        monkeypatch.setattr(module, "parse_experiment_response", parse)
+        monkeypatch.setattr(
+            "server.ollama_gateway.parse_experiment_response",
+            parse,
+        )
 
     class Transport(httpx.AsyncBaseTransport):
         async def handle_async_request(self, request: httpx.Request) -> httpx.Response:
