@@ -6,7 +6,7 @@ from urllib.parse import unquote, urlsplit
 from fde_profile import JobProfile
 from jsonschema import Draft202012Validator, FormatChecker
 
-from .io import ROOT, CATALOG, load_json, project_file
+from .io import CATALOG, ROOT, load_json, project_file
 
 
 def validate_profile(profile: dict, validator: Draft202012Validator) -> None:
@@ -26,7 +26,6 @@ def validate_profile(profile: dict, validator: Draft202012Validator) -> None:
                 raise ValueError(
                     f"{row['id']}: statement differs from research document"
                 )
-
 
 
 def check_links() -> int:
@@ -59,7 +58,6 @@ def check_links() -> int:
                     )
             count += 1
     return count
-
 
 
 def validate_candidate_partition(
@@ -131,4 +129,3 @@ def validate_catalog(profiles: dict[str, dict]) -> tuple[dict, dict]:
     if selected & references or not references.issubset(profiles):
         raise ValueError("reference profiles must exist and stay outside initial MVP")
     return catalog, indexed
-

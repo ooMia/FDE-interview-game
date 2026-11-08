@@ -12,15 +12,12 @@ KIND = {
 }
 
 
-
 def refs(ids: list[str]) -> str:
     return ", ".join(f"[{item}](#{item.lower()})" for item in ids)
 
 
-
 def bullets(items: list[str]) -> str:
     return "\n".join(f"- {item}" for item in items)
-
 
 
 def cell(value: str | None) -> str:
@@ -29,7 +26,6 @@ def cell(value: str | None) -> str:
         .replace("|", "\\|")
         .replace("\n", "<br>")
     )
-
 
 
 def render(profile: dict) -> str:
@@ -130,7 +126,6 @@ def render(profile: dict) -> str:
     )
 
 
-
 def render_catalog(catalog: dict, indexed: dict, profiles: dict[str, dict]) -> str:
     statuses = {
         "ready": "공고·프로필 확인",
@@ -201,4 +196,3 @@ def render_catalog(catalog: dict, indexed: dict, profiles: dict[str, dict]) -> s
             f"- [{job['company']} — {job['title']}](../profiles/{profile_id}.md)"
         )
     return "\n".join(result) + "\n"
-

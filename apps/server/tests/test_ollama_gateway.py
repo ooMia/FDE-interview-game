@@ -6,7 +6,6 @@ import threading
 
 import httpx
 import pytest
-
 from server.api.contracts import ModelShowRequest
 from server.ollama_gateway import OllamaCallError, OllamaGateway
 from server.ollama_host import HostResolutionError

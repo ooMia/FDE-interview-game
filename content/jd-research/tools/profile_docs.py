@@ -7,11 +7,10 @@ import sys
 from fde_profile import JobProfile
 from jsonschema import Draft202012Validator, FormatChecker
 from jsonschema.exceptions import SchemaError, ValidationError
-from pydantic import ValidationError as ProfileValidationError
-
-from profile_authoring.io import ROOT, SCHEMA, CATALOG, load_json
+from profile_authoring.io import CATALOG, ROOT, SCHEMA, load_json
 from profile_authoring.render import render, render_catalog
-from profile_authoring.validation import validate_profile, validate_catalog, check_links
+from profile_authoring.validation import check_links, validate_catalog, validate_profile
+from pydantic import ValidationError as ProfileValidationError
 
 
 def main() -> int:
@@ -68,7 +67,6 @@ def main() -> int:
             f"OK {len(paths)} profiles; JSON Schema + references + weights + generated Markdown; {check_links()} local links"
         )
     return 0
-
 
 
 if __name__ == "__main__":
