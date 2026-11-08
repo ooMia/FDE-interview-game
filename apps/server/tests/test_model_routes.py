@@ -5,6 +5,7 @@ from collections.abc import Iterator
 import httpx
 import pytest
 from fastapi.testclient import TestClient
+
 from server.ollama_gateway import OllamaGateway, get_ollama_gateway
 from server.settings import get_settings
 
@@ -67,3 +68,59 @@ def test_model_openapi_and_invalid_input(client: TestClient) -> None:
         for status in ("200", "502", "503", "504"):
             assert "schema" in responses[status]["content"]["application/json"]
     assert client.post("/api/models/show", json={}).status_code == 422
+
+
+@pytest.mark.parametrize(
+    "code,status,retryable",
+    [
+        ("host_resolution", 503, True),
+        ("connection", 503, True),
+        ("timeout", 504, True),
+        ("model_missing", 404, False),
+        ("overloaded", 503, True),
+        ("upstream_error", 502, False),
+        ("invalid_output", 502, False),
+    ],
+)
+@pytest.mark.parametrize(
+    "method,path,body",
+    [
+        ("GET", "/api/models", None),
+        ("POST", "/api/models/show", {"model": "synthetic"}),
+    ],
+)
+def test_error_contract_on_both_model_routes(
+    code: str,
+    status: int,
+    retryable: bool,
+    method: str,
+    path: str,
+    body: dict[str, str] | None,
+) -> None:
+    from typing import cast
+
+    from server.main import app
+    from server.ollama_gateway import OllamaCallError
+    from server.ollama_types import ErrorCode
+
+    def unavailable() -> OllamaGateway:
+        raise OllamaCallError(
+            cast(ErrorCode, code),
+            "Safe synthetic failure.",
+            retryable=retryable,
+            request_id="r1",
+        )
+
+    app.dependency_overrides[get_ollama_gateway] = unavailable
+    try:
+        with TestClient(app) as client:
+            response = client.request(method, path, json=body)
+        assert response.status_code == status
+        assert response.json() == {
+            "code": code,
+            "message": "Safe synthetic failure.",
+            "request_id": "r1",
+            "retryable": retryable,
+        }
+    finally:
+        app.dependency_overrides.pop(get_ollama_gateway, None)
