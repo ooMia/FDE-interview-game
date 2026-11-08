@@ -124,11 +124,13 @@
 
 ## 2. 실험 화면의 입력과 실행을 연결한다
 
-- [ ] JSON ChatRequest를 정본으로 삼고 모델·think·temperature 폼을 동기화한다. 모델 목록·상세와 지원 여부 미확인을 표시한다.
-- [ ] UUID request_id와 expose_thinking을 별도로 보내며 단일 요청 실행·입력 잠금·경과 시간·화면 이동 중 메모리 상태 유지를 구현한다.
-- [ ] 송신 스냅샷·value·content·thinking·raw_response·metrics와 실패를 표시한다. 기존 B1–B4 PoC를 유지한다.
+- [x] JSON ChatRequest를 정본으로 삼고 모델·think·temperature 폼을 동기화한다. 모델 목록·상세와 지원 여부 미확인을 표시한다.
+- [x] UUID request_id와 expose_thinking을 별도로 보내며 단일 요청 실행·입력 잠금·경과 시간·화면 이동 중 메모리 상태 유지를 구현한다.
+- [x] 송신 스냅샷·value·content·thinking·raw_response·metrics와 실패를 표시한다. 기존 B1–B4 PoC를 유지한다.
+
+- 구현·검증 기록: [실험 화면 작업](docs/tasks/2026-11-08-experiment-screen.md).
 
 ## 3. 화면 검증과 실행 문서를 마무리한다
 
-- [ ] 입력 동기화·중복 실행 방지·화면 이동·성공·실패에 대한 UI 테스트와 브라우저 실기를 수행한다.
-- [ ] 실행 문서와 구조 문서에 화면 연결 완료 범위를 반영한다.
+- [x] 입력 동기화·중복 실행 방지·화면 이동·성공·실패에 대한 UI 테스트와 브라우저 실기를 수행한다.
+- [x] 실행 문서와 구조 문서에 화면 연결 완료 범위를 반영한다.
