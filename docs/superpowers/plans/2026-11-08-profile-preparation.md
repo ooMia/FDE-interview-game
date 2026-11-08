@@ -78,9 +78,11 @@ def test_loads_only_selected_profiles_in_catalog_order(profile_tree: Path) -> No
 **Interfaces:**
 - Consumes: Task 1의 `load_profiles(content_dir: Path) -> list[JobProfile]`, `ProfileCatalogError`, `Settings.profile_content_dir`.
 - Produces: `get_profiles() -> list[JobProfile]` in `server.api.profiles`; 경로 설정을 apps/server 기준으로 resolve해 로더를 호출한다. 미설정은 `ProfileCatalogError`.
-- Produces: `list_profiles(profiles: Annotated[list[JobProfile], Depends(get_profiles)]) -> list[ProfileSummary]`, `get_profile(profile_id: Identifier, profiles: Annotated[list[JobProfile], Depends(get_profiles)]) -> ProfileDetail`.
+- Produces: `list_profiles(profiles: Annotated[list[JobProfile], Depends(get_profiles)]) -> list[ProfileSummary]`, `get_profile(profile_id: Identifier, profiles: Annotated[list[JobProfile], Depends(get_profiles)]) -> JSONResponse`.
 - Wire: GET `/api/profiles`→요약 배열, GET `/api/profiles/{profile_id}`→기존 JobProfile. 요약 company/title을 `str | None`으로 확장하고 다른 필드·상세 계약은 유지한다.
 - Errors: 404 `not_found` / `Profile was not found.`; 503 `profile_unavailable` / `Profile catalog is unavailable.`. 양쪽 `request_id=null`, `retryable=false`. 코드 추가는 HTTP `ApiError`에만 반영한다.
+
+Task 2 실행 보정: 상세는 검증된 JobProfile을 JSONResponse로 직렬화하며 response_model=ProfileDetail 선언은 유지한다. 기존 중첩 숫자 별칭 재검증 문제를 패키지 변경 없이 회피한다. 응답을 JobProfile.model_validate_json으로 왕복 검증하고 anchors의 0–4 별칭을 테스트한다.
 
 - [ ] **Step 1: 합성 파일을 실제로 읽는 HTTP 테스트 작성.** `profile_tree`와 환경변수를 사용하고 socket connect를 금지한다. `test_lists_and_returns_selected_profile`은 GET 목록 200 및 ID 순서 `["sample-b", "sample-a"]`, 상세 200·ID/version·`persona.fictional=true`를 단언한다. `test_unknown_reference_and_excluded_profiles_return_404`는 `missing`, `reference-only`, `excluded-only` 모두 404·안전한 ApiError임을 단언한다.
 - [ ] **Step 2: RED 확인.** `cd apps/server && uv run --locked pytest tests/test_profile_routes.py -q`. 기존 501 응답과 기대 200/404의 불일치를 확인한다.
@@ -143,3 +145,4 @@ git diff --check
 - 세 작업의 함수·타입은 Interfaces에 정의했으며 미래 면접 세션 API 구현은 포함하지 않았다.
 - Review Focus 5개를 각 작업의 명시적 테스트와 연결했다. 구현 본문은 작성하지 않았다.
 - 현재 저장소 탐색만 수행했고 제품 코드 변경·테스트 실행·새 의존성 설치는 하지 않았다. 기존 21/193개 테스트 수치는 과거 기준선이며 실행 시 다시 검증한다.
+
