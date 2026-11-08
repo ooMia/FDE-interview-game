@@ -3,15 +3,20 @@
 import errno
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import httpx
 from pydantic import BaseModel, ValidationError
 
-from server.settings import get_settings
 from server.ollama_host import HostResolutionError, resolve_windows_ollama_url
-from server.ollama_types import ListResponse, ProcessResponse, ShowResponse, VersionResponse
+from server.ollama_types import (
+    ListResponse,
+    ProcessResponse,
+    ShowResponse,
+    VersionResponse,
+)
+from server.settings import get_settings
 
 
 def _transport_failure(exc: httpx.TransportError) -> tuple[str, str]:
@@ -39,8 +44,12 @@ def _transport_failure(exc: httpx.TransportError) -> tuple[str, str]:
 
 
 def check_endpoint(
-    client: httpx.Client, method: str, path: str, response_type: type[BaseModel],
-    *, body: dict[str, Any] | None = None,
+    client: httpx.Client,
+    method: str,
+    path: str,
+    response_type: type[BaseModel],
+    *,
+    body: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Each failed result identifies the earliest observed failing stage."""
     result: dict[str, Any] = {"path": path, "method": method, "http_status": None}
@@ -48,7 +57,12 @@ def check_endpoint(
         response = client.request(method, path, json=body)
     except httpx.TransportError as exc:
         stage, code = _transport_failure(exc)
-        return {**result, "stage": stage, "code": code, "error_type": type(exc).__name__}
+        return {
+            **result,
+            "stage": stage,
+            "code": code,
+            "error_type": type(exc).__name__,
+        }
     result["http_status"] = response.status_code
     if response.status_code != 200:
         return {**result, "stage": "http", "code": "http_status"}
@@ -62,7 +76,9 @@ def check_endpoint(
         parsed = response_type.model_validate(data)
     except ValidationError as exc:
         return {
-            **result, "stage": "schema", "code": "schema_validation",
+            **result,
+            "stage": "schema",
+            "code": "schema_validation",
             "fields": [list(error["loc"]) for error in exc.errors()],
             "response_type": response_type.__name__,
         }
@@ -71,36 +87,54 @@ def check_endpoint(
         summary["version"] = parsed.version
     if isinstance(parsed, (ListResponse, ProcessResponse)):
         summary["model_count"] = len(parsed.models)
-    return {**result, "stage": "validated", "code": "ok",
-            "response_type": response_type.__name__, **summary}
+    return {
+        **result,
+        "stage": "validated",
+        "code": "ok",
+        "response_type": response_type.__name__,
+        **summary,
+    }
 
 
 def main() -> int:
-    report: dict[str, Any] = {"observed_at": datetime.now(timezone.utc).isoformat()}
+    report: dict[str, Any] = {"observed_at": datetime.now(UTC).isoformat()}
     try:
         settings = get_settings()
         url = resolve_windows_ollama_url()
     except ValidationError as exc:
-        report["configuration"] = {"stage": "configuration", "code": "invalid_settings",
-                                   "fields": [list(e["loc"]) for e in exc.errors()]}
+        report["configuration"] = {
+            "stage": "configuration",
+            "code": "invalid_settings",
+            "fields": [list(e["loc"]) for e in exc.errors()],
+        }
         report["http_attempted"] = False
         print(json.dumps(report, ensure_ascii=False))
         return 1
     except HostResolutionError as exc:
-        report["resolution"] = {"stage": "discovery", "code": exc.code,
-                                "observed_addresses": exc.addresses}
+        report["resolution"] = {
+            "stage": "discovery",
+            "code": exc.code,
+            "observed_addresses": exc.addresses,
+        }
         report["http_attempted"] = False
         print(json.dumps(report, ensure_ascii=False))
         return 1
     report["resolution"] = {"stage": "selected", "code": "ok", "base_url": url}
     report["http_attempted"] = True
-    with httpx.Client(base_url=url, timeout=settings.ollama_http_timeout_seconds, trust_env=False) as client:
+    with httpx.Client(
+        base_url=url, timeout=settings.ollama_http_timeout_seconds, trust_env=False
+    ) as client:
         checks = [
             check_endpoint(client, "GET", "/api/version", VersionResponse),
             check_endpoint(client, "GET", "/api/tags", ListResponse),
             check_endpoint(client, "GET", "/api/ps", ProcessResponse),
-            check_endpoint(client, "POST", "/api/show", ShowResponse,
-                           body={"model": settings.ollama_probe_model}),
+            check_endpoint(
+                client,
+                "POST",
+                "/api/show",
+                ShowResponse,
+                body={"model": settings.ollama_probe_model},
+            ),
         ]
     report["checks"] = checks
     report["success"] = all(check["code"] == "ok" for check in checks)

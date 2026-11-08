@@ -43,13 +43,15 @@ vp check
 vp run build
 ```
 
-서버 테스트를 작성한 뒤 `apps/server`에서:
+서버 테스트는 `apps/server`에서:
 
 ```sh
-uv run --locked pytest
+uv run --locked pytest -m unit
+uv run --locked pytest -m integration
+# 전체: uv run --locked pytest
 ```
 
-pytest의 테스트 미수집 종료는 검증 성공이 아니다.
+[서버 테스트 분류](apps/server/README.md#테스트-분류와-개별-실행)를 따른다. pytest의 테스트 미수집 종료는 검증 성공이 아니다.
 실행만 확인할 때는 서버를 시작하고 `/api/health`의 200 응답과 `{"status":"ok"}`를 확인한다.
 
 ## 작업 안내

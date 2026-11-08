@@ -4,7 +4,8 @@ import errno
 import sys
 from ipaddress import IPv4Address
 
-from zeroconf import AddressResolverIPv4, Error as ZeroconfError, IPVersion, Zeroconf
+from zeroconf import AddressResolverIPv4, IPVersion, Zeroconf
+from zeroconf import Error as ZeroconfError
 
 from server.settings import get_settings
 
@@ -25,14 +26,18 @@ def _discover_ipv4(hostname: str, observation_seconds: float) -> set[IPv4Address
             # The library timeout is milliseconds, not seconds.
             if not resolver.request(zc, observation_seconds * 1000):
                 return set()
-            return {IPv4Address(ip) for ip in resolver.parsed_addresses(IPVersion.V4Only)}
+            return {
+                IPv4Address(ip) for ip in resolver.parsed_addresses(IPVersion.V4Only)
+            }
     except (OSError, ZeroconfError) as exc:
         code = (
             "discovery_permission_denied"
             if isinstance(exc, OSError) and exc.errno in (errno.EPERM, errno.EACCES)
             else "discovery_failed"
         )
-        raise HostResolutionError(code, f"mDNS discovery failed for {hostname}: {exc}") from exc
+        raise HostResolutionError(
+            code, f"mDNS discovery failed for {hostname}: {exc}"
+        ) from exc
 
 
 def resolve_windows_ollama_url(*, observation_seconds: float | None = None) -> str:
@@ -51,7 +56,8 @@ def resolve_windows_ollama_url(*, observation_seconds: float | None = None) -> s
     network = settings.ollama_ipv4_network
     addresses = _discover_ipv4(hostname, observation_seconds)
     candidates = sorted(
-        address for address in addresses
+        address
+        for address in addresses
         if address in network
         and address not in (network.network_address, network.broadcast_address)
     )

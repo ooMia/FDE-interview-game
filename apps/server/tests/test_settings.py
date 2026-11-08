@@ -2,55 +2,92 @@ import pytest
 
 pytestmark = pytest.mark.integration
 from pydantic import ValidationError
+
 from server.settings import Settings
 
 
-def test_environment_overrides_dotenv_and_does_not_depend_on_cwd(tmp_path,monkeypatch):
-    example = __import__('pathlib').Path(__file__).resolve().parents[1] / '.env.example'
-    local = tmp_path / '.env'
-    local.write_text(example.read_text())
-    monkeypatch.setenv('FDE_OLLAMA_HOSTNAME','another.local')
+def test_environment_overrides_dotenv_and_does_not_depend_on_cwd(
+    tmp_path, monkeypatch, example_server_environment
+):
+    local = tmp_path / ".env"
+    local.write_text(
+        "\n".join(f"{key}={value}" for key, value in example_server_environment.items())
+    )
+    monkeypatch.setenv("FDE_OLLAMA_HOSTNAME", "another.local")
     monkeypatch.chdir(tmp_path)
-    assert Settings(_env_file=local).ollama_hostname == 'another.local'
+    assert Settings(_env_file=local).ollama_hostname == "another.local"
 
 
-@pytest.mark.parametrize(('name','value'), [
-    ('FDE_OLLAMA_HOSTNAME',''), ('FDE_OLLAMA_HOSTNAME','https://bad/path'),
-    ('FDE_OLLAMA_IPV4_NETWORK','invalid'), ('FDE_OLLAMA_IPV4_NETWORK','192.168.0.1/24'),
-    ('FDE_OLLAMA_PORT','0'), ('FDE_OLLAMA_SCHEME','ftp'),
-    ('FDE_OLLAMA_DISCOVERY_TIMEOUT_SECONDS','nan'),
-    ('FDE_OLLAMA_HTTP_TIMEOUT_SECONDS','-1'), ('FDE_OLLAMA_PROBE_MODEL',''),
-])
-def test_rejects_invalid_environment(name,value,monkeypatch):
-    monkeypatch.setenv(name,value)
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [
+        ("FDE_OLLAMA_HOSTNAME", ""),
+        ("FDE_OLLAMA_HOSTNAME", "https://bad/path"),
+        ("FDE_OLLAMA_IPV4_NETWORK", "invalid"),
+        ("FDE_OLLAMA_IPV4_NETWORK", "192.168.0.1/24"),
+        ("FDE_OLLAMA_PORT", "0"),
+        ("FDE_OLLAMA_SCHEME", "ftp"),
+        ("FDE_OLLAMA_DISCOVERY_TIMEOUT_SECONDS", "nan"),
+        ("FDE_OLLAMA_HTTP_TIMEOUT_SECONDS", "-1"),
+        ("FDE_OLLAMA_PROBE_MODEL", ""),
+    ],
+)
+def test_rejects_invalid_environment(name, value, monkeypatch):
+    monkeypatch.setenv(name, value)
     with pytest.raises(ValidationError):
         Settings()
 
 
 def test_missing_required_setting_fails_without_hidden_host_fallback(monkeypatch):
-    monkeypatch.delenv('FDE_OLLAMA_HOSTNAME',raising=False)
+    monkeypatch.delenv("FDE_OLLAMA_HOSTNAME", raising=False)
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
 
 
 def test_model_request_default_uses_environment_but_explicit_value_wins(monkeypatch):
-    from server.ollama_types import ModelConfig, build_chat_request
     from pydantic import BaseModel
+
+    from server.ollama_types import ModelConfig, build_chat_request
+
     class Reply(BaseModel):
         answer: str
-    monkeypatch.setenv('FDE_OLLAMA_KEEP_ALIVE','30s')
-    assert ModelConfig(model='test').keep_alive == '30s'
-    config=ModelConfig(model='test',keep_alive='1m')
-    assert build_chat_request(config,[],'hello',Reply).keep_alive == '1m'
+
+    monkeypatch.setenv("FDE_OLLAMA_KEEP_ALIVE", "30s")
+    assert ModelConfig(model="test").keep_alive == "30s"
+    config = ModelConfig(model="test", keep_alive="1m")
+    assert build_chat_request(config, [], "hello", Reply).keep_alive == "1m"
 
 
-def test_probe_config_error_does_not_attempt_network(monkeypatch,capsys):
+def test_probe_config_error_does_not_attempt_network(monkeypatch, capsys):
     import json
+
     import server.ollama_probe as probe
-    monkeypatch.setenv('FDE_OLLAMA_PORT','invalid')
-    def unexpected(): raise AssertionError('Do not resolve on config failure')
-    monkeypatch.setattr(probe,'resolve_windows_ollama_url',unexpected)
+
+    monkeypatch.setenv("FDE_OLLAMA_PORT", "invalid")
+
+    def unexpected():
+        raise AssertionError("Do not resolve on config failure")
+
+    monkeypatch.setattr(probe, "resolve_windows_ollama_url", unexpected)
     assert probe.main() == 1
-    report=json.loads(capsys.readouterr().out)
-    assert report['configuration']['code'] == 'invalid_settings'
-    assert report['http_attempted'] is False
+    report = json.loads(capsys.readouterr().out)
+    assert report["configuration"]["code"] == "invalid_settings"
+    assert report["http_attempted"] is False
+
+
+def test_example_environment_is_valid_without_requiring_specific_values(monkeypatch):
+    import os
+    from pathlib import Path
+
+    # Validate the example directly, without environment overrides.
+    for key in os.environ:
+        if key.startswith("FDE_"):
+            monkeypatch.delenv(key)
+    Settings(_env_file=Path(__file__).resolve().parents[1] / ".env.example")
+
+
+def test_default_dotenv_source_is_example(example_server_environment):
+    from pathlib import Path
+    assert Settings.model_config["env_file"] == Path(__file__).resolve().parents[1] / ".env.example"
+    expected = Settings(_env_file=None)
+    assert Settings() == expected

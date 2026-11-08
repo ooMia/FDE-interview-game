@@ -4,10 +4,20 @@ from collections.abc import Mapping, Sequence
 from typing import Annotated, Generic, Literal, TypeVar
 
 from ollama import (
-    ChatResponse, ListResponse, Message, Options, ProcessResponse, ShowResponse,
+    ChatResponse,
+    ListResponse,
+    Message,
+    Options,
+    ProcessResponse,
+    ShowResponse,
 )
 from pydantic import (
-    BaseModel, ConfigDict, Field, JsonValue, StringConstraints, model_validator,
+    BaseModel,
+    ConfigDict,
+    Field,
+    JsonValue,
+    StringConstraints,
+    model_validator,
 )
 
 from server.settings import get_settings
@@ -19,15 +29,17 @@ T = TypeVar("T", bound=BaseModel)
 
 
 class Contract(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False,
-                              validate_assignment=True)
+    model_config = ConfigDict(
+        extra="forbid", strict=True, allow_inf_nan=False, validate_assignment=True
+    )
 
 
 class RuntimeOptions(Options):
     """SDK options plus JSON-only experimental options; bounded MVP generation."""
 
-    model_config = ConfigDict(extra="allow", strict=True, allow_inf_nan=False,
-                              validate_assignment=True)
+    model_config = ConfigDict(
+        extra="allow", strict=True, allow_inf_nan=False, validate_assignment=True
+    )
     __pydantic_extra__: dict[str, JsonValue] = Field(init=False)
     temperature: float | None = Field(default=None, ge=0)
     num_ctx: int | None = Field(default=None, gt=0)
@@ -40,7 +52,9 @@ class ModelConfig(Contract):
     options: RuntimeOptions = Field(default_factory=RuntimeOptions)
     think: Think = None
     expose_thinking: bool = False
-    keep_alive: Identifier | int = Field(default_factory=lambda: get_settings().ollama_keep_alive)
+    keep_alive: Identifier | int = Field(
+        default_factory=lambda: get_settings().ollama_keep_alive
+    )
 
 
 class CreateSessionRequest(Contract):
@@ -107,7 +121,9 @@ class ChatRequest(Contract):
     format: dict[str, JsonValue]
     think: Think = None
     stream: Literal[False] = False
-    keep_alive: Identifier | int = Field(default_factory=lambda: get_settings().ollama_keep_alive)
+    keep_alive: Identifier | int = Field(
+        default_factory=lambda: get_settings().ollama_keep_alive
+    )
 
 
 class ModelRequest(Contract):
@@ -145,9 +161,19 @@ class ParsedResponse(Contract, Generic[T]):
 
 
 ErrorCode = Literal[
-    "host_resolution", "connection", "timeout", "model_missing",
-    "unsupported_setting", "upstream_error", "overloaded", "invalid_output",
-    "context_limit", "busy", "cancelled", "stale_result", "request_conflict",
+    "host_resolution",
+    "connection",
+    "timeout",
+    "model_missing",
+    "unsupported_setting",
+    "upstream_error",
+    "overloaded",
+    "invalid_output",
+    "context_limit",
+    "busy",
+    "cancelled",
+    "stale_result",
+    "request_conflict",
 ]
 
 
@@ -187,7 +213,9 @@ type StreamEvent[T: BaseModel] = Annotated[
 
 
 def build_chat_request(
-    config: ModelConfig, history: Sequence[Message], text: str,
+    config: ModelConfig,
+    history: Sequence[Message],
+    text: str,
     response_type: type[T],
 ) -> ChatRequest:
     """Snapshot settings/history and use the caller's Pydantic JSON schema."""
@@ -195,25 +223,32 @@ def build_chat_request(
     for message in history:
         if message.role not in ("user", "assistant"):
             raise ValueError("History must contain only user/assistant messages")
-        messages.append(ChatMessage.model_validate(message.model_dump(exclude_none=True)))
+        messages.append(
+            ChatMessage.model_validate(message.model_dump(exclude_none=True))
+        )
     messages.append(ChatMessage(role="user", content=text))
     return ChatRequest(
-        model=config.model, messages=messages,
+        model=config.model,
+        messages=messages,
         options=config.options.model_copy(deep=True),
-        format=response_type.model_json_schema(), think=config.think,
+        format=response_type.model_json_schema(),
+        think=config.think,
         keep_alive=config.keep_alive,
     )
 
 
 def parse_structured_response(
-    response: Mapping[str, JsonValue] | ChatResponse, response_type: type[T],
+    response: Mapping[str, JsonValue] | ChatResponse,
+    response_type: type[T],
 ) -> ParsedResponse[T]:
     """Validate a complete text answer before any conversation state is updated.
 
     Raises ValueError/ValidationError. SDK objects may already have coerced values;
     pass the original HTTP JSON mapping when strict wire validation is required.
     """
-    data = response.model_dump() if isinstance(response, ChatResponse) else dict(response)
+    data = (
+        response.model_dump() if isinstance(response, ChatResponse) else dict(response)
+    )
     if data.get("error") is not None:
         raise ValueError("Ollama returned an error")
     if data.get("done") is not True or data.get("done_reason") != "stop":
@@ -224,20 +259,43 @@ def parse_structured_response(
     if message.role != "assistant":
         raise ValueError("Expected an assistant message")
     raw = ChatResponse.model_validate(data)
-    GenerationMetrics.model_validate({
-        key: data[key] for key in GenerationMetrics.model_fields if key in data
-    })
+    GenerationMetrics.model_validate(
+        {key: data[key] for key in GenerationMetrics.model_fields if key in data}
+    )
     value = response_type.model_validate_json(message.content, strict=True)
     return ParsedResponse[response_type](value=value, raw=raw)
 
 
 # These are public SDK types, not local copies. Keep vendor response extensions.
 __all__ = [
-    "Message", "Options", "ChatResponse", "ListResponse", "ShowResponse", "ProcessResponse",
-    "RuntimeOptions", "ModelConfig", "CreateSessionRequest", "ConfigureSessionRequest",
-    "SessionRequest", "ResetContextRequest", "CloseSessionRequest", "CancelRequest",
-    "PromptRequest", "SessionView", "ChatMessage", "ChatRequest", "ModelRequest",
-    "VersionResponse", "GenerationMetrics", "StructuredResult", "ParsedResponse",
-    "ErrorResponse", "StreamEvent", "DeltaEvent", "CompletedEvent", "FailedEvent",
-    "build_chat_request", "parse_structured_response",
+    "CancelRequest",
+    "ChatMessage",
+    "ChatRequest",
+    "ChatResponse",
+    "CloseSessionRequest",
+    "CompletedEvent",
+    "ConfigureSessionRequest",
+    "CreateSessionRequest",
+    "DeltaEvent",
+    "ErrorResponse",
+    "FailedEvent",
+    "GenerationMetrics",
+    "ListResponse",
+    "Message",
+    "ModelConfig",
+    "ModelRequest",
+    "Options",
+    "ParsedResponse",
+    "ProcessResponse",
+    "PromptRequest",
+    "ResetContextRequest",
+    "RuntimeOptions",
+    "SessionRequest",
+    "SessionView",
+    "ShowResponse",
+    "StreamEvent",
+    "StructuredResult",
+    "VersionResponse",
+    "build_chat_request",
+    "parse_structured_response",
 ]
