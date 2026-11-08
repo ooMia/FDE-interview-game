@@ -107,10 +107,10 @@ Task 2 실행 보정: 상세는 검증된 JobProfile을 JSONResponse로 직렬�
 - Produces: `profileApi.list(): Promise<ProfileSummary[]>`, `profileApi.detail(profileId: string): Promise<ProfileDetail>` in preparation/api.ts. 상세 ID는 `encodeURIComponent`로 경로에 넣는다.
 - Produces: `Preparation({ active, onPreview }: { active: boolean; onPreview: (profile: ProfileSummary) => void })`. 첫 준비 탭 진입 시 마운트하고 이후 숨겨 상태를 유지한다. 부모는 onPreview의 첫 선택 요약으로 PoC 회사/직무 표시만 바꾼다.
 
-- [ ] **Step 1: 준비 화면 소비자 테스트 작성.** 기존 방식대로 `// @vitest-environment jsdom`·React Testing Library·`vite-plus/test`를 사용하고 fetch만 대체한다. 파일 안의 합성 ProfileSummary/상세 fixture로 테스트한다. `test_selects_in_click_order_and_preserves_materials_across_navigation`은 B→A 체크 후 큐 `[B,A]`, B 해제·재체크 후 `[A,B]`, 지원 자료 `합성 지원 자료`와 탭 왕복 보존을 단언한다.
-- [ ] **Step 2: RED 확인.** `cd apps/web && vp test src/features/preparation/Preparation.test.tsx`. 기존 합성 JD 화면으로 필요한 상태·API 동작이 없어 실패함을 확인한다.
-- [ ] **Step 3: 공통 HTTP 경계와 준비 UI 구현.** 기존 세 패널 유지, 첫 진입 목록 조회·수동 재조회·자동 선택 없음. 카드 상세 버튼/선택 시 상세 조회, 진행 순서 패널에 설계의 상세 필드와 재시도 표시. ID 기반 큐·controlled 지원 자료·요청 수명별 stale 응답 폐기. 갱신 중/실패 시 선택·미리보기 잠금, 성공 시 유실 ID만 제거. 새 JD 입력은 생성 미구현 상태로 비활성화한다. 회사/직무 null은 `회사 미기재`/`직무명 미기재`, 출처 null은 `출처 URL 미기재`로 표시한다. 미리보기 옆에는 `JD만 반영한 PoC · 질문·페르소나·시계는 합성 예시`를 표시한다.
-- [ ] **Step 4: 실패·경계 테스트 추가.** 아래 각각에 고유한 시나리오와 단언을 둔다.
+- [x] **Step 1: 준비 화면 소비자 테스트 작성.** 기존 방식대로 `// @vitest-environment jsdom`·React Testing Library·`vite-plus/test`를 사용하고 fetch만 대체한다. 파일 안의 합성 ProfileSummary/상세 fixture로 테스트한다. `test_selects_in_click_order_and_preserves_materials_across_navigation`은 B→A 체크 후 큐 `[B,A]`, B 해제·재체크 후 `[A,B]`, 지원 자료 `합성 지원 자료`와 탭 왕복 보존을 단언한다.
+- [x] **Step 2: RED 확인.** `cd apps/web && vp test src/features/preparation/Preparation.test.tsx`. 기존 합성 JD 화면으로 필요한 상태·API 동작이 없어 실패함을 확인한다.
+- [x] **Step 3: 공통 HTTP 경계와 준비 UI 구현.** 기존 세 패널 유지, 첫 진입 목록 조회·수동 재조회·자동 선택 없음. 카드 상세 버튼/선택 시 상세 조회, 진행 순서 패널에 설계의 상세 필드와 재시도 표시. ID 기반 큐·controlled 지원 자료·요청 수명별 stale 응답 폐기. 갱신 중/실패 시 선택·미리보기 잠금, 성공 시 유실 ID만 제거. 새 JD 입력은 생성 미구현 상태로 비활성화한다. 회사/직무 null은 `회사 미기재`/`직무명 미기재`, 출처 null은 `출처 URL 미기재`로 표시한다. 미리보기 옆에는 `JD만 반영한 PoC · 질문·페르소나·시계는 합성 예시`를 표시한다.
+- [x] **Step 4: 실패·경계 테스트 추가.** 아래 각각에 고유한 시나리오와 단언을 둔다.
   - `test_list_loading_empty_failure_and_manual_retry`: 로딩/빈 목록/503·네트워크 실패 표시, 자동 선택/자동 재시도 없음, 실패 시 입력 유지.
   - `test_refreshed_list_prunes_only_missing_ids`: `[B,A]` 중 B만 사라지면 `[A]`, 지원 자료 보존, 사라진 상세와 뒤늦은 응답 폐기.
   - `test_stale_detail_and_detail_failure_do_not_change_queue`: A/B 상세 응답 역전 시 B만 표시; 상세 404/503·수동 재시도는 큐를 바꾸지 않음.
@@ -118,7 +118,7 @@ Task 2 실행 보정: 상세는 검증된 JobProfile을 JSONResponse로 직렬�
   - `test_preview_uses_first_selection_without_starting_an_interview`: 0개/목록 로딩·실패 시 비활성, 선택 첫 항목의 회사/직무와 합성 표시, `/api/interviews`·`/api/experiments/chat` 호출 0회.
   - `test_remount_resets_local_inputs`: 언마운트·새 마운트 후 선택 없음·지원 자료 비어 있음.
   기존 experiment/api.test.ts·Experiment.test.ts가 공통 fetch 이동 후에도 그대로 통과해야 한다.
-- [ ] **Step 5: 실행·검증 문서 갱신 및 전체 검사.** 신규 설정·준비 API·PoC 경계·읽기 전용 파일 배치와 아래 명령의 결과를 작업 기록에 남긴다. 과거 작업 기록은 수정하지 않는다.
+- [x] **Step 5: 실행·검증 문서 갱신 및 전체 검사.** 신규 설정·준비 API·PoC 경계·읽기 전용 파일 배치와 아래 명령의 결과를 작업 기록에 남긴다. 과거 작업 기록은 수정하지 않는다.
 
 ```sh
 # apps/server
@@ -137,7 +137,7 @@ git diff --check
 
 모든 명령 exit 0, 테스트 미수집은 실패로 취급한다. 실제 `.env`를 변경하지 않고 실행 프로세스에만 `FDE_PROFILE_CONTENT_DIR`를 주입해 실제 카탈로그 목록 12개·참고 3개 제외·선택 ID 상세를 확인한다. 브라우저에서 실제 API 기반 목록→상세→복수 선택→탭 왕복→PoC 미리보기와 B1–B4·내부 스크롤을 확인한다. 자료를 새로 조사하거나 Ollama 생성을 재실행할 필요는 없다. 구동 중 사용자의 서버를 종료·재시작하지 않고 필요 시 별도 포트의 검증 서버/프록시를 사용한다.
 
-- [ ] **Step 6: 해당 작업 파일만 커밋.** `feat(web): connect JD profile preparation screen`. 작업별 리뷰 후 전체 BASE..HEAD 리뷰를 한 번 수행하고 Critical/Important 미해결이 없을 때만 완료로 보고한다. 실패 상한에 도달하면 Global Constraints에 따라 중단한다.
+- [x] **Step 6: 해당 작업 파일만 커밋.** `feat(web): connect JD profile preparation screen`. 작업별 리뷰 후 전체 BASE..HEAD 리뷰를 한 번 수행하고 Critical/Important 미해결이 없을 때만 완료로 보고한다. 실패 상한에 도달하면 Global Constraints에 따라 중단한다.
 
 ## 계획 자체 점검
 

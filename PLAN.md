@@ -140,7 +140,7 @@
 
 # JD 프로필 조회 API와 준비 화면을 연결한다
 
-상태: 구현 중. [구현 계획](docs/superpowers/plans/2026-11-08-profile-preparation.md)과 [설계·완료 기준](docs/superpowers/specs/2026-11-08-profile-preparation-design.md)을 따른다.
+상태: 구현·작업별 리뷰 완료, 전체 리뷰 중. [구현 계획](docs/superpowers/plans/2026-11-08-profile-preparation.md)과 [설계·완료 기준](docs/superpowers/specs/2026-11-08-profile-preparation-design.md)을 따른다.
 
 - [x] 1. MVP 카탈로그 파일 로더와 선택적 콘텐츠 경로 설정을 구현한다.
 - [x] 2. 프로필 목록·상세 API와 안전한 404/503 응답을 연결한다.
