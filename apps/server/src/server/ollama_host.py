@@ -4,7 +4,12 @@ import errno
 import sys
 from ipaddress import IPv4Address
 
-from zeroconf import AddressResolverIPv4, Error as ZeroconfError, IPVersion, Zeroconf
+from zeroconf import (
+    AddressResolverIPv4,  # pyright: ignore[reportPrivateImportUsage]
+    IPVersion,
+    Zeroconf,
+)
+from zeroconf import Error as ZeroconfError
 
 from server.settings import get_settings
 
