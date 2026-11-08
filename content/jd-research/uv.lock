@@ -30,10 +30,25 @@ wheels = [
 ]
 
 [[package]]
-name = "fde-profiles"
+name = "fde-profile"
 version = "0.1.0"
-source = { editable = "." }
+source = { editable = "../../packages/fde-profile" }
 dependencies = [
+    { name = "pydantic" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "pydantic", specifier = ">=2.12,<3" }]
+
+[package.metadata.requires-dev]
+dev = [{ name = "pytest", specifier = ">=8,<10" }]
+
+[[package]]
+name = "jd-research"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "fde-profile" },
     { name = "jsonschema" },
     { name = "pydantic" },
 ]
@@ -45,6 +60,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "fde-profile", editable = "../../packages/fde-profile" },
     { name = "jsonschema", specifier = ">=4.23,<5" },
     { name = "pydantic", specifier = ">=2.12,<3" },
 ]

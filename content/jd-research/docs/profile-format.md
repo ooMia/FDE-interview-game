@@ -4,15 +4,15 @@
 
 이 문서는 **JD별 프로필 데이터의 필드·검증·생성 규칙**을 정의한다. FDE 모노레포 안에서 게임 도메인 용어의 의미는 루트 `GLOSSARY.md`가 소유한다. 이 문서는 필드와 데이터 검증만 규정하며 면접 진행·종료 정책을 포함하지 않는다.
 
-다루는 입력은 **임의의 JD 원문과 선택적인 출처 URL**이며, 현재의 프로필은 수동 조사·작성된 JSON과 그로부터 생성한 Markdown으로 관리한다. 특정 회사·Wanted 번호·FDE라는 직함의 문자열을 필수 조건으로 삼지 않는다. 자동 JD 추출·실시간 평가·면접 실행은 아직 이 패키지의 기능이 아니다.
+다루는 입력은 **임의의 JD 원문과 선택적인 출처 URL**이며, 현재의 프로필은 수동 조사·작성된 JSON과 그로부터 생성한 Markdown으로 관리한다. 특정 회사·Wanted 번호·FDE라는 직함의 문자열을 필수 조건으로 삼지 않는다. 자동 JD 추출·실시간 평가·면접 실행은 아직 이 콘텐츠 작업 공간의 기능이 아니다.
 
 최초 MVP의 제공 콘텐츠는 사용자가 지정한 여섯 회사의 FDE 직무 중심 JD로 한정하며 [카탈로그](mvp-cohort.md)에서 관리한다. 이는 초기 콘텐츠 범위이며, 아래의 임의 JD 입력 계약을 제한하지 않는다. 같은 회사의 다른 분야·레벨·지역 공고는 서로 다른 직무 프로필이다.
 
 ## 데이터 정본과 파생물
 
 - `profiles/<profile_id>.json`은 JD별 내용의 정본이며 같은 이름의 `.md`는 [공통 템플릿](../templates/jd-profile.md)으로 생성하는 검토용 출력이다.
-- [Python 모델](../src/fde_profiles/models.py)의 `JobProfile`은 형식과 메모리 내 검증의 기준이다. [JSON Schema](../schemas/job-profile.schema.json)는 이 모델에서 생성하며 직접 수정하지 않는다.
-- 카탈로그·조사 근거·출처 인덱스는 프로필 JSON의 출처 일치 및 선정 상태를 검증하기 위한 자료다. 파일별 역할과 위치는 [패키지 README](../README.md)에 정리한다.
+- [Python 모델](../../../packages/fde-profile/src/fde_profile/models.py)의 `JobProfile`은 형식과 메모리 내 검증의 기준이다. [JSON Schema](../schemas/job-profile.schema.json)는 이 모델에서 생성하며 직접 수정하지 않는다.
+- 카탈로그·조사 근거·출처 인덱스는 프로필 JSON의 출처 일치 및 선정 상태를 검증하기 위한 자료다. 파일별 역할과 위치는 [작업 공간 README](../README.md)에 정리한다.
 
 카탈로그는 회사별 검색 경로·조사 상태·채택 프로필·제외 사유를 갖는다. 조사 입력인 `research/mvp-source-index.json`의 모든 후보를 채택 또는 제외로 명시하고, 채택한 프로필의 출처 사실은 해당 입력과 일치해야 한다. FDE팀 소속만 확인되는 관리직 등 `adjacent` 분류는 초기 엔지니어 목록에서 제외한다. 이 선택은 임의 JD 프로필의 생성 가능 여부와 별개다.
 
@@ -20,7 +20,7 @@ JSON의 `schema_version`은 계약 버전, `profile_version`은 해당 JD의 프
 
 ## Python에서의 검증
 
-- `from fde_profiles import JobProfile`로 가져오며 JSON 문자열은 `model_validate_json`, 이미 읽은 사전은 `model_validate`로 검증한다.
+- `from fde_profile import JobProfile`로 가져오며 JSON 문자열은 `model_validate_json`, 이미 읽은 사전은 `model_validate`로 검증한다.
 - 모든 중첩 모델은 추가 필드를 금지한다. 정수에 문자열·실수·불리언을 대신 넣는 자동 형변환을 허용하지 않는다. `fictional`은 불리언 `true`만 허용한다.
 - 출처는 `origin`으로 구분한다. `web_listing`에는 HTTP(S) URL이 필수이고 `pasted_text`는 URL이 `null`일 수 있다. URL은 검증하되 기록된 문자열을 정규화해서 바꾸지 않는다.
 - 날짜는 `datetime.date`로 다루며 JSON에서는 `YYYY-MM-DD` 문자열이다. Python 사전에서도 동일한 ISO 날짜 문자열을 명시적으로 파싱한다. 유효하지 않은 날짜·시각 문자열·숫자 타임스탬프는 거절한다.
@@ -30,7 +30,7 @@ JSON의 `schema_version`은 계약 버전, `profile_version`은 해당 JD의 프
 - 모델 내부에서 근거·역량·질문 ID의 중복, 존재하지 않는 참조, 페르소나의 전체 역량 우선순위, 가중치 합계 100, 최소 하나의 핵심 역량, 조사 문서·앵커의 동시 제공을 확인한다.
 - `Discrepancy`는 `field`, 최소 두 개의 `Observation`, `handling`으로 구성한다. 불일치의 사실 여부를 모델이 추측하거나 자동 해소하지 않는다.
 
-Python 모델은 검증 시점의 자료를 확인한다. 생성 후 중첩 목록을 수정했다면 사용 전에 다시 검증한다. 파일 존재·경로 범위·조사 문서의 실제 내용은 모델에 넣지 않고 문서 검사 도구가 확인한다.
+Python 모델은 검증 시점의 자료를 확인한다. 생성 후 중첩 목록을 수정했다면 사용 전에 다시 검증한다. 파일 존재·경로 범위·조사 문서의 실제 내용은 모델에 넣지 않고 이 콘텐츠 작업 공간의 문서 검사 도구가 확인한다.
 
 ## 사실과 설계값의 구분
 

@@ -1,10 +1,11 @@
 [project]
-name = "fde-profiles"
+name = "jd-research"
 version = "0.1.0"
-description = "Typed JD and fictional interviewer profile contracts"
+description = "Authoring workspace for researched JD profiles and generated review documents"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "fde-profile",
     "jsonschema>=4.23,<5",
     "pydantic>=2.12,<3",
 ]
@@ -12,9 +13,11 @@ dependencies = [
 [dependency-groups]
 dev = ["pytest>=8,<10"]
 
-[build-system]
-requires = ["uv_build>=0.13.1,<0.14"]
-build-backend = "uv_build"
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+fde-profile = { path = "../../packages/fde-profile", editable = true }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -14,10 +14,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture
 def project(tmp_path):
-    target = tmp_path / "project"
+    # Preserve the monorepo relationship: the content workspace validates links
+    # into its separately installed contract library.
+    target = tmp_path / "content" / "jd-research"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    ignored = shutil.ignore_patterns(
+        "graft", ".git", ".venv", "__pycache__", ".pytest_cache", "dist"
+    )
+    shutil.copytree(ROOT, target, ignore=ignored)
+    library = tmp_path / "packages" / "fde-profile"
+    library.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(
-        ROOT, target,
-        ignore=shutil.ignore_patterns("graft", ".git", ".venv", "__pycache__", ".pytest_cache", "dist"),
+        ROOT.parents[1] / "packages" / "fde-profile", library, ignore=ignored
     )
     return target
 
@@ -25,7 +33,10 @@ def project(tmp_path):
 def cli(project, command):
     return subprocess.run(
         [sys.executable, str(project / "tools/profile_docs.py"), command],
-        check=False, text=True, capture_output=True, cwd=project,
+        check=False,
+        text=True,
+        capture_output=True,
+        cwd=project,
     )
 
 
