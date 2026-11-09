@@ -3,9 +3,7 @@ name = "server"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-authors = [
-    { name = "Hyeon-hak Kim", email = "hyeonhak.kim.dev@gmail.com" }
-]
+authors = [{ name = "Hyeon-hak Kim", email = "hyeonhak.kim.dev@gmail.com" }]
 requires-python = ">=3.12"
 dependencies = [
     "fastapi[standard]>=0.162.2",
@@ -28,11 +26,7 @@ requires = ["uv_build>=0.13.1,<0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
-dev = [
-    "pyright>=1.1.414",
-    "pytest>=9.2.0",
-    "ruff>=0.17.4",
-]
+dev = ["pyright>=1.1.414", "pytest>=9.2.0", "ruff>=0.17.4"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -48,3 +42,6 @@ reportUnknownParameterType = "error"
 
 [tool.uv.sources]
 fde-profile = { path = "../../packages/fde-profile", editable = true }
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "C90", "UP", "B", "FURB"]

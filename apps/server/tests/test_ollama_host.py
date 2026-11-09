@@ -6,10 +6,10 @@ from typing import Never, Self, TypedDict
 import pytest
 from zeroconf import IPVersion
 
-pytestmark = pytest.mark.unit
-
 import server.ollama_host as host
 from server.settings import get_settings
+
+pytestmark = pytest.mark.unit
 
 
 class MdnsState(TypedDict):

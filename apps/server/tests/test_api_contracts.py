@@ -3,6 +3,7 @@
 import pytest
 from fde_profile import JobProfile
 from pydantic import ValidationError
+
 from server.api.contracts import (
     AnswerSubmit,
     ApiError,

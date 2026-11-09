@@ -8,6 +8,7 @@ from typing import Any
 
 import pytest
 from dotenv import dotenv_values
+
 from server.settings import Settings
 
 EXAMPLE_ENV = Path(__file__).resolve().parents[1] / ".env.example"

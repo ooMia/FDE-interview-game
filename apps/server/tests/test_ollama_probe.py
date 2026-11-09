@@ -4,10 +4,10 @@ from typing import Never
 import httpx
 import pytest
 
-pytestmark = pytest.mark.unit
 from server.ollama_probe import check_endpoint
 from server.ollama_types import VersionResponse
 
+pytestmark = pytest.mark.unit
 
 @pytest.mark.parametrize(
     ("status", "body", "stage", "code"),

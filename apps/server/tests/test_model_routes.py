@@ -5,6 +5,7 @@ from collections.abc import Iterator
 import httpx
 import pytest
 from fastapi.testclient import TestClient
+
 from server.ollama_gateway import OllamaGateway, get_ollama_gateway
 from server.settings import get_settings
 

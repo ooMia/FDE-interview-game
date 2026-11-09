@@ -7,6 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 from ollama import ChatResponse, Client
 from pydantic import BaseModel, ConfigDict
+
 from server.ollama_types import (
     ChatRequest,
     ModelConfig,

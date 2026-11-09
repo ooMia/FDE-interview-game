@@ -1,9 +1,7 @@
 import pytest
-from pydantic import JsonValue
-
-pytestmark = pytest.mark.unit
 from ollama import ChatResponse, Message
-from pydantic import BaseModel, ConfigDict, ValidationError
+from pydantic import BaseModel, ConfigDict, JsonValue, ValidationError
+
 from server.ollama_types import (
     ConfigureSessionRequest,
     ModelConfig,
@@ -14,6 +12,8 @@ from server.ollama_types import (
     build_chat_request,
     parse_structured_response,
 )
+
+pytestmark = pytest.mark.unit
 
 
 class Reply(BaseModel):
@@ -167,6 +167,7 @@ def test_sdk_signature_accepts_request_and_default_think_is_omitted() -> None:
 
 def test_stream_event_discriminator_and_json_schema() -> None:
     from pydantic import TypeAdapter
+
     from server.ollama_types import DeltaEvent, StreamEvent
 
     adapter = TypeAdapter(StreamEvent[Reply])

@@ -6,6 +6,7 @@ from typing import Never
 
 import httpx
 import pytest
+
 from server.ollama_gateway import OllamaCallError, OllamaGateway
 from server.ollama_types import ExperimentRequest
 from server.settings import get_settings
