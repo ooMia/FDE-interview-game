@@ -1,7 +1,10 @@
 """Small asynchronous Ollama boundary; no retries or retained model state."""
 
 import asyncio
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
+from dataclasses import dataclass
 from typing import cast
 
 import httpx
@@ -25,6 +28,30 @@ from .ollama_types import (
 from .settings import Settings, get_settings
 
 
+@dataclass(frozen=True)
+class ReceivedResponse:
+    method: str
+    path: str
+    status_code: int
+    content_type: str | None
+    body: bytes
+
+
+_RESPONSE_OBSERVER: ContextVar[Callable[[ReceivedResponse], None] | None] = ContextVar(
+    "ollama_response_observer", default=None
+)
+
+
+@contextmanager
+def observe_responses(observer: Callable[[ReceivedResponse], None]) -> Iterator[None]:
+    """Opt-in task-local private capture, before status/JSON/schema validation."""
+    token = _RESPONSE_OBSERVER.set(observer)
+    try:
+        yield
+    finally:
+        _RESPONSE_OBSERVER.reset(token)
+
+
 class OllamaCallError(Exception):
     def __init__(
         self,
@@ -39,6 +66,52 @@ class OllamaCallError(Exception):
         self.message = message
         self.retryable = retryable
         self.request_id = request_id
+
+
+def _observe_response(response: httpx.Response, method: str, path: str) -> None:
+    observer = _RESPONSE_OBSERVER.get()
+    if observer is not None:
+        observer(
+            ReceivedResponse(
+                method=method,
+                path=path,
+                status_code=response.status_code,
+                content_type=response.headers.get("content-type"),
+                body=response.content,
+            )
+        )
+
+
+def _context_overflow(response: httpx.Response, path: str) -> bool:
+    if response.status_code != 400 or path != "/api/chat":
+        return False
+    try:
+        payload = response.json()
+        error = payload.get("error", "") if isinstance(payload, dict) else ""
+    except ValueError:
+        return False
+    return (
+        isinstance(error, str)
+        and "context" in error.lower()
+        and any(word in error.lower() for word in ("longer", "exceed"))
+    )
+
+
+def _check_status(response: httpx.Response, path: str) -> None:
+    if _context_overflow(response, path):
+        raise OllamaCallError(
+            "context_limit", "Interview input exceeds model context capacity."
+        )
+    if response.status_code == 404 and path in ("/api/show", "/api/chat"):
+        raise OllamaCallError("model_missing", "Model was not found.")
+    if response.status_code in (429, 503):
+        raise OllamaCallError(
+            "overloaded", "Ollama is unavailable or overloaded.", retryable=True
+        )
+    if not response.is_success:
+        raise OllamaCallError(
+            "upstream_error", "Ollama returned an unsuccessful response."
+        )
 
 
 class OllamaGateway:
@@ -90,16 +163,8 @@ class OllamaGateway:
             raise OllamaCallError(
                 "connection", "Ollama connection failed.", retryable=True
             ) from exc
-        if response.status_code == 404 and path in ("/api/show", "/api/chat"):
-            raise OllamaCallError("model_missing", "Model was not found.")
-        if response.status_code in (429, 503):
-            raise OllamaCallError(
-                "overloaded", "Ollama is unavailable or overloaded.", retryable=True
-            )
-        if not response.is_success:
-            raise OllamaCallError(
-                "upstream_error", "Ollama returned an unsuccessful response."
-            )
+        _observe_response(response, method, path)
+        _check_status(response, path)
         try:
             payload: object = await asyncio.to_thread(response.json)
         except ValueError as exc:

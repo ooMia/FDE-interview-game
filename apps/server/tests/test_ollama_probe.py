@@ -9,6 +9,7 @@ from server.ollama_types import VersionResponse
 
 pytestmark = pytest.mark.unit
 
+
 @pytest.mark.parametrize(
     ("status", "body", "stage", "code"),
     [

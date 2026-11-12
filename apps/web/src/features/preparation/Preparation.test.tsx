@@ -341,3 +341,13 @@ test("test_refresh_reloads_detail_for_changed_profile_version", async () => {
   expect(screen.getByText("새 버전 목표")).toBeTruthy();
   expect(queue()).toEqual(["합성 A · 직무 A"]);
 });
+
+test("resume file attachment preserves the complete original text", async () => {
+  setup();
+  const original = "  합성 지원자\n\nAPI 통합 경험\n공백도 보존합니다.  ";
+  const file = Object.assign(new File([original], "resume.txt", { type: "text/plain" }), {
+    text: async () => original,
+  });
+  fireEvent.change(screen.getByLabelText("이력서 원문 파일 첨부"), { target: { files: [file] } });
+  await waitFor(() => expect(materials().value).toBe(original));
+});

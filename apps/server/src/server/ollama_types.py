@@ -142,6 +142,8 @@ class ChatRequest(Contract):
     format: dict[str, JsonValue]
     think: Think = None
     stream: Literal[False] = False
+    truncate: bool | None = None
+    shift: bool | None = None
     keep_alive: Identifier | int = Field(
         default_factory=lambda: get_settings().ollama_keep_alive
     )

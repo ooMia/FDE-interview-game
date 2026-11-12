@@ -1,6 +1,7 @@
 """Discover Windows Ollama without treating a DNS miss as a server failure."""
 
 import errno
+import socket
 import sys
 from ipaddress import IPv4Address
 
@@ -49,10 +50,23 @@ def _discover_ipv4(hostname: str, observation_seconds: float) -> set[IPv4Address
         ) from exc
 
 
+def _system_ipv4(hostname: str) -> set[IPv4Address]:
+    """Same-host OS resolver fallback; callers still enforce unique LAN choice."""
+    try:
+        return {
+            IPv4Address(row[4][0])
+            for row in socket.getaddrinfo(
+                hostname, None, family=socket.AF_INET, type=socket.SOCK_STREAM
+            )
+        }
+    except OSError:
+        return set()
+
+
 def resolve_windows_ollama_url(*, observation_seconds: float | None = None) -> str:
     """Select one usable configured LAN IPv4, with no IP fallback.
 
-    All platforms use python-zeroconf mDNS, with no OS command or DNS fallback.
+    Try mDNS first, then the same hostname through the system DNS resolver.
     observation_seconds is the query timeout; resolution may finish earlier.
     HostResolutionError codes distinguish discovery, no candidate and ambiguity.
     """
@@ -64,6 +78,12 @@ def resolve_windows_ollama_url(*, observation_seconds: float | None = None) -> s
     hostname = settings.ollama_hostname
     network = settings.ollama_ipv4_network
     addresses = _discover_ipv4(hostname, observation_seconds)
+    if not any(
+        address in network
+        and address not in (network.network_address, network.broadcast_address)
+        for address in addresses
+    ):
+        addresses.update(_system_ipv4(hostname))
     candidates = sorted(
         address
         for address in addresses

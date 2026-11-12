@@ -42,6 +42,12 @@ def response() -> httpx.Response:
         (429, "{}", "overloaded", True),
         (503, "{}", "overloaded", True),
         (400, '{"error":"private"}', "upstream_error", False),
+        (
+            400,
+            '{"error":"the prompt is longer than the context length"}',
+            "context_limit",
+            False,
+        ),
         (200, '{"error":"private"}', "upstream_error", False),
         (200, "[]", "invalid_output", False),
         (200, "{broken", "invalid_output", False),

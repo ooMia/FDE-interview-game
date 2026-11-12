@@ -71,3 +71,45 @@ permission = "uv.run.pytest.integration"
 argv = ["uv", "run", "--locked", "pytest", "--verbosity=-1", "--tb=short", "--no-header", "-rfE", "-n", "4", "-m", "not packaging"]
 default_targets = ["tests"]
 timeout_seconds = 900
+
+# FDE 모노레포: 실제 하위 프로젝트의 pyproject/uv.lock과 테스트 경로를 소유한다.
+# 기존 루트 recipe는 호환성 때문에 보존하되 FDE 하위 프로젝트 검증에 사용하지 않는다.
+# cwd와 targets/default_targets의 기준은 모두 해당 recipe cwd다.
+[jobs.server_unit]
+kind = "test"
+level = "unit"
+permission = "uv.run.pytest.unit"
+cwd = "apps/server"
+argv = ["uv", "run", "--locked", "pytest", "-m", "unit"]
+default_targets = ["tests"]
+timeout_seconds = 600
+
+[jobs.server_integration]
+kind = "test"
+level = "integration"
+permission = "uv.run.pytest.integration"
+cwd = "apps/server"
+argv = ["uv", "run", "--locked", "pytest", "-m", "integration"]
+default_targets = ["tests"]
+timeout_seconds = 900
+
+[jobs.profile_tests]
+kind = "test"
+level = "unit"
+permission = "uv.run.pytest.unit"
+cwd = "packages/fde-profile"
+argv = ["uv", "run", "--locked", "pytest"]
+default_targets = ["tests"]
+timeout_seconds = 600
+
+[jobs.server_lint]
+kind = "lint"
+permission = "uv.run.ruff.lint"
+cwd = "apps/server"
+argv = ["uv", "run", "--locked", "ruff", "check", "src", "tests"]
+
+[jobs.server_typecheck]
+kind = "lint"
+permission = "uv.run.pyright"
+cwd = "apps/server"
+argv = ["uv", "run", "--locked", "pyright"]

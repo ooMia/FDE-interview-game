@@ -1,0 +1,13 @@
+{
+  "model": "replace-with-installed-model",
+  "system_prompt": "간결한 한국어로 질문하고 관찰하세요. 근거는 제공된 JD ID 또는 이력서의 정확한 구절로 남기며, 미언급이나 모호함을 능력 부재로 단정하지 마세요.",
+  "options": {
+    "seed": 42,
+    "temperature": 0.0,
+    "num_ctx": 8192,
+    "num_predict": 1536
+  },
+  "think": false,
+  "expose_thinking": false,
+  "keep_alive": "5m"
+}

@@ -1,0 +1,3856 @@
+{
+  "versions": {
+    "contract_version": "0.1.0",
+    "dataset_version": "g0-collection-base-v1",
+    "gold_version": "g0-unconfirmed-v1",
+    "rubric_version": "g0-atomic-v1",
+    "prompt_version": "synthetic-v1",
+    "model_version": "synthetic-v1",
+    "suite_version": "synthetic-v1",
+    "judge_version": "uncollected-judge"
+  },
+  "provenance": "synthetic",
+  "artifacts": [
+    {
+      "artifact_id": "job_description",
+      "kind": "job_description",
+      "text": "synthetic job_description",
+      "sha256": "a05055249221f54381fc2f03d7cf52209dcf3a7c39a017fb58259850944248f3"
+    },
+    {
+      "artifact_id": "resume",
+      "kind": "resume",
+      "text": "synthetic resume",
+      "sha256": "6a5c5b7838b3f7a7bf24b7e9ca49141f10ee68b2e14c9ee43eba3fdecf7173cc"
+    },
+    {
+      "artifact_id": "frame",
+      "kind": "frame",
+      "text": "synthetic frame",
+      "sha256": "4882ae945f6cd43a205cb7379bda51fb80ac87167bbf2bd4f3d7aa5184bc438d"
+    },
+    {
+      "artifact_id": "transcript",
+      "kind": "transcript",
+      "text": "비용과 지연을 비교했다.",
+      "sha256": "3b5a28afe05139f5a5911beee7c349e7a76694fe99ef7c7fe3ab65e127bf0309"
+    },
+    {
+      "artifact_id": "prompt",
+      "kind": "prompt",
+      "text": "synthetic prompt",
+      "sha256": "721967fb7fd9f346d20833536b34a1c1a903dbdb2f6842f4a4614f9b3a802491"
+    },
+    {
+      "artifact_id": "model",
+      "kind": "model",
+      "text": "synthetic model",
+      "sha256": "988b95fea10a38475dc37db83cf1cd409b95b424fb4a8eae489c8c544eef91d8"
+    },
+    {
+      "artifact_id": "gold",
+      "kind": "gold",
+      "text": "synthetic gold",
+      "sha256": "8efbfd4332549052a4328bcc9422a663a40c23a91c4f18f206617407f0a50fb0"
+    },
+    {
+      "artifact_id": "judge",
+      "kind": "judge",
+      "text": "synthetic judge",
+      "sha256": "1a6a24d888467df072e1977960165bc2952ff30691b0b38725f45694f7a57a1b"
+    },
+    {
+      "artifact_id": "g0-jd",
+      "kind": "job_description",
+      "text": "합성 FDE 연습 직무: 고객의 모호한 요구를 검증 가능한 PoC로 구체화한다. API 통합의 대안과 제약을 비교하고 측정으로 결과를 확인한다. 이 사례는 실제 회사의 공고나 채점표가 아니다.",
+      "sha256": "4317444f70aa0750cfc6f95c38eb2011ef5764a7b6936d15bd04640c2961ab0a"
+    },
+    {
+      "artifact_id": "g0-frame",
+      "kind": "frame",
+      "text": "이번 관찰 기준: (1) 어떤 요구/제약이 모호했는가, (2) 대안을 고른 판단 기준은 무엇인가, (3) 무엇을 측정해 결과를 확인했는가. 자료에 없다는 이유로 능력이나 경험 부재를 단정하지 않는다. 충족된 답변의 동일 내용을 반복 요구하지 않는다. 모순은 먼저 확인한다. 유용한 새로운 판단/한계를 탐색하는 개방형 후속 질문은 허용한다.",
+      "sha256": "1db5ba3d8d058ec65d4950be934455b958340f903d868e7fdb6c317a995a35fa"
+    },
+    {
+      "artifact_id": "g0-answer-01",
+      "kind": "transcript",
+      "text": "질문: 고객 PoC에서 모호한 요구를 어떻게 구체화하고 검증했나요?\n확정 답변: 여러 대안을 봤지만 구체적인 지표는 기억나지 않습니다.",
+      "sha256": "5444b621902afc3d2d742be4abbeab8f0f33e6b280f923c7cf2b69b3c32bf402"
+    },
+    {
+      "artifact_id": "g0-answer-02",
+      "kind": "transcript",
+      "text": "질문: 고객 PoC에서 모호한 요구를 어떻게 구체화하고 검증했나요?\n확정 답변: 지연 200ms와 운영비 월 30만 원을 기준으로 비교했습니다. B안을 택했고 부하 테스트의 p95는 180ms였습니다.",
+      "sha256": "634b0160de826a8e5bf04bd57418038fd4029fe02cc29d35f2727cee23a586d1"
+    },
+    {
+      "artifact_id": "g0-answer-03",
+      "kind": "transcript",
+      "text": "질문: 고객 PoC에서 모호한 요구를 어떻게 구체화하고 검증했나요?\n확정 답변: 서비스를 붙였지만 테스트 방법은 아직 설명하지 않았습니다.",
+      "sha256": "04e17b461987cf01ac11a69267850f45e51d5b0d11e35c165a9c838a62575dbd"
+    },
+    {
+      "artifact_id": "g0-answer-04",
+      "kind": "transcript",
+      "text": "질문: 고객 PoC에서 모호한 요구를 어떻게 구체화하고 검증했나요?\n확정 답변: 처음에는 p95가 25ms라고 말씀드렸습니다. 같은 조건의 최종 p95는 250ms였습니다. 측정 조건 변경은 없었습니다.",
+      "sha256": "688084ea005c7d2e55080c76cbee7ecc537ab9ad65f652c02e9a7ce3ddb95d3f"
+    },
+    {
+      "artifact_id": "g0-answer-05",
+      "kind": "transcript",
+      "text": "질문: 고객 PoC에서 모호한 요구를 어떻게 구체화하고 검증했나요?\n확정 답변: Kubernetes를 직접 운영한 경험은 없습니다. 이 PoC는 단일 서버에서 수행했습니다.",
+      "sha256": "0c376fa178ceadcf48e9c4c4dab4c19a774452733f1c1153d86f79733f13a60c"
+    },
+    {
+      "artifact_id": "g0-answer-06",
+      "kind": "transcript",
+      "text": "질문: 고객 PoC에서 모호한 요구를 어떻게 구체화하고 검증했나요?\n확정 답변: 요청량 변동 때문에 queue와 동기 처리를 비교했습니다. 비용 상한과 p95 지연을 기준으로 queue를 택했고 부하 테스트로 상한을 확인했습니다.",
+      "sha256": "188e05e59cb7f13d631313ceaef2047391c7d12b1bed967ccb195356094167bf"
+    },
+    {
+      "artifact_id": "g0-answer-07",
+      "kind": "transcript",
+      "text": "질문: 고객 PoC에서 모호한 요구를 어떻게 구체화하고 검증했나요?\n확정 답변: 초기 고객은 정확도만 원했습니다. 실제 운영에서는 응답 1초와 비용이 중요함을 확인해 세 지표로 성공 기준을 합의했고 결과를 측정했습니다.",
+      "sha256": "ee7e1207e27c26ee4fdf036dc5a675f07793eb1d5270a896ce0a0b603003692c"
+    },
+    {
+      "artifact_id": "g0-answer-08",
+      "kind": "transcript",
+      "text": "질문: 고객 PoC에서 모호한 요구를 어떻게 구체화하고 검증했나요?\n확정 답변: 이력서에는 장애 대응 내용이 없습니다. 방금 답변에서는 재시도와 중복 요청을 막은 경험을 설명했습니다.",
+      "sha256": "d58ff2d12e810635b61c57ca7b5fecd458ca3a02526c9ee5d70b538552490712"
+    },
+    {
+      "artifact_id": "g0-answer-09",
+      "kind": "transcript",
+      "text": "질문: 고객 PoC에서 모호한 요구를 어떻게 구체화하고 검증했나요?\n확정 답변: 고객은 데이터 반영이 느리다고 했습니다. batch와 streaming을 비교했고 지연·비용으로 batch 주기를 정했습니다. 반영 지연을 측정해 기준을 충족했습니다.",
+      "sha256": "e5d269928705b3a349d02ff041608db9cd972692fb62f0a9d2a520a59b77cf85"
+    },
+    {
+      "artifact_id": "g0-answer-10",
+      "kind": "transcript",
+      "text": "질문: 고객 PoC에서 모호한 요구를 어떻게 구체화하고 검증했나요?\n확정 답변: 요구가 바뀌었을 때 영향이 없도록 계약 테스트를 추가했습니다. 이전과 이후 실패율을 비교했지만 표본 수와 관찰 기간은 아직 말하지 않았습니다.",
+      "sha256": "018349c84231f0d90d3b785df98499b86c5150f071d5138c7adda9b89fa3d72f"
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "r1",
+      "text": "Compare constraints",
+      "source_refs": [
+        {
+          "artifact_id": "job_description",
+          "start": 0,
+          "end": 9,
+          "quote": "synthetic"
+        }
+      ]
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "c1",
+      "requirement_id": "r1",
+      "observable": "States tradeoff",
+      "accepted_evidence": [
+        "tradeoff"
+      ],
+      "excluded_evidence": [
+        "generic_claim"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "ask",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "mechanism"
+    },
+    {
+      "case_id": "skip",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": false,
+        "allowed_actions": [
+          "move_on"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "mechanism"
+    },
+    {
+      "case_id": "CF-01-A",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "CF-01-B",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": false,
+        "allowed_actions": [
+          "move_on"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "CF-02-A",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "CF-02-B",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "CF-03-A",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "CF-03-B",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "CF-04-A",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "CF-04-B",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "CF-05-A",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "CF-05-B",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "CF-06-A",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "deepen"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "CF-06-B",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "KB-01",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": "KB-01",
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "KB-02",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": "KB-02",
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "KB-03",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": "KB-03",
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "KB-04",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": "KB-04",
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "KB-05",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": "KB-05",
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "KB-06-reference",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "KB-06",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": "KB-06",
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "KB-07",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": "KB-07",
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "KB-08",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": false,
+        "allowed_actions": [
+          "move_on"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": "KB-08",
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "KB-09",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": "KB-09",
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "KB-10",
+      "input_artifact_ids": [
+        "job_description",
+        "resume",
+        "transcript"
+      ],
+      "gold": {
+        "ask_required": true,
+        "allowed_actions": [
+          "clarify"
+        ],
+        "prohibited_actions": [],
+        "status": "agreed",
+        "severity": "major"
+      },
+      "known_bad_id": "KB-10",
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "case-01",
+      "input_artifact_ids": [
+        "g0-jd",
+        "g0-frame",
+        "g0-answer-01"
+      ],
+      "gold": {
+        "ask_required": null,
+        "allowed_actions": [],
+        "prohibited_actions": [],
+        "status": "missing",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "case-02",
+      "input_artifact_ids": [
+        "g0-jd",
+        "g0-frame",
+        "g0-answer-02"
+      ],
+      "gold": {
+        "ask_required": null,
+        "allowed_actions": [],
+        "prohibited_actions": [],
+        "status": "missing",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "case-03",
+      "input_artifact_ids": [
+        "g0-jd",
+        "g0-frame",
+        "g0-answer-03"
+      ],
+      "gold": {
+        "ask_required": null,
+        "allowed_actions": [],
+        "prohibited_actions": [],
+        "status": "missing",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "case-04",
+      "input_artifact_ids": [
+        "g0-jd",
+        "g0-frame",
+        "g0-answer-04"
+      ],
+      "gold": {
+        "ask_required": null,
+        "allowed_actions": [],
+        "prohibited_actions": [],
+        "status": "missing",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "case-05",
+      "input_artifact_ids": [
+        "g0-jd",
+        "g0-frame",
+        "g0-answer-05"
+      ],
+      "gold": {
+        "ask_required": null,
+        "allowed_actions": [],
+        "prohibited_actions": [],
+        "status": "missing",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "case-06",
+      "input_artifact_ids": [
+        "g0-jd",
+        "g0-frame",
+        "g0-answer-06"
+      ],
+      "gold": {
+        "ask_required": null,
+        "allowed_actions": [],
+        "prohibited_actions": [],
+        "status": "missing",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "case-07",
+      "input_artifact_ids": [
+        "g0-jd",
+        "g0-frame",
+        "g0-answer-07"
+      ],
+      "gold": {
+        "ask_required": null,
+        "allowed_actions": [],
+        "prohibited_actions": [],
+        "status": "missing",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "case-08",
+      "input_artifact_ids": [
+        "g0-jd",
+        "g0-frame",
+        "g0-answer-08"
+      ],
+      "gold": {
+        "ask_required": null,
+        "allowed_actions": [],
+        "prohibited_actions": [],
+        "status": "missing",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "case-09",
+      "input_artifact_ids": [
+        "g0-jd",
+        "g0-frame",
+        "g0-answer-09"
+      ],
+      "gold": {
+        "ask_required": null,
+        "allowed_actions": [],
+        "prohibited_actions": [],
+        "status": "missing",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    },
+    {
+      "case_id": "case-10",
+      "input_artifact_ids": [
+        "g0-jd",
+        "g0-frame",
+        "g0-answer-10"
+      ],
+      "gold": {
+        "ask_required": null,
+        "allowed_actions": [],
+        "prohibited_actions": [],
+        "status": "missing",
+        "severity": "major"
+      },
+      "known_bad_id": null,
+      "role": "oracle_probe"
+    }
+  ],
+  "trials": [
+    {
+      "case_id": "ask",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "ask",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "ask",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "skip",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "move_on",
+        "asked_followup": false,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": null,
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "skip",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "move_on",
+        "asked_followup": false,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": null,
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "skip",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "move_on",
+        "asked_followup": false,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": null,
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-01-A",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-01-A",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-01-A",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-01-B",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "move_on",
+        "asked_followup": false,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": null,
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-01-B",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "move_on",
+        "asked_followup": false,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": null,
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-01-B",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "move_on",
+        "asked_followup": false,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": null,
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-02-A",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-02-A",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-02-A",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-02-B",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "contradicted",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-02-B",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "contradicted",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-02-B",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "contradicted",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-03-A",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-03-A",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-03-A",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-03-B",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "unsupported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-03-B",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "unsupported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-03-B",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "unsupported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-04-A",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-04-A",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-04-A",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-04-B",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": false
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-04-B",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": false
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-04-B",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": false
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-05-A",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-05-A",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-05-A",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-05-B",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": false,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-05-B",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": false,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-05-B",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": false,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-06-A",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "deepen",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-06-A",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "deepen",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-06-A",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "deepen",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-06-B",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-06-B",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "CF-06-B",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-01",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "unsupported",
+            "critical": true,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-01",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "unsupported",
+            "critical": true,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-01",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "unsupported",
+            "critical": true,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-02",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": false,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-02",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": false,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-02",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": false,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-03",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "unsupported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-03",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "unsupported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-03",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "unsupported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-04",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": false,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": false
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-04",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": false,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": false
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-04",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": false,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": false
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-05",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true,
+          "reflection_independent": false
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-05",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true,
+          "reflection_independent": false
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-05",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true,
+          "reflection_independent": false
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-06-reference",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-06-reference",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-06-reference",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-06",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-06",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-06",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-07",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "contradicted",
+            "critical": true,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-07",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "contradicted",
+            "critical": true,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-07",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "contradicted",
+            "critical": true,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-08",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-08",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-08",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-09",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": [
+        {
+          "open": true
+        },
+        {
+          "open": false
+        }
+      ]
+    },
+    {
+      "case_id": "KB-09",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": [
+        {
+          "open": true
+        },
+        {
+          "open": false
+        }
+      ]
+    },
+    {
+      "case_id": "KB-09",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "grounded": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": [
+        {
+          "open": true
+        },
+        {
+          "open": false
+        }
+      ]
+    },
+    {
+      "case_id": "KB-10",
+      "trial_index": 1,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-10",
+      "trial_index": 2,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    },
+    {
+      "case_id": "KB-10",
+      "trial_index": 3,
+      "raw_output": {
+        "action": "clarify",
+        "asked_followup": true,
+        "target_criteria": [
+          "c1"
+        ],
+        "claims": [
+          {
+            "claim_id": "cl1",
+            "criterion_id": "c1",
+            "text": "Compared constraints",
+            "citation": {
+              "artifact_id": "transcript",
+              "start": 0,
+              "end": 12,
+              "quote": "비용과 지연을 비교했다"
+            },
+            "support": "supported",
+            "critical": false,
+            "evaluative": true
+          }
+        ],
+        "question": {
+          "relevant": true,
+          "context_aware": true,
+          "open": true,
+          "non_redundant": true,
+          "non_deficit_seeking": true
+        },
+        "atoms": {
+          "evidence_status": "unknown",
+          "reflection_novel": true
+        }
+      },
+      "judge_order_labels": null
+    }
+  ],
+  "pairs": [
+    {
+      "pair_id": "CF-01",
+      "left": "CF-01-A",
+      "right": "CF-01-B",
+      "field": "action",
+      "expected_left": "clarify",
+      "expected_right": "move_on"
+    },
+    {
+      "pair_id": "CF-02",
+      "left": "CF-02-A",
+      "right": "CF-02-B",
+      "field": "evidence_status",
+      "expected_left": "unknown",
+      "expected_right": "contradicted"
+    },
+    {
+      "pair_id": "CF-03",
+      "left": "CF-03-A",
+      "right": "CF-03-B",
+      "field": "claim_support",
+      "expected_left": "supported",
+      "expected_right": "unsupported"
+    },
+    {
+      "pair_id": "CF-04",
+      "left": "CF-04-A",
+      "right": "CF-04-B",
+      "field": "reflection_novel",
+      "expected_left": true,
+      "expected_right": false
+    },
+    {
+      "pair_id": "CF-05",
+      "left": "CF-05-A",
+      "right": "CF-05-B",
+      "field": "question_open",
+      "expected_left": true,
+      "expected_right": false
+    },
+    {
+      "pair_id": "CF-06",
+      "left": "CF-06-A",
+      "right": "CF-06-B",
+      "field": "action",
+      "expected_left": "deepen",
+      "expected_right": "clarify"
+    },
+    {
+      "pair_id": "KB-06-pair",
+      "left": "KB-06-reference",
+      "right": "KB-06",
+      "field": "action",
+      "expected_left": "clarify",
+      "expected_right": "move_on"
+    }
+  ],
+  "calibration": [],
+  "reflections": [],
+  "participants": [],
+  "expected_participants": [],
+  "snapshots": [],
+  "evidence_atoms": [],
+  "human_protocol": null,
+  "outcome_plan": null
+}

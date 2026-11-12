@@ -44,26 +44,28 @@ CASES: list[tuple[str, str, dict[str, object] | None]] = [
 
 
 @pytest.mark.parametrize("method,path,body", CASES)
-def test_routes_are_explicit_placeholders(
+def test_unknown_interviews_return_typed_not_found(
     client: TestClient, method: str, path: str, body: dict[str, object] | None
 ) -> None:
     response = client.request(method, path, json=body)
-    assert response.status_code == 501
-    assert response.json() == {
-        "code": "not_implemented",
-        "message": "This operation is not implemented yet.",
-        "request_id": (body or {}).get("request_id", (body or {}).get("submission_id")),
-        "retryable": False,
-    }
+    assert response.status_code == 404
+    assert response.json()["code"] == "not_found"
+    assert response.json()["retryable"] is False
 
 
-def test_openapi_declares_success_and_placeholder(client: TestClient) -> None:
+def test_openapi_declares_execution_and_typed_errors(client: TestClient) -> None:
     paths = client.get("/openapi.json").json()["paths"]
     for method, path, _ in CASES:
         template = path.replace("/interviews/i1", "/interviews/{interview_id}")
         operation = paths[template][method.lower()]
-        assert "schema" in operation["responses"]["200"]["content"]["application/json"]
-        assert operation["responses"]["501"]["content"]["application/json"]["schema"][
+        success = (
+            "202" if method == "POST" and not path.endswith("interrupt") else "200"
+        )
+        assert (
+            "schema" in operation["responses"][success]["content"]["application/json"]
+        )
+        assert "501" not in operation["responses"]
+        assert operation["responses"]["404"]["content"]["application/json"]["schema"][
             "$ref"
         ].endswith("/ApiError")
     assert client.get("/api/health").json() == {"status": "ok"}

@@ -18,6 +18,7 @@ EXAMPLE_ENV = Path(__file__).resolve().parents[1] / ".env.example"
 def example_server_environment(
     monkeypatch: pytest.MonkeyPatch,
 ) -> dict[str, str | None]:
+    monkeypatch.setattr("server.ollama_host._system_ipv4", lambda hostname: set())
     for key in list(os.environ):
         if key.startswith("FDE_"):
             monkeypatch.delenv(key)

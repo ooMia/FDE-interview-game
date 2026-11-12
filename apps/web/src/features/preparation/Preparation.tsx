@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiRequestError } from "../../api/client";
+import { useDrafts } from "../interview/draftContext";
 import { profileApi } from "./api";
 import type { ProfileDetail, ProfileSummary } from "./types";
 
@@ -14,15 +15,27 @@ function errorText(error: unknown) {
 export default function Preparation({
   active,
   onPreview,
+  onStart,
 }: {
   active: boolean;
-  onPreview: (profile: ProfileSummary) => void;
+  onPreview?: (profile: ProfileSummary) => void;
+  onStart?: (profiles: ProfileSummary[], materials: string) => void;
 }) {
+  const { seed, save } = useDrafts();
+  const stored = seed.preparation as { selected?: unknown; materials?: unknown } | undefined;
   const [profiles, setProfiles] = useState<ProfileSummary[]>([]);
   const [listStatus, setListStatus] = useState<Status>("loading");
   const [listError, setListError] = useState("");
-  const [selected, setSelected] = useState<string[]>([]);
-  const [materials, setMaterials] = useState("");
+  const [selected, setSelected] = useState<string[]>(
+    Array.isArray(stored?.selected)
+      ? stored.selected.filter((id): id is string => typeof id === "string")
+      : [],
+  );
+  const [materials, setMaterials] = useState(
+    typeof stored?.materials === "string" ? stored.materials : "",
+  );
+  const [fileError, setFileError] = useState("");
+  const fileGeneration = useRef(0);
   const [detail, setDetail] = useState<ProfileDetail | null>(null);
   const [detailStatus, setDetailStatus] = useState<Status | null>(null);
   const [detailError, setDetailError] = useState("");
@@ -80,6 +93,35 @@ export default function Preparation({
       });
     return () => requestLifetime.abort();
   }, [reload, loadDetail]);
+
+  useEffect(
+    () => () => {
+      ++fileGeneration.current;
+    },
+    [],
+  );
+
+  async function attachResume(file: File | undefined) {
+    const epoch = ++fileGeneration.current;
+    if (!file) return;
+    if (!/\.(txt|md|markdown)$/i.test(file.name) || file.size > 1024 * 1024) {
+      setFileError("1MB 이하의 TXT 또는 Markdown 원문 파일을 선택해 주세요.");
+      return;
+    }
+    try {
+      const text = await file.text();
+      if (epoch !== fileGeneration.current) return;
+      setMaterials(text);
+      setFileError("");
+    } catch {
+      if (epoch === fileGeneration.current)
+        setFileError("파일을 읽지 못했습니다. 원문을 붙여넣을 수도 있습니다.");
+    }
+  }
+
+  useEffect(() => {
+    save("preparation", { selected, materials }, !!materials || !!selected.length);
+  }, [selected, materials, save]);
 
   const locked = listStatus !== "ready";
   const first = profiles.find((item) => item.profile_id === selected[0]);
@@ -141,13 +183,33 @@ export default function Preparation({
           <span className="zone">materials</span>지원 자료
         </h2>
         <p className="muted">선택한 JD 면접에 공통으로 사용할 텍스트</p>
+        <label>
+          이력서 원문 파일 첨부 (TXT·Markdown)
+          <input
+            type="file"
+            accept=".txt,.md,.markdown,text/plain,text/markdown"
+            aria-label="이력서 원문 파일 첨부"
+            onChange={(event) => {
+              void attachResume(event.currentTarget.files?.[0]);
+              event.currentTarget.value = "";
+            }}
+          />
+        </label>
+        {fileError && <p role="alert">{fileError}</p>}
         <textarea
           aria-label="지원 자료 텍스트"
           value={materials}
-          onChange={(event) => setMaterials(event.target.value)}
-          placeholder="PoC 확인에는 합성 데이터를 사용하세요."
+          onChange={(event) => {
+            ++fileGeneration.current;
+            setMaterials(event.target.value);
+          }}
+          placeholder="이력서·포트폴리오 원문을 붙여넣거나 텍스트 파일로 첨부하세요."
         />
-        <small className="muted">입력은 메모리에만 유지되며 서버에 전송하지 않습니다.</small>
+        <small className="muted">
+          {onStart
+            ? "면접을 시작하면 선택한 JD와 함께 서버에 전달됩니다."
+            : "입력은 메모리에만 유지되며 서버에 전송하지 않습니다."}
+        </small>
       </section>
       <section className="panel queue" aria-label="진행 순서">
         <h2>
@@ -194,15 +256,27 @@ export default function Preparation({
             <p className="muted">{detail.disclaimer}</p>
           </section>
         )}
-        <p className="muted">JD만 반영한 PoC · 질문·페르소나·시계는 합성 예시</p>
+        <p className="muted">
+          {onStart
+            ? "선택한 JD마다 독립된 면접을 진행합니다."
+            : "JD만 반영한 PoC · 질문·페르소나·시계는 합성 예시"}
+        </p>
         <button
           className="primary"
-          disabled={locked || !first}
+          disabled={locked || !first || (!!onStart && !materials.trim())}
           onClick={() => {
-            if (!locked && first) onPreview(first);
+            if (locked || !first) return;
+            if (onStart)
+              onStart(
+                selected
+                  .map((id) => profiles.find((profile) => profile.profile_id === id)!)
+                  .filter(Boolean),
+                materials,
+              );
+            else onPreview?.(first);
           }}
         >
-          면접 미리보기 <span>→</span>
+          {onStart ? "면접 준비하기" : "면접 미리보기"} <span>→</span>
         </button>
       </section>
     </main>

@@ -61,6 +61,10 @@ uv run --locked pytest -m integration
 [서버 테스트 분류](apps/server/README.md#테스트-분류와-개별-실행)를 따른다. pytest의 테스트 미수집 종료는 검증 성공이 아니다.
 실행만 확인할 때는 서버를 시작하고 `/api/health`의 200 응답과 `{"status":"ok"}`를 확인한다.
 
+## 평가 계약
+
+[Evaluation Contract 실행 안내](docs/evaluation.md)에서 모델 없이 실행하는 18개 지표·G0–G3 Gate·합성 회귀 검증과 실제 면접 루프 캡처 방법을 확인한다. 합성 self-test 성공과 실제 면접 메커니즘·사용자 효과 검증을 구분한다.
+
 ## 작업 안내
 
 - [에이전트 진입점](AGENTS.md)

@@ -22,3 +22,6 @@ __pycache__/
 
 # Personal editor settings are not a shared project contract.
 /.vscode/settings.json
+
+# Local interview data (resumes and model requests).
+/apps/server/var/

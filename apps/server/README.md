@@ -34,6 +34,14 @@ health·모델·실험 API는 프로필 콘텐츠에 의존하지 않는다. 빈
 uv run --locked uvicorn server.main:app --reload --reload-dir src
 ```
 
+기존 `.env`에 JD 경로가 없으면 이번 실행에만 경로를 명시할 수 있다.
+
+```sh
+FDE_PROFILE_CONTENT_DIR=../../content/jd-research uv run --locked uvicorn server.main:app --reload --reload-dir src
+```
+
+이 경로는 `apps/server` 기준이다. 개인 `.env`를 갱신하지 않아도 프로필 API를 사용할 수 있다.
+
 ## Windows Ollama 주소
 
 `apps/server`에서 실행하면 `FDE_OLLAMA_HOSTNAME`을 조회하고
@@ -59,13 +67,13 @@ PY
 ```
 
 모든 OS에서 오픈소스 `python-zeroconf`의 공개 `AddressResolverIPv4`로 mDNS A 레코드를 직접 조회한다.
-OS 명령 실행, OS별 분기, 시스템 DNS resolver, 고정 IP fallback은 사용하지 않는다.
+OS 명령 실행, OS별 분기나 고정 IP fallback은 사용하지 않는다. mDNS에서 사용 가능한 LAN 주소가 없으면 같은 호스트명을 시스템 DNS로 보완 조회한다.
 조회 timeout은 `FDE_OLLAMA_DISCOVERY_TIMEOUT_SECONDS`이며 응답이 있으면 먼저 끝날 수 있다. 기존 Python 인자의
 `observation_seconds` 이름은 호환성을 위해 유지하며 현재 의미는 조회 timeout이다.
 주소는 호출마다 재조회하고, 같은 IP의 중복 응답은 합친다. 후보 없음·여러 후보는 오류다.
 조회마다 Zeroconf 인스턴스를 닫아 소켓·작업 스레드를 정리한다.
 
-같은 mDNS 네트워크에서 대상이 `sean.local`을 응답해야 한다. UDP 5353 multicast가 차단된
+대상은 설정된 같은 `.local` 호스트명으로 조회되어야 한다. mDNS가 사용할 LAN 주소를 반환하지 않으면 시스템 DNS를 보완 사용하며, 두 경로 모두 설정된 LAN의 네트워크/브로드캐스트 주소를 제외하고 정확히 하나의 후보만 허용한다. UDP 5353 multicast가 차단된
 네트워크·VLAN·일부 컨테이너 환경에서 자동 발견을 보장하지 않는다.
 현재 실기 검증은 macOS → Windows 경로이며 Windows/Linux 클라이언트 실기는 별도다.
 [공식 호스트 조회 예제](https://github.com/python-zeroconf/python-zeroconf/blob/master/examples/resolve_address.py)
@@ -237,9 +245,13 @@ CPU 검증·JSON 디코딩은 작업 스레드에서 수행한다. 제한 시간
 `Profile catalog is unavailable.`이며 로컬 경로나 내부 예외를 노출하지 않는다.
 두 오류 모두 `request_id=null`, `retryable=false`다. 요청 ID로 파일 경로를 만들지 않는다.
 
-프로필 2개와 모델·실험 3개 경로가 구현되어 있다.
-면접 5개 경로만 유효한 요청에 `501 not_implemented`, 잘못된 입력은 기본 `422`를 반환한다.
-기존 `/api/health`는 정상 응답을 유지한다. 면접 진행은 아직 미구현이다. 웹 실험 화면은 모델 조회·구조화 생성 API를 호출한다.
+프로필·모델·실험과 실제 면접 경로가 구현되어 있다. 면접 생성과 답변 전송은 `202`로 접수하고 조회로 `generating` → `ready` 또는 종료 상태를 확인한다.
+`POST /api/interviews`는 지원 자료, 프로필 ID, 설치 모델 설정, 사전 회고, 정규 질문 1–3개·주제별 후속 질문 0–2개를 받는다. `creation_id`와 답변의 `submission_id`는 동일 내용 재전송을 중복 생성 없이 처리하며, 다른 내용 재사용은 409다.
+`GET /api/interviews`는 최근 기록 목록, `GET /api/interviews/{id}`는 진행 상태, 하위 `/answers`·`/interrupt`·`/result`·`/reflections`·`/export`는 각각 답변·중단·결과·회고·전체 JSON 기록이다. 미등록 ID는 404, 상태 충돌은 409, 형식 오류는 422다.
+생성 실패는 한 번 재시도한 뒤 안전하게 중단하고 확정한 답변 원문과 호출 기록을 보존한다. 출력 형식과 사후 검증 모두 질문 상한을 적용한다. 모델 응답을 성공처럼 고쳐 쓰지 않는다.
+회고는 실제 답변 ID를 참조하며 최대 20개, 제출 후 보존된다. 결과에는 질문·판단 근거·원문 인용이 있지만 점수·능력 부재·채용 판정을 만들지 않는다.
+**세션은 서버 프로세스 메모리에 저장된다.** 페이지 새로고침 후 목록으로 복구할 수 있으나 서버 재시작 전에는 내보내야 한다. 내보내기는 설정·자료·프로필·모델 요청과 응답을 포함하는 로컬 기록이며 `ungraded`다.
+[면접 런타임 검증 기록](../../docs/tasks/2026-11-10-interview-runtime.md)을 참고한다. 웹은 이 API와 구조화 실험 API를 호출한다.
 [웹 실행·사용 안내](../web/README.md)를 따른다.
 [실행 구현과 검증 기록](../../docs/tasks/2026-11-08-model-experiment-execution.md)을 참조한다.
 [화면별 API 매핑·결정·검증·인계](../../docs/tasks/2026-11-08-core-api-contracts.md)를 참고한다.
@@ -261,3 +273,65 @@ CPU 검증·JSON 디코딩은 작업 스레드에서 수행한다. 제한 시간
 이후 당시 120초 설정의 warm 요청 3회는 모두 성공했다. 후속 웹 연결 준비에서 예제 기본값은 300초로 변경했다.
 이는 임시 보수적 기본값이며 cold/warm·thinking별 지연 상한을 보장하지 않는다. 실제 `.env`에는 별도 적용·재시작이 필요하다.
 세부 측정은 위 검증 기록, 현재 예제는 [.env.example](.env.example)을 따른다.
+
+## 면접 기록을 평가 자료로 준비
+
+웹 JSON 내보내기는 `python -m server.evaluation.runtime_review`로 기존 라벨링 CLI용 문항 묶음에 연결한다. [실행·출처·검증 범위](../../docs/runtime-review.md)를 따른다. 자동 판정이나 gold 생성은 하지 않는다.
+
+실제 interviewer의 사전 정의 사례를 각 3회 반복 수집하는 명령은 [실제 모델 반복 실험](../../docs/live-experiments.md)을 따른다. 원본·실패·누락을 보존하며 수집 성공을 G1 통과로 해석하지 않는다.
+
+봉인된 실제 모델 기록과 외부 의미 라벨의 Dataset 연결은 [판정 연결 안내](../../docs/capture-bindings.md)를 따른다. `python -m server.evaluation.bindings`는 생성 없이 준비/연결만 수행한다.
+
+
+## 일시적인 모델 오류 복구
+
+면접의 연결·호스트 조회·시간 초과·과부하 오류는 1초, 2초 간격으로 최대 두 번 추가 시도한다.
+모든 시도가 실패해도 면접을 강제 중단하지 않고 확정 답변과 호출 이력을 보존한다.
+웹의 **응답 다시 받기**는 `POST /api/interviews/{id}/retry`로 같은 미완료 단계를 재실행한다.
+중복 요청은 진행 중인 작업을 재사용하며 새 답변을 추가하지 않는다. 사용자 중단은 대기·재시도도 취소한다.
+브라우저는 생성 대기 경과 시간을 표시한다. 원격 Ollama 계산의 중지는 보장하지 않는다.
+서버 프로세스 재시작 후 이어하기 및 영구적인 입력·모델 오류 복구는 이번 변경 범위 밖이다.
+
+2026-11-11 사용자 승인: 직접 mDNS가 무응답일 때만 동일 호스트의 시스템 DNS를 보완 조회한다. 공인·대역 밖·network/broadcast 주소를 제외하고 후보가 정확히 하나일 때만 연결한다. 여러 LAN 후보를 임의 선택하지 않는다.
+
+## 로컬 면접의 복구 계약
+
+- `POST /api/interviews/{id}/retry`: 보존한 현재 생성 단계 재시도. 진행 중 중복 요청은 같은 상태를 반환한다.
+- `POST /api/interviews/{id}/resume` + `{ "request_id": "고유 요청 ID" }`: 복기 미제출 중단 기록만 동일 면접 ID로 이어간다. 같은 요청 ID는 재전달해도 중복 생성하지 않는다. 원래 프로필과 모델 설정을 사용한다.
+- 서버 재시작/기록 조회 자체는 모델을 호출하지 않는다. 사용자가 이어하기 또는 응답 재시도를 선택한다.
+- 일시 연결/시간 초과/과부하/호스트 조회 실패는 총 3회, 구조·근거 검증 실패는 총 2회까지만 자동 시도한다. 실패가 이어져도 입력을 보존하고 사용자가 다시 응답을 받을 수 있게 한다.
+- 생성 JSON Schema의 출처/답변 참조는 Pydantic 동적 enum이다. 서버가 ID를 실제 원문으로 해석하고, 도메인의 정확한 인용 검사를 다시 통과해야 채택한다. 요청과 원래 모델 응답은 변경하지 않는다. 구조 제약은 모델 해석의 사실성을 보장하지 않는다.
+- `practice_feedback`은 사용자 복기 제출 후 질문·답변 인용·복기·기존 관찰/미확인 사항을 연결한 연습 제안이다. `score`/`feedback`/`assessments`의 미평가 정책은 유지한다.
+
+검증 범위와 재현 절차는 [안정적인 로컬 면접](../../docs/tasks/2026-11-11-stable-interview.md)을 참고한다.
+
+
+## 감독관 최종 피드백
+
+면접 완료 후 회고를 제출하거나 `새 발견 없음으로 마치기`를 선택한 다음
+`POST /api/interviews/{id}/feedback`으로 종합 피드백을 요청한다. 응답은 202와
+`InterviewResult`이며 `final_feedback.status`가 `generating`인 동안 기존
+`GET /api/interviews/{id}/result`로 조회한다. 완료 면접·확정 답변·제출한 회고가
+없으면 409다. 생성 중이거나 이미 성공한 요청을 반복해도 추가 추론을 시작하지 않는다.
+
+`final_feedback`의 상태는 `not_requested | generating | ready | error`다.
+성공한 `content`에는 전체 종합 의견, 답변별 감독관 의견과 세 기준의 평가,
+강점·보완점·다음 연습·미확인 범위가 있다. 각 평가와 연습 항목은 실제 답변의
+질문 ID·제출 ID·원문 인용에 연결된다. 생성 스키마는 실제 답변 및 근거 ID의 enum을
+사용하며 서버가 원문을 복원한다. 모든 답변을 정확히 한 번 평가하고 각 답변의
+구체성·판단 근거·검증 방법을 빠짐없이 평가했는지 서버가 추가 검증한다.
+
+이 평가의 `supported / partial / not_observed`는 답변에 설명된 정도다.
+미언급을 능력 부족으로 확정하지 않는다. 기존 `score`, `feedback`, `assessments`,
+채용 판정 정책은 유지하며 이 기능을 통해 합격·불합격을 만들지 않는다.
+
+오류는 면접의 완료 상태와 답변을 유지한 채 `final_feedback.error`로 반환한다.
+재시도 가능한 오류는 같은 POST로 다시 요청한다. 피드백 생성은 SQLite에 저장되며
+서버 재시작 뒤 생성 중이던 작업은 재시도 가능한 오류로 연다. 자동 재추론하지 않는다.
+요청과 응답은 export의 별도 `feedback_calls`에 보존해 면접 루프 `model_calls`와
+구분한다. 실제 Ollama가 꺼져 있어도 결과와 원문을 열 수 있다.
+
+생성에는 면접에 사용한 모델·참고 자료 수용량을 사용하고 사고 출력을 숨긴다.
+종합 응답의 출력 상한은 기존 설정과 4,096토큰 중 큰 값이며 원문 자동 잘림을
+허용하지 않는다. 모델이 출력 한도에 도달하면 부분 피드백을 성공으로 저장하지 않는다.
+[구현·검증 기록](../../docs/tasks/2026-11-12-supervisor-feedback.md)을 참고한다.
