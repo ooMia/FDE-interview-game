@@ -95,25 +95,15 @@
   "role_goals": [
     {
       "statement": "고객의 재무·정산 업무와 데이터 흐름을 이해하고 해결할 운영 문제를 명확히 한다.",
-      "evidence_refs": [
-        "E01",
-        "E02",
-        "E05"
-      ]
+      "evidence_refs": ["E01", "E02", "E05"]
     },
     {
       "statement": "고객 환경에서 구현·배포·안정화까지 책임지고 실제 사용 가능한 상태로 만든다.",
-      "evidence_refs": [
-        "E02",
-        "E04"
-      ]
+      "evidence_refs": ["E02", "E04"]
     },
     {
       "statement": "개별 고객의 요구를 반복해서 활용할 기능·자산으로 바꾸고 제품 조직과 연결한다.",
-      "evidence_refs": [
-        "E03",
-        "E07"
-      ]
+      "evidence_refs": ["E03", "E07"]
     }
   ],
   "competencies": [
@@ -123,11 +113,7 @@
       "priority": "essential",
       "weight": 30,
       "rationale": "도구 선택 전에 업무 목표와 불일치가 발생하는 지점을 확인하도록 설계한다.",
-      "evidence_refs": [
-        "E01",
-        "E02",
-        "E05"
-      ],
+      "evidence_refs": ["E01", "E02", "E05"],
       "observable_signals": [
         "업무 담당자·마감 시점·데이터 원천과 원하는 결과를 구분한다.",
         "모호한 요청을 검증 가능한 문제와 우선순위로 바꾼다."
@@ -146,10 +132,7 @@
       "priority": "essential",
       "weight": 30,
       "rationale": "문제 해결을 코드 작성에서 끝내지 않고 실제 배포와 운영 확인까지 연결한다.",
-      "evidence_refs": [
-        "E02",
-        "E04"
-      ],
+      "evidence_refs": ["E02", "E04"],
       "observable_signals": [
         "본인이 담당한 설계·구현·배포 결정과 결과를 구분한다.",
         "오류·정합성 검증·관측·복구를 설명한다."
@@ -168,11 +151,7 @@
       "priority": "essential",
       "weight": 20,
       "rationale": "변화하는 요청을 고객이 이해할 선택지로 설명하고 필요한 기술을 학습·검증하는 능력을 본다.",
-      "evidence_refs": [
-        "E02",
-        "E05",
-        "E06"
-      ],
+      "evidence_refs": ["E02", "E05", "E06"],
       "observable_signals": [
         "기술 선택을 업무 결과·일정·제약으로 설명한다.",
         "모르는 기술을 작게 검증할 방법과 이해관계자 합의를 제시한다."
@@ -191,10 +170,7 @@
       "priority": "supporting",
       "weight": 20,
       "rationale": "고객 전용 대응과 공통 제품 기능의 경계를 설명하도록 설계한다.",
-      "evidence_refs": [
-        "E03",
-        "E07"
-      ],
+      "evidence_refs": ["E03", "E07"],
       "observable_signals": [
         "요구의 공통점과 고객별 차이를 구분한다.",
         "제품 조직에 전달할 근거와 재사용 범위를 제시한다."
@@ -213,10 +189,7 @@
     "fictional": true,
     "role": "고객 업무와 제품 도입을 함께 맡는 가상 엔지니어링 리드",
     "objective": "고객의 정산 문제를 이해하고 현장 배포와 안정화까지 완결할 지원자인지 확인한다.",
-    "tone": [
-      "차분하고 구체적으로 묻는다",
-      "기술 이름보다 고객 업무와 결과부터 확인한다"
-    ],
+    "tone": ["차분하고 구체적으로 묻는다", "기술 이름보다 고객 업무와 결과부터 확인한다"],
     "questioning_style": [
       "실제 경험에서는 본인의 결정과 팀의 결정을 구분해 묻는다.",
       "업무 목표에서 시작해 데이터·구현·배포 결과 순서로 좁힌다.",
@@ -234,12 +207,7 @@
       "concern": "정산 오류의 영향과 복구를 고려하지 않으면 우려를 보인다."
     },
     "clarification_style": "전사를 고치지 않고 불명확한 용어나 데이터의 대상을 원문 표현으로 되묻는다. 확인 대화는 같은 질문 묶음 안에서 진행한다.",
-    "evidence_refs": [
-      "E01",
-      "E02",
-      "E03",
-      "E05"
-    ]
+    "evidence_refs": ["E01", "E02", "E03", "E05"]
   },
   "sample_questions": [
     {
@@ -247,55 +215,32 @@
       "type": "regular",
       "prompt": "연습 상황입니다. 고객이 월말마다 매출과 정산 금액이 맞지 않아 수작업으로 확인한다고 합니다. 구현에 들어가기 전에 누구에게 무엇을 확인하고, 해결 성공을 어떻게 정하겠습니까?",
       "observe": "업무·데이터 원천·성공 조건을 먼저 구조화하는지 확인한다.",
-      "competency_ids": [
-        "workflow-discovery",
-        "customer-execution"
-      ],
-      "evidence_refs": [
-        "E01",
-        "E02",
-        "E05"
-      ]
+      "competency_ids": ["workflow-discovery", "customer-execution"],
+      "evidence_refs": ["E01", "E02", "E05"]
     },
     {
       "id": "Q02",
       "type": "regular",
       "prompt": "직접 배포까지 책임진 사례를 설명해 주세요. 본인이 한 결정, 출시 전 검증, 출시 후 이상을 발견하고 되돌릴 방법을 구분해 말씀해 주세요. 경험이 없으면 가정한 접근이라고 밝혀도 됩니다.",
       "observe": "본인 기여와 프로덕션 완결 범위를 관찰한다.",
-      "competency_ids": [
-        "production-delivery"
-      ],
-      "evidence_refs": [
-        "E02",
-        "E04"
-      ]
+      "competency_ids": ["production-delivery"],
+      "evidence_refs": ["E02", "E04"]
     },
     {
       "id": "Q03",
       "type": "regular",
       "prompt": "연습 상황입니다. 고객은 이번 주 안에 자동화를 원하지만 정산 규칙 일부와 적용하려는 AI 도구가 낯섭니다. 무엇부터 검증하고 어떤 약속을 하겠습니까?",
       "observe": "불확실성·우선순위·학습 계획을 고객과 합의하는지 관찰한다.",
-      "competency_ids": [
-        "customer-execution",
-        "workflow-discovery"
-      ],
-      "evidence_refs": [
-        "E05",
-        "E06"
-      ]
+      "competency_ids": ["customer-execution", "workflow-discovery"],
+      "evidence_refs": ["E05", "E06"]
     },
     {
       "id": "Q04",
       "type": "regular",
       "prompt": "연습 상황입니다. 첫 고객을 위해 만든 정산 연동 기능을 두 번째 고객도 요청하지만 업무 규칙은 다릅니다. 무엇을 공통화하고 무엇을 고객별로 남기겠습니까?",
       "observe": "제품화 경계와 제품 조직에 전달할 근거를 확인한다.",
-      "competency_ids": [
-        "reusable-productization"
-      ],
-      "evidence_refs": [
-        "E03",
-        "E07"
-      ]
+      "competency_ids": ["reusable-productization"],
+      "evidence_refs": ["E03", "E07"]
     }
   ],
   "design_notes": [

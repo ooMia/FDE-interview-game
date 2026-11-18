@@ -1,28 +1,30 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { api, ApiRequestError } from "./api";
+
 import type {
   ChatRequest,
   ExperimentRequest,
   ExperimentResult,
   JsonObject,
   JsonValue,
-  ModelDetail,
+  ModelDetail
 } from "./types";
+
+import { api, ApiRequestError } from "./api";
 
 const initialRequest: ChatRequest = {
   model: "",
   messages: [
     { role: "system", content: "Return only JSON matching the requested schema." },
-    { role: "user", content: "Return JSON with reply equal to hello." },
+    { role: "user", content: "Return JSON with reply equal to hello." }
   ],
   stream: false,
   format: {
     type: "object",
     properties: { reply: { type: "string" } },
     required: ["reply"],
-    additionalProperties: false,
+    additionalProperties: false
   },
-  options: { temperature: 0 },
+  options: { temperature: 0 }
 };
 const pretty = (value: unknown) => JSON.stringify(value, null, 2);
 function object(value: unknown): value is JsonObject {
@@ -106,7 +108,7 @@ export default function Experiment({ active }: { active: boolean }) {
       .then((response) => {
         if (lifetime.signal.aborted) return;
         setModels([
-          ...new Set((response.models ?? []).map((m) => m.model || m.name || "").filter(Boolean)),
+          ...new Set((response.models ?? []).map((m) => m.model || m.name || "").filter(Boolean))
         ]);
         setListState("ready");
       })
@@ -163,7 +165,7 @@ export default function Experiment({ active }: { active: boolean }) {
     const snapshot: ExperimentRequest = {
       request_id: crypto.randomUUID(),
       request: request as unknown as ChatRequest,
-      expose_thinking: expose,
+      expose_thinking: expose
     };
     running.current = true;
     setBusy(true);
@@ -226,9 +228,7 @@ export default function Experiment({ active }: { active: boolean }) {
             onChange={(e) =>
               patch(
                 "think",
-                e.target.value === "default"
-                  ? undefined
-                  : (JSON.parse(e.target.value) as JsonValue),
+                e.target.value === "default" ? undefined : (JSON.parse(e.target.value) as JsonValue)
               )
             }
           >

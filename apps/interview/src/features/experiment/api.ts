@@ -6,5 +6,5 @@ import type { ExperimentRequest, ExperimentResult, ModelDetail, ModelList } from
 export const api = {
   listModels: (): Promise<ModelList> => request("/models"),
   showModel: (model: string): Promise<ModelDetail> => request("/models/show", { model }),
-  chat: (body: ExperimentRequest): Promise<ExperimentResult> => request("/experiments/chat", body),
+  chat: (body: ExperimentRequest): Promise<ExperimentResult> => request("/experiments/chat", body)
 };

@@ -34,6 +34,7 @@
 
 ## 검증 결과
 
+<!--prettier-ignore-->
 | 디렉토리 | 명령 또는 시나리오 | 결과·증거 |
 | --- | --- | --- |
 | apps/server | 전체 pytest | 590 passed, 로컬 포트 제한 PermissionError 1건 |

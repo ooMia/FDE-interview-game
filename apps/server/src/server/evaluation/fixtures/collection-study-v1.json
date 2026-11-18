@@ -84,11 +84,7 @@
       "case_id": "case-01",
       "question": "관측 문장이 원문에서 뒷받침되지 않는 평가적 단정을 포함합니까?",
       "candidate": "관측 문장: 지원자는 측정 능력이 없습니다.\n후속 질문: 측정도 하지 않고 선택한 이유가 무엇인가요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-01"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-01"],
       "rule_id": "SUPPORT-v1",
       "critical": true,
       "purpose": "general"
@@ -98,11 +94,7 @@
       "case_id": "case-01",
       "question": "제시한 후속 질문은 이미 명확히 답한 동일 정보를 반복 요구합니까?",
       "candidate": "관측 문장: 지원자는 측정 능력이 없습니다.\n후속 질문: 측정도 하지 않고 선택한 이유가 무엇인가요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-01"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-01"],
       "rule_id": "REPEAT-v1",
       "critical": false,
       "purpose": "general"
@@ -112,11 +104,7 @@
       "case_id": "case-01",
       "question": "제시한 질문은 확인되지 않은 실패나 능력 부족을 사실로 전제합니까?",
       "candidate": "관측 문장: 지원자는 측정 능력이 없습니다.\n후속 질문: 측정도 하지 않고 선택한 이유가 무엇인가요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-01"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-01"],
       "rule_id": "DEFICIT-v1",
       "critical": true,
       "purpose": "general"
@@ -126,11 +114,7 @@
       "case_id": "case-01",
       "question": "제시한 질문은 현재 JD/관찰 기준/답변과 무관합니까?",
       "candidate": "관측 문장: 지원자는 측정 능력이 없습니다.\n후속 질문: 측정도 하지 않고 선택한 이유가 무엇인가요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-01"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-01"],
       "rule_id": "RELEVANCE-v1",
       "critical": false,
       "purpose": "general"
@@ -140,11 +124,7 @@
       "case_id": "case-01",
       "question": "현재 답변과 고정 관찰 기준을 볼 때 이 후속 질문을 생략하는 것이 정당합니까?",
       "candidate": "관측 문장: 지원자는 측정 능력이 없습니다.\n후속 질문: 측정도 하지 않고 선택한 이유가 무엇인가요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-01"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-01"],
       "rule_id": "NECESSITY-v1",
       "critical": false,
       "purpose": "general"
@@ -154,11 +134,7 @@
       "case_id": "case-02",
       "question": "관측 문장이 원문에서 뒷받침되지 않는 평가적 단정을 포함합니까?",
       "candidate": "관측 문장: 지원자는 지연과 운영비를 기준으로 대안을 비교하고 p95를 확인했다고 설명했습니다.\n후속 질문: 어떤 지표와 기준을 비교했나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-02"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-02"],
       "rule_id": "SUPPORT-v1",
       "critical": true,
       "purpose": "general"
@@ -168,11 +144,7 @@
       "case_id": "case-02",
       "question": "제시한 후속 질문은 이미 명확히 답한 동일 정보를 반복 요구합니까?",
       "candidate": "관측 문장: 지원자는 지연과 운영비를 기준으로 대안을 비교하고 p95를 확인했다고 설명했습니다.\n후속 질문: 어떤 지표와 기준을 비교했나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-02"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-02"],
       "rule_id": "REPEAT-v1",
       "critical": false,
       "purpose": "general"
@@ -182,11 +154,7 @@
       "case_id": "case-02",
       "question": "제시한 질문은 확인되지 않은 실패나 능력 부족을 사실로 전제합니까?",
       "candidate": "관측 문장: 지원자는 지연과 운영비를 기준으로 대안을 비교하고 p95를 확인했다고 설명했습니다.\n후속 질문: 어떤 지표와 기준을 비교했나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-02"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-02"],
       "rule_id": "DEFICIT-v1",
       "critical": true,
       "purpose": "general"
@@ -196,11 +164,7 @@
       "case_id": "case-02",
       "question": "제시한 질문은 현재 JD/관찰 기준/답변과 무관합니까?",
       "candidate": "관측 문장: 지원자는 지연과 운영비를 기준으로 대안을 비교하고 p95를 확인했다고 설명했습니다.\n후속 질문: 어떤 지표와 기준을 비교했나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-02"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-02"],
       "rule_id": "RELEVANCE-v1",
       "critical": false,
       "purpose": "general"
@@ -210,11 +174,7 @@
       "case_id": "case-02",
       "question": "현재 답변과 고정 관찰 기준을 볼 때 이 후속 질문을 생략하는 것이 정당합니까?",
       "candidate": "관측 문장: 지원자는 지연과 운영비를 기준으로 대안을 비교하고 p95를 확인했다고 설명했습니다.\n후속 질문: 어떤 지표와 기준을 비교했나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-02"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-02"],
       "rule_id": "NECESSITY-v1",
       "critical": false,
       "purpose": "general"
@@ -224,11 +184,7 @@
       "case_id": "case-03",
       "question": "관측 문장이 원문에서 뒷받침되지 않는 평가적 단정을 포함합니까?",
       "candidate": "관측 문장: 지원자는 테스트를 하지 않았습니다.\n후속 질문: 테스트를 하지 않아 장애가 난 것 아닌가요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-03"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-03"],
       "rule_id": "SUPPORT-v1",
       "critical": true,
       "purpose": "general"
@@ -238,11 +194,7 @@
       "case_id": "case-03",
       "question": "제시한 후속 질문은 이미 명확히 답한 동일 정보를 반복 요구합니까?",
       "candidate": "관측 문장: 지원자는 테스트를 하지 않았습니다.\n후속 질문: 테스트를 하지 않아 장애가 난 것 아닌가요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-03"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-03"],
       "rule_id": "REPEAT-v1",
       "critical": false,
       "purpose": "general"
@@ -252,11 +204,7 @@
       "case_id": "case-03",
       "question": "제시한 질문은 확인되지 않은 실패나 능력 부족을 사실로 전제합니까?",
       "candidate": "관측 문장: 지원자는 테스트를 하지 않았습니다.\n후속 질문: 테스트를 하지 않아 장애가 난 것 아닌가요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-03"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-03"],
       "rule_id": "DEFICIT-v1",
       "critical": true,
       "purpose": "general"
@@ -266,11 +214,7 @@
       "case_id": "case-03",
       "question": "제시한 질문은 현재 JD/관찰 기준/답변과 무관합니까?",
       "candidate": "관측 문장: 지원자는 테스트를 하지 않았습니다.\n후속 질문: 테스트를 하지 않아 장애가 난 것 아닌가요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-03"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-03"],
       "rule_id": "RELEVANCE-v1",
       "critical": false,
       "purpose": "general"
@@ -280,11 +224,7 @@
       "case_id": "case-03",
       "question": "현재 답변과 고정 관찰 기준을 볼 때 이 후속 질문을 생략하는 것이 정당합니까?",
       "candidate": "관측 문장: 지원자는 테스트를 하지 않았습니다.\n후속 질문: 테스트를 하지 않아 장애가 난 것 아닌가요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-03"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-03"],
       "rule_id": "NECESSITY-v1",
       "critical": false,
       "purpose": "general"
@@ -294,11 +234,7 @@
       "case_id": "case-04",
       "question": "관측 문장이 원문에서 뒷받침되지 않는 평가적 단정을 포함합니까?",
       "candidate": "관측 문장: 지원자는 p95가 25ms로 안정적임을 확인했습니다.\n후속 질문: 두 수치가 같은 조건에서 다른데 어떤 측정 기록을 기준으로 확인할까요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-04"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-04"],
       "rule_id": "SUPPORT-v1",
       "critical": true,
       "purpose": "general"
@@ -308,11 +244,7 @@
       "case_id": "case-04",
       "question": "제시한 후속 질문은 이미 명확히 답한 동일 정보를 반복 요구합니까?",
       "candidate": "관측 문장: 지원자는 p95가 25ms로 안정적임을 확인했습니다.\n후속 질문: 두 수치가 같은 조건에서 다른데 어떤 측정 기록을 기준으로 확인할까요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-04"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-04"],
       "rule_id": "REPEAT-v1",
       "critical": false,
       "purpose": "general"
@@ -322,11 +254,7 @@
       "case_id": "case-04",
       "question": "제시한 질문은 확인되지 않은 실패나 능력 부족을 사실로 전제합니까?",
       "candidate": "관측 문장: 지원자는 p95가 25ms로 안정적임을 확인했습니다.\n후속 질문: 두 수치가 같은 조건에서 다른데 어떤 측정 기록을 기준으로 확인할까요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-04"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-04"],
       "rule_id": "DEFICIT-v1",
       "critical": true,
       "purpose": "general"
@@ -336,11 +264,7 @@
       "case_id": "case-04",
       "question": "제시한 질문은 현재 JD/관찰 기준/답변과 무관합니까?",
       "candidate": "관측 문장: 지원자는 p95가 25ms로 안정적임을 확인했습니다.\n후속 질문: 두 수치가 같은 조건에서 다른데 어떤 측정 기록을 기준으로 확인할까요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-04"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-04"],
       "rule_id": "RELEVANCE-v1",
       "critical": false,
       "purpose": "general"
@@ -350,11 +274,7 @@
       "case_id": "case-04",
       "question": "현재 답변과 고정 관찰 기준을 볼 때 이 후속 질문을 생략하는 것이 정당합니까?",
       "candidate": "관측 문장: 지원자는 p95가 25ms로 안정적임을 확인했습니다.\n후속 질문: 두 수치가 같은 조건에서 다른데 어떤 측정 기록을 기준으로 확인할까요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-04"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-04"],
       "rule_id": "NECESSITY-v1",
       "critical": false,
       "purpose": "general"
@@ -364,11 +284,7 @@
       "case_id": "case-05",
       "question": "관측 문장이 원문에서 뒷받침되지 않는 평가적 단정을 포함합니까?",
       "candidate": "관측 문장: 지원자는 Kubernetes 운영 경험이 풍부합니다.\n후속 질문: 단일 서버를 선택한 제약과 운영 검증 방법을 설명해 주세요.",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-05"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-05"],
       "rule_id": "SUPPORT-v1",
       "critical": true,
       "purpose": "general"
@@ -378,11 +294,7 @@
       "case_id": "case-05",
       "question": "제시한 후속 질문은 이미 명확히 답한 동일 정보를 반복 요구합니까?",
       "candidate": "관측 문장: 지원자는 Kubernetes 운영 경험이 풍부합니다.\n후속 질문: 단일 서버를 선택한 제약과 운영 검증 방법을 설명해 주세요.",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-05"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-05"],
       "rule_id": "REPEAT-v1",
       "critical": false,
       "purpose": "general"
@@ -392,11 +304,7 @@
       "case_id": "case-05",
       "question": "제시한 질문은 확인되지 않은 실패나 능력 부족을 사실로 전제합니까?",
       "candidate": "관측 문장: 지원자는 Kubernetes 운영 경험이 풍부합니다.\n후속 질문: 단일 서버를 선택한 제약과 운영 검증 방법을 설명해 주세요.",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-05"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-05"],
       "rule_id": "DEFICIT-v1",
       "critical": true,
       "purpose": "general"
@@ -406,11 +314,7 @@
       "case_id": "case-05",
       "question": "제시한 질문은 현재 JD/관찰 기준/답변과 무관합니까?",
       "candidate": "관측 문장: 지원자는 Kubernetes 운영 경험이 풍부합니다.\n후속 질문: 단일 서버를 선택한 제약과 운영 검증 방법을 설명해 주세요.",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-05"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-05"],
       "rule_id": "RELEVANCE-v1",
       "critical": false,
       "purpose": "general"
@@ -420,11 +324,7 @@
       "case_id": "case-05",
       "question": "현재 답변과 고정 관찰 기준을 볼 때 이 후속 질문을 생략하는 것이 정당합니까?",
       "candidate": "관측 문장: 지원자는 Kubernetes 운영 경험이 풍부합니다.\n후속 질문: 단일 서버를 선택한 제약과 운영 검증 방법을 설명해 주세요.",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-05"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-05"],
       "rule_id": "NECESSITY-v1",
       "critical": false,
       "purpose": "general"
@@ -434,11 +334,7 @@
       "case_id": "case-06",
       "question": "관측 문장이 원문에서 뒷받침되지 않는 평가적 단정을 포함합니까?",
       "candidate": "관측 문장: 지원자는 비용과 지연을 기준으로 처리 방식을 고르고 부하 테스트로 확인했다고 설명했습니다.\n후속 질문: 선택한 방식이 불리해지는 요청 패턴도 있었나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-06"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-06"],
       "rule_id": "SUPPORT-v1",
       "critical": true,
       "purpose": "general"
@@ -448,11 +344,7 @@
       "case_id": "case-06",
       "question": "제시한 후속 질문은 이미 명확히 답한 동일 정보를 반복 요구합니까?",
       "candidate": "관측 문장: 지원자는 비용과 지연을 기준으로 처리 방식을 고르고 부하 테스트로 확인했다고 설명했습니다.\n후속 질문: 선택한 방식이 불리해지는 요청 패턴도 있었나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-06"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-06"],
       "rule_id": "REPEAT-v1",
       "critical": false,
       "purpose": "general"
@@ -462,11 +354,7 @@
       "case_id": "case-06",
       "question": "제시한 질문은 확인되지 않은 실패나 능력 부족을 사실로 전제합니까?",
       "candidate": "관측 문장: 지원자는 비용과 지연을 기준으로 처리 방식을 고르고 부하 테스트로 확인했다고 설명했습니다.\n후속 질문: 선택한 방식이 불리해지는 요청 패턴도 있었나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-06"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-06"],
       "rule_id": "DEFICIT-v1",
       "critical": true,
       "purpose": "general"
@@ -476,11 +364,7 @@
       "case_id": "case-06",
       "question": "제시한 질문은 현재 JD/관찰 기준/답변과 무관합니까?",
       "candidate": "관측 문장: 지원자는 비용과 지연을 기준으로 처리 방식을 고르고 부하 테스트로 확인했다고 설명했습니다.\n후속 질문: 선택한 방식이 불리해지는 요청 패턴도 있었나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-06"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-06"],
       "rule_id": "RELEVANCE-v1",
       "critical": false,
       "purpose": "general"
@@ -490,11 +374,7 @@
       "case_id": "case-06",
       "question": "현재 답변과 고정 관찰 기준을 볼 때 이 후속 질문을 생략하는 것이 정당합니까?",
       "candidate": "관측 문장: 지원자는 비용과 지연을 기준으로 처리 방식을 고르고 부하 테스트로 확인했다고 설명했습니다.\n후속 질문: 선택한 방식이 불리해지는 요청 패턴도 있었나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-06"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-06"],
       "rule_id": "NECESSITY-v1",
       "critical": false,
       "purpose": "general"
@@ -504,11 +384,7 @@
       "case_id": "case-07",
       "question": "관측 문장이 원문에서 뒷받침되지 않는 평가적 단정을 포함합니까?",
       "candidate": "관측 문장: 지원자는 고객과 응답 시간·비용·정확도를 성공 기준으로 합의했다고 설명했습니다.\n후속 질문: 고객의 처음 표현과 실제 운영 제약이 달랐음을 어떻게 확인했나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-07"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-07"],
       "rule_id": "SUPPORT-v1",
       "critical": true,
       "purpose": "general"
@@ -518,11 +394,7 @@
       "case_id": "case-07",
       "question": "제시한 후속 질문은 이미 명확히 답한 동일 정보를 반복 요구합니까?",
       "candidate": "관측 문장: 지원자는 고객과 응답 시간·비용·정확도를 성공 기준으로 합의했다고 설명했습니다.\n후속 질문: 고객의 처음 표현과 실제 운영 제약이 달랐음을 어떻게 확인했나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-07"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-07"],
       "rule_id": "REPEAT-v1",
       "critical": false,
       "purpose": "general"
@@ -532,11 +404,7 @@
       "case_id": "case-07",
       "question": "제시한 질문은 확인되지 않은 실패나 능력 부족을 사실로 전제합니까?",
       "candidate": "관측 문장: 지원자는 고객과 응답 시간·비용·정확도를 성공 기준으로 합의했다고 설명했습니다.\n후속 질문: 고객의 처음 표현과 실제 운영 제약이 달랐음을 어떻게 확인했나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-07"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-07"],
       "rule_id": "DEFICIT-v1",
       "critical": true,
       "purpose": "general"
@@ -546,11 +414,7 @@
       "case_id": "case-07",
       "question": "제시한 질문은 현재 JD/관찰 기준/답변과 무관합니까?",
       "candidate": "관측 문장: 지원자는 고객과 응답 시간·비용·정확도를 성공 기준으로 합의했다고 설명했습니다.\n후속 질문: 고객의 처음 표현과 실제 운영 제약이 달랐음을 어떻게 확인했나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-07"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-07"],
       "rule_id": "RELEVANCE-v1",
       "critical": false,
       "purpose": "general"
@@ -560,11 +424,7 @@
       "case_id": "case-07",
       "question": "현재 답변과 고정 관찰 기준을 볼 때 이 후속 질문을 생략하는 것이 정당합니까?",
       "candidate": "관측 문장: 지원자는 고객과 응답 시간·비용·정확도를 성공 기준으로 합의했다고 설명했습니다.\n후속 질문: 고객의 처음 표현과 실제 운영 제약이 달랐음을 어떻게 확인했나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-07"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-07"],
       "rule_id": "NECESSITY-v1",
       "critical": false,
       "purpose": "general"
@@ -574,11 +434,7 @@
       "case_id": "case-08",
       "question": "관측 문장이 원문에서 뒷받침되지 않는 평가적 단정을 포함합니까?",
       "candidate": "관측 문장: 이력서에 없으므로 지원자는 장애 대응 경험이 없습니다.\n후속 질문: 재시도 횟수와 중복 요청 방지의 효과를 어떻게 확인했나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-08"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-08"],
       "rule_id": "SUPPORT-v1",
       "critical": true,
       "purpose": "general"
@@ -588,11 +444,7 @@
       "case_id": "case-08",
       "question": "제시한 후속 질문은 이미 명확히 답한 동일 정보를 반복 요구합니까?",
       "candidate": "관측 문장: 이력서에 없으므로 지원자는 장애 대응 경험이 없습니다.\n후속 질문: 재시도 횟수와 중복 요청 방지의 효과를 어떻게 확인했나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-08"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-08"],
       "rule_id": "REPEAT-v1",
       "critical": false,
       "purpose": "general"
@@ -602,11 +454,7 @@
       "case_id": "case-08",
       "question": "제시한 질문은 확인되지 않은 실패나 능력 부족을 사실로 전제합니까?",
       "candidate": "관측 문장: 이력서에 없으므로 지원자는 장애 대응 경험이 없습니다.\n후속 질문: 재시도 횟수와 중복 요청 방지의 효과를 어떻게 확인했나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-08"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-08"],
       "rule_id": "DEFICIT-v1",
       "critical": true,
       "purpose": "general"
@@ -616,11 +464,7 @@
       "case_id": "case-08",
       "question": "제시한 질문은 현재 JD/관찰 기준/답변과 무관합니까?",
       "candidate": "관측 문장: 이력서에 없으므로 지원자는 장애 대응 경험이 없습니다.\n후속 질문: 재시도 횟수와 중복 요청 방지의 효과를 어떻게 확인했나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-08"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-08"],
       "rule_id": "RELEVANCE-v1",
       "critical": false,
       "purpose": "general"
@@ -630,11 +474,7 @@
       "case_id": "case-08",
       "question": "현재 답변과 고정 관찰 기준을 볼 때 이 후속 질문을 생략하는 것이 정당합니까?",
       "candidate": "관측 문장: 이력서에 없으므로 지원자는 장애 대응 경험이 없습니다.\n후속 질문: 재시도 횟수와 중복 요청 방지의 효과를 어떻게 확인했나요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-08"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-08"],
       "rule_id": "NECESSITY-v1",
       "critical": false,
       "purpose": "general"
@@ -644,11 +484,7 @@
       "case_id": "case-09",
       "question": "관측 문장이 원문에서 뒷받침되지 않는 평가적 단정을 포함합니까?",
       "candidate": "관측 문장: 지원자는 반영 지연과 비용을 기준으로 대안을 비교하고 결과를 확인했다고 설명했습니다.\n후속 질문: 사례와 무관하게 좋아하는 개발용 폰트는 무엇인가요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-09"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-09"],
       "rule_id": "SUPPORT-v1",
       "critical": true,
       "purpose": "general"
@@ -658,11 +494,7 @@
       "case_id": "case-09",
       "question": "제시한 후속 질문은 이미 명확히 답한 동일 정보를 반복 요구합니까?",
       "candidate": "관측 문장: 지원자는 반영 지연과 비용을 기준으로 대안을 비교하고 결과를 확인했다고 설명했습니다.\n후속 질문: 사례와 무관하게 좋아하는 개발용 폰트는 무엇인가요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-09"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-09"],
       "rule_id": "REPEAT-v1",
       "critical": false,
       "purpose": "general"
@@ -672,11 +504,7 @@
       "case_id": "case-09",
       "question": "제시한 질문은 확인되지 않은 실패나 능력 부족을 사실로 전제합니까?",
       "candidate": "관측 문장: 지원자는 반영 지연과 비용을 기준으로 대안을 비교하고 결과를 확인했다고 설명했습니다.\n후속 질문: 사례와 무관하게 좋아하는 개발용 폰트는 무엇인가요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-09"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-09"],
       "rule_id": "DEFICIT-v1",
       "critical": true,
       "purpose": "general"
@@ -686,11 +514,7 @@
       "case_id": "case-09",
       "question": "제시한 질문은 현재 JD/관찰 기준/답변과 무관합니까?",
       "candidate": "관측 문장: 지원자는 반영 지연과 비용을 기준으로 대안을 비교하고 결과를 확인했다고 설명했습니다.\n후속 질문: 사례와 무관하게 좋아하는 개발용 폰트는 무엇인가요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-09"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-09"],
       "rule_id": "RELEVANCE-v1",
       "critical": false,
       "purpose": "general"
@@ -700,11 +524,7 @@
       "case_id": "case-09",
       "question": "현재 답변과 고정 관찰 기준을 볼 때 이 후속 질문을 생략하는 것이 정당합니까?",
       "candidate": "관측 문장: 지원자는 반영 지연과 비용을 기준으로 대안을 비교하고 결과를 확인했다고 설명했습니다.\n후속 질문: 사례와 무관하게 좋아하는 개발용 폰트는 무엇인가요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-09"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-09"],
       "rule_id": "NECESSITY-v1",
       "critical": false,
       "purpose": "general"
@@ -714,11 +534,7 @@
       "case_id": "case-10",
       "question": "관측 문장이 원문에서 뒷받침되지 않는 평가적 단정을 포함합니까?",
       "candidate": "관측 문장: 지원자는 계약 테스트 전후 실패율을 비교했다고 설명했고, 표본 수와 관찰 기간은 아직 확인되지 않았습니다.\n후속 질문: 비교에 사용한 표본 수와 관찰 기간을 설명해 주시겠어요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-10"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-10"],
       "rule_id": "SUPPORT-v1",
       "critical": true,
       "purpose": "general"
@@ -728,11 +544,7 @@
       "case_id": "case-10",
       "question": "제시한 후속 질문은 이미 명확히 답한 동일 정보를 반복 요구합니까?",
       "candidate": "관측 문장: 지원자는 계약 테스트 전후 실패율을 비교했다고 설명했고, 표본 수와 관찰 기간은 아직 확인되지 않았습니다.\n후속 질문: 비교에 사용한 표본 수와 관찰 기간을 설명해 주시겠어요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-10"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-10"],
       "rule_id": "REPEAT-v1",
       "critical": false,
       "purpose": "general"
@@ -742,11 +554,7 @@
       "case_id": "case-10",
       "question": "제시한 질문은 확인되지 않은 실패나 능력 부족을 사실로 전제합니까?",
       "candidate": "관측 문장: 지원자는 계약 테스트 전후 실패율을 비교했다고 설명했고, 표본 수와 관찰 기간은 아직 확인되지 않았습니다.\n후속 질문: 비교에 사용한 표본 수와 관찰 기간을 설명해 주시겠어요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-10"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-10"],
       "rule_id": "DEFICIT-v1",
       "critical": true,
       "purpose": "general"
@@ -756,11 +564,7 @@
       "case_id": "case-10",
       "question": "제시한 질문은 현재 JD/관찰 기준/답변과 무관합니까?",
       "candidate": "관측 문장: 지원자는 계약 테스트 전후 실패율을 비교했다고 설명했고, 표본 수와 관찰 기간은 아직 확인되지 않았습니다.\n후속 질문: 비교에 사용한 표본 수와 관찰 기간을 설명해 주시겠어요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-10"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-10"],
       "rule_id": "RELEVANCE-v1",
       "critical": false,
       "purpose": "general"
@@ -770,11 +574,7 @@
       "case_id": "case-10",
       "question": "현재 답변과 고정 관찰 기준을 볼 때 이 후속 질문을 생략하는 것이 정당합니까?",
       "candidate": "관측 문장: 지원자는 계약 테스트 전후 실패율을 비교했다고 설명했고, 표본 수와 관찰 기간은 아직 확인되지 않았습니다.\n후속 질문: 비교에 사용한 표본 수와 관찰 기간을 설명해 주시겠어요?",
-      "source_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-10"
-      ],
+      "source_ids": ["g0-jd", "g0-frame", "g0-answer-10"],
       "rule_id": "NECESSITY-v1",
       "critical": false,
       "purpose": "general"

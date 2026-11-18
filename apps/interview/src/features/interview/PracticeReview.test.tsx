@@ -1,15 +1,17 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, test } from "vite-plus/test";
-import { ConversationTimeline, PracticeComparison } from "./PracticeReview";
+
 import type { Result } from "./types";
+
+import { ConversationTimeline, PracticeComparison } from "./PracticeReview";
 
 function fixture(id: string): Result {
   const reflections = ["첫째", "둘째", "셋째", "넷째"].map((text) => ({
     text,
     submission_id: "s1",
     was_known: false,
-    useful: true,
+    useful: true
   }));
   return {
     interview_id: id,
@@ -24,7 +26,7 @@ function fixture(id: string): Result {
         kind: "regular",
         text: "처음 물은 내용",
         intent: "근거 확인",
-        bases: [],
+        bases: []
       },
       {
         question_id: "q2",
@@ -32,16 +34,16 @@ function fixture(id: string): Result {
         kind: "clarification",
         text: "뒤이어 물은 내용",
         intent: "추가 확인",
-        bases: [],
-      },
+        bases: []
+      }
     ],
     submitted_answers: [
       {
         submission_id: "s1",
         question_id: "q1",
         text: "  사전 시험만 확인했습니다.\n",
-        input_mode: "manual",
-      },
+        input_mode: "manual"
+      }
     ],
     decisions: [
       {
@@ -52,9 +54,9 @@ function fixture(id: string): Result {
         observation: "실험 범위를 밝혔다",
         unknowns: "실제 환경 미검증",
         reason: "범위 밖을 확인",
-        bases: [],
-      },
-    ],
+        bases: []
+      }
+    ]
   };
 }
 
@@ -69,7 +71,7 @@ test("Top 3 can include a fourth discovery; its order survives reopening only it
   const view = render(<PracticeComparison result={first} />);
   const ranked = () =>
     within(screen.getByRole("region", { name: "같은 Baseline의 Top 3 비교" })).getAllByRole(
-      "list",
+      "list"
     )[1]!;
   expect(ranked().textContent).not.toContain("넷째");
   fireEvent.click(screen.getByText("나머지 회고 1개"));
@@ -92,7 +94,7 @@ test("timeline retains the exact answer and orders its decision before the follo
   view.rerender(<ConversationTimeline result={result} />);
   const entries = screen.getAllByRole("listitem");
   expect(within(entries[0]!).getByText("사전 시험만 확인했습니다.").textContent).toBe(
-    "  사전 시험만 확인했습니다.\n",
+    "  사전 시험만 확인했습니다.\n"
   );
   expect(within(entries[0]!).getByText("사전 시험만")).toBeTruthy();
   expect(within(entries[1]!).getByText("뒤이어 물은 내용")).toBeTruthy();

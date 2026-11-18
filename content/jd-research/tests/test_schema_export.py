@@ -11,9 +11,11 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[1]
 
+pytestmark = pytest.mark.integration
+
 
 @pytest.fixture
-def project(tmp_path):
+def project(tmp_path: Path) -> Path:
     # Preserve the monorepo relationship: the content workspace validates links
     # into its separately installed contract library.
     target = tmp_path / "content" / "jd-research"
@@ -30,7 +32,7 @@ def project(tmp_path):
     return target
 
 
-def cli(project, command):
+def cli(project: Path, command: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [sys.executable, str(project / "tools/profile_docs.py"), command],
         check=False,
@@ -40,7 +42,9 @@ def cli(project, command):
     )
 
 
-def test_schema_command_exports_contract_and_existing_documents_still_validate(project):
+def test_schema_command_exports_contract_and_existing_documents_still_validate(
+    project: Path,
+) -> None:
     exported = cli(project, "schema")
     assert exported.returncode == 0, exported.stderr
     schema = json.loads((project / "schemas/job-profile.schema.json").read_text())
@@ -58,7 +62,9 @@ def test_schema_command_exports_contract_and_existing_documents_still_validate(p
     assert checked.returncode == 0, checked.stderr
 
 
-def test_check_rejects_a_hand_edited_schema_instead_of_using_stale_rules(project):
+def test_check_rejects_a_hand_edited_schema_instead_of_using_stale_rules(
+    project: Path,
+) -> None:
     result = cli(project, "schema")
     assert result.returncode == 0, result.stderr
     path = project / "schemas/job-profile.schema.json"

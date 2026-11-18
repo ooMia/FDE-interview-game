@@ -16,6 +16,7 @@
 
 ## 회사별 조사 상태
 
+<!--prettier-ignore-->
 | 지정 회사 | 채택 JD 수 | 상태 | 검색 경로 |
 |---|---:|---|---|
 | 마키나락스 | 6 | 공고·프로필 확인 | [Wanted 검색](https://www.wanted.co.kr/search?query=%EB%A7%88%ED%82%A4%EB%82%98%EB%9D%BD%EC%8A%A4&search_method=direct&tab=position) |
@@ -29,6 +30,7 @@
 
 요청한 정확한 검색에서 지연 로딩을 포함한 24개 포지션을 모두 확인했다. Forward Deployed Engineer를 제목에 명시한 LLM(창원)·LLM·LLM Quantization·Vision·Lead(창원)·ML 6개를 모두 선정했다. 서울/창원·전문분야·레벨을 임의로 합치지 않았다. Field Engineer·Solution Architect·PM·다른 비FDE 직함은 명시 FDE 엔지니어 모집과 구분해 제외했다. 모두 원티드 회사 8221의 마키나락스로 표시된다.
 
+<!--prettier-ignore-->
 | 정확한 공고명 | 직무 분류 | 프로필 | 원문 |
 |---|---|---|---|
 | Forward Deployed Engineer - LLM (창원) | FDE 명시 | [문서](../profiles/wanted-369421.md) · [JSON](../profiles/wanted-369421.json) | [Wanted 공고](https://www.wanted.co.kr/wd/369421) |
@@ -42,6 +44,7 @@
 
 요청한 정확한 검색에서 7개 포지션을 모두 확인했고 명시 FDE 제목 1개를 선정했다. 다른 개발·영업 직무는 제외했다. 선정 공고는 상시 인재풀이라는 제한을 유지한다.
 
+<!--prettier-ignore-->
 | 정확한 공고명 | 직무 분류 | 프로필 | 원문 |
 |---|---|---|---|
 | Forward Deployed Engineer(FDE) 상시 인재풀 | FDE 명시 | [문서](../profiles/wanted-394288.md) · [JSON](../profiles/wanted-394288.json) | [Wanted 공고](https://www.wanted.co.kr/wd/394288) |
@@ -50,6 +53,7 @@
 
 요청한 정확한 검색에서 18개 포지션을 끝까지 확인하고 제목에 FDE를 명시한 Senior·Junior 2개를 모두 선정했다. 원티드 회사 20417의 표시명은 베슬에이아이(VESSL AI)이며 Technical Account Manager·SRE·다른 인프라 직무와 임의로 통합하지 않는다.
 
+<!--prettier-ignore-->
 | 정확한 공고명 | 직무 분류 | 프로필 | 원문 |
 |---|---|---|---|
 | Forward Deployed Engineer(Senior) | FDE 명시 | [문서](../profiles/wanted-388715.md) · [JSON](../profiles/wanted-388715.json) | [Wanted 공고](https://www.wanted.co.kr/wd/388715) |
@@ -59,6 +63,7 @@
 
 요청한 정확한 검색에서 14개 포지션을 모두 확인했으며 명시 FDE 제목 1개를 선정했다. 회사 탭에는 7개 관련 결과가 표시됐으나 본 공고 상단 회사 제논(원티드 company 2091)을 기준으로 삼았다. 다른 AI 연구·QA·PM 역할은 이 명시 엔지니어 공고와 구분해 제외했다.
 
+<!--prettier-ignore-->
 | 정확한 공고명 | 직무 분류 | 프로필 | 원문 |
 |---|---|---|---|
 | 풀스택_FDE(Forward Deployed Engineer) | FDE 명시 | [문서](../profiles/wanted-289537.md) · [JSON](../profiles/wanted-289537.json) | [Wanted 공고](https://www.wanted.co.kr/wd/289537) |
@@ -67,6 +72,7 @@
 
 요청한 정확한 검색의 9개 포지션에서 FDE팀 직함 2개를 확인했다. Full Stack Engineer는 고객용 직접 구현·통합 및 배포·운영 책임 근거가 있어 explicit_fde로 선정했다. Project Manager(팀장)는 관리 역할이므로 adjacent로 별도 보존하며 초기 엔지니어 면접 대상과 구분한다. 다른 영업·CX·제품 개발 직무는 제외했다.
 
+<!--prettier-ignore-->
 | 정확한 공고명 | 직무 분류 | 프로필 | 원문 |
 |---|---|---|---|
 | FDE팀 Full Stack Engineer | FDE 명시 | [문서](../profiles/wanted-393805.md) · [JSON](../profiles/wanted-393805.json) | [Wanted 공고](https://www.wanted.co.kr/wd/393805) |
@@ -77,6 +83,7 @@
 
 요청한 정확한 검색에서 11개 포지션을 모두 확인하고 명시 FDE 엔지니어 공고 1개를 선정했다. Security Customer Engineer와 연구·플랫폼 개발 등 다른 제목의 역할은 이 명시 FDE 모집과 구분해 제외했다. 동명의 해외 Infosys로 추정하지 않고 원티드 회사 45460과 이 공고의 관찰값을 사용한다.
 
+<!--prettier-ignore-->
 | 정확한 공고명 | 직무 분류 | 프로필 | 원문 |
 |---|---|---|---|
 | Forward Deployed Engineer (FDE) | FDE 명시 | [문서](../profiles/wanted-361641.md) · [JSON](../profiles/wanted-361641.json) | [Wanted 공고](https://www.wanted.co.kr/wd/361641) |

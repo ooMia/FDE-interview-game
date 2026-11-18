@@ -1,5 +1,5 @@
-import InterviewPrototype from "./InterviewPrototype";
 import InterviewApp from "./features/interview/InterviewApp";
+import InterviewPrototype from "./InterviewPrototype";
 
 export default function App() {
   return new URLSearchParams(window.location.search).get("lab") === "layout" ? (

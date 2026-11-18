@@ -35,6 +35,7 @@
 별도회귀로 재현했다. autouse테스트환경에서 Groq키/기존LLM변수를 제거해 테스트를 격리했다.
 실제설정과키는변경하지 않았다. 관련86개 검사는 통과했다. 과거snapshot 회귀의JSON입력은 strict계약에 맞춰 model_validate_json으로 바로잡았다.
 
+<!--prettier-ignore-->
 | 위치 | 검사 | 결과 |
 | --- | --- | --- |
 | apps/server | PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider | 640 passed / 42.65s |

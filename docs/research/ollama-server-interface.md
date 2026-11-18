@@ -10,6 +10,7 @@
 
 Ollama Native REST의 `/api/chat`을 기본 추론 인터페이스로 사용한다. 이미 설치한 httpx와 Pydantic으로 구현할 수 있으며 SDK 추가는 필수가 아니다. 외부 호출자는 Ollama의 전역 설정을 수정하는 대신 서버의 세션 설정을 변경하고 다음 요청에서 전달한다.
 
+<!--prettier-ignore-->
 | 요구 | 서버 호출 제안 | Ollama에 전달하는 값 | 책임 |
 | --- | --- | --- | --- |
 | 모델·모델 설정 변경 | `configure(session_id, config, history_policy=...)` | 다음 chat의 `model`, `options`, `think`, `keep_alive` | 세션별 전체 설정 교체, 변경 버전 기록 |
@@ -36,6 +37,7 @@ Ollama Native REST의 `/api/chat`을 기본 추론 인터페이스로 사용한�
 
 요청·응답 형식의 구현 정본은 [`server.ollama_types`](../../apps/server/src/server/ollama_types.py)다. 공식 오픈소스 `ollama` SDK의 공개 타입을 재사용하며 세션·요청·구조화 결과는 Pydantic으로 정의했다. 사용 예제는 [서버 README](../../apps/server/README.md#ollama-요청응답-타입), 검증은 [타입 작업 기록](../tasks/2026-11-08-ollama-types.md)을 따른다.
 
+<!--prettier-ignore-->
 | 작업 | 요청 body 타입 | 응답 타입 |
 | --- | --- | --- |
 | 세션 생성 | `CreateSessionRequest` | `SessionView` |
@@ -114,6 +116,7 @@ value = Reply.model_validate_json(body["message"]["content"])
 
 ## 추가 기능 검수
 
+<!--prettier-ignore-->
 | 기능 | MVP 필요성 | 호출/처리 제안 |
 | --- | --- | --- |
 | 설치 모델 목록·digest | 필수 | `GET /api/tags`, 선택 화면·실행 기록 |

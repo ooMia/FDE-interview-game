@@ -4,6 +4,7 @@
 프로젝트 진입은 [루트 안내](../../AGENTS.md), 실행과 이전은 [README](README.md)를 따른다.
 src/practice/는 이전 practice에서 재사용한 실제 순수 로직이다.
 
+<!--prettier-ignore-->
 | 바꿀 동작                  | 담당 코드                                                                           | 가장 가까운 검증                                           |
 | -------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------- |
 | 답변 재시도·중단 후 재개   | src/features/interview/InterviewApp.tsx, api.ts, runtimeDraft.ts                    | vp test run src/features/interview/InterviewApp.test.tsx   |

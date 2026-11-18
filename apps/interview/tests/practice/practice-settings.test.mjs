@@ -1,9 +1,10 @@
-import test from "node:test";
 import assert from "node:assert/strict";
+import test from "node:test";
+
 import {
   practiceFocus,
   practiceFocuses,
-  interviewInstructions,
+  interviewInstructions
 } from "../../src/practice/practice-settings.js";
 test("practice emphasis changes prompt priorities while preserving quotation and uncertainty boundaries", () => {
   assert.equal(new Set(practiceFocuses.map((x) => x.id)).size, 3);

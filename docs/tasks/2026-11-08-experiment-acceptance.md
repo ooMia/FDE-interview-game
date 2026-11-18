@@ -17,6 +17,7 @@
 
 ## 완료 조건과 증거
 
+<!--prettier-ignore-->
 | 조건 | 현재 증거 |
 | --- | --- |
 | 모델 목록·상세·메타데이터와 JSON/폼 동기화 | 화면 테스트의 목록/확장 옵션/think/오래된 상세 응답 시나리오 |
@@ -28,6 +29,7 @@
 
 ## 검증 결과
 
+<!--prettier-ignore-->
 | 디렉토리 | 명령 | 결과 |
 | --- | --- | --- |
 | apps/web | `vp install --frozen-lockfile` | 승인된 네트워크 실행에서 cache 재사용, lockfile 변경 없음 |

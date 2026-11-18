@@ -78,12 +78,15 @@ def profile() -> JobProfile:
 
 
 async def settled(manager: InterviewSessions, ident: str) -> InterviewSnapshot:
-    for _ in range(100):
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + 5.0
+    while True:
         value = manager.get(ident)
         if value.status != "generating":
             return value
-        await asyncio.sleep(0)
-    raise AssertionError("generation did not settle")
+        if loop.time() >= deadline:
+            raise AssertionError("generation did not settle")
+        await asyncio.sleep(0.005)
 
 
 def test_creation_returns_generating_then_uses_jd_and_exact_materials() -> None:

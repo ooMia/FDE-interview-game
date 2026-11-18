@@ -4,21 +4,10 @@ version = "0.1.0"
 description = "Authoring workspace for researched JD profiles and generated review documents"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = [
-    "fde-profile",
-    "jsonschema>=4.23,<5",
-    "pydantic>=2.12,<3",
-]
-
-[dependency-groups]
-dev = ["pytest>=8,<10"]
-
-[tool.uv]
-package = false
+dependencies = ["fde-profile", "jsonschema>=4.23,<5", "pydantic>=2.12,<3"]
 
 [tool.uv.sources]
-fde-profile = { path = "../../packages/fde-profile", editable = true }
+fde-profile = { workspace = true }
 
-[tool.pytest.ini_options]
+[tool.pytest]
 testpaths = ["tests"]
-addopts = "-ra"

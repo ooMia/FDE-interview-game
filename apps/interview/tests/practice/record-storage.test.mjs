@@ -1,5 +1,6 @@
-import test from "node:test";
 import assert from "node:assert/strict";
+import test from "node:test";
+
 import { createRecordStorage } from "../../src/practice/record-storage.js";
 
 const decode = (raw) => {
@@ -26,7 +27,7 @@ function memory(raw = null) {
     },
     fail(error) {
       failure = error;
-    },
+    }
   };
 }
 
@@ -93,7 +94,7 @@ test("storage access failures are caught during loading and empty storage remain
       return storage;
     },
     "record",
-    decode,
+    decode
   );
   const fallback = { schema: 1, answers: [] };
   assert.equal(records.load(fallback), fallback);

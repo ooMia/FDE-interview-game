@@ -17,7 +17,7 @@ const ERROR_MESSAGES = {
   storage_unavailable: "평가 기록을 저장하지 못했습니다. 서버 저장 공간을 확인해 주세요.",
   conflict: "현재 면접 상태를 다시 확인해 주세요. 기존 기록은 보존됩니다.",
   not_found: "서버에서 같은 면접 기록을 찾지 못했습니다.",
-  upstream_error: "평가 요청을 완료하지 못했습니다. 상태를 다시 조회해 주세요.",
+  upstream_error: "평가 요청을 완료하지 못했습니다. 상태를 다시 조회해 주세요."
 };
 const object = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 const text = (value, max = 20000) =>
@@ -85,7 +85,7 @@ function criteria(items) {
     byAxis.set(item.criterion, {
       criterion: item.criterion,
       rating: item.rating,
-      rationale: narrative(item.rationale),
+      rationale: narrative(item.rationale)
     });
   }
   return AXES.map((axis) => byAxis.get(axis));
@@ -108,7 +108,7 @@ function contentView(content, answers) {
       question_id: review.question_id,
       opinion: narrative(review.opinion),
       criteria: criteria(review.criteria),
-      evidence: evidenceList(review.evidence, answers, review.submission_id),
+      evidence: evidenceList(review.evidence, answers, review.submission_id)
     });
   }
   const points = (items, required = false) => {
@@ -130,7 +130,7 @@ function contentView(content, answers) {
     strengths: points(content.strengths),
     improvements: points(content.improvements),
     next_steps: points(content.next_steps, true),
-    limitations: content.limitations.map(narrative),
+    limitations: content.limitations.map(narrative)
   };
 }
 function errorView(value) {
@@ -140,7 +140,7 @@ function errorView(value) {
   return {
     code: known ? value.code : "upstream_error",
     message: known ? ERROR_MESSAGES[value.code] : ERROR_MESSAGES.upstream_error,
-    retryable: known && value.retryable,
+    retryable: known && value.retryable
   };
 }
 
@@ -175,7 +175,7 @@ export function validateEvaluation(result, session) {
       status: state.status,
       content: state.status === "ready" ? contentView(state.content, answers) : null,
       error: state.status === "error" ? errorView(state.error) : null,
-      requestId: state.request_id ?? null,
-    },
+      requestId: state.request_id ?? null
+    }
   };
 }

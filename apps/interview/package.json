@@ -4,14 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node scripts/dev.mjs",
     "build": "tsc -b && vp build",
+    "dev": "node scripts/dev.mjs",
     "lint": "vp lint",
     "preview": "vp preview",
-    "transfer:drafts": "node scripts/serve-transfer.mjs",
-    "test:runner": "node scripts/dev.mjs --test",
+    "test": "vp test",
     "test:practice": "node --test tests/practice/*.test.mjs",
-    "test": "vp test"
+    "test:runner": "node scripts/dev.mjs --test",
+    "transfer:drafts": "node scripts/serve-transfer.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

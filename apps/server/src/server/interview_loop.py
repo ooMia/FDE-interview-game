@@ -62,7 +62,8 @@ class RepeatedQuestionError(InterviewDecisionError):
 def _question_key(text: str) -> str:
     """Compare fresh questions without punctuation, spacing or case differences."""
     return "".join(
-        char for char in unicodedata.normalize("NFC", text).casefold()
+        char
+        for char in unicodedata.normalize("NFC", text).casefold()
         if not char.isspace() and not unicodedata.category(char).startswith("P")
     )
 
@@ -259,7 +260,10 @@ class InterviewLoop:
             and self.followup_count >= self.max_followups
         )
         schema = wire_model(
-            catalog, decision=decision, terminal=terminal, bounded=True,
+            catalog,
+            decision=decision,
+            terminal=terminal,
+            bounded=True,
             replace_question="retry_feedback" in task,
         ).model_json_schema()
         if decision:

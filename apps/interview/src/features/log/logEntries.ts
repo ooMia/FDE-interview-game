@@ -1,6 +1,7 @@
 import type { Entry, PracticeRecord } from "../archive/types";
-import { evidenceFacts } from "../../practice/data.js";
 import type { Result, Snapshot } from "../interview/types";
+
+import { evidenceFacts } from "../../practice/data.js";
 export interface LogEntry {
   id: string;
   kind: "interview" | "discovery" | "verification" | "request";
@@ -33,7 +34,7 @@ export function legacyLog(record: PracticeRecord | null): LogEntry[] {
         ? new Date(entry.at).toISOString()
         : undefined,
     context,
-    reason: entry.rationale,
+    reason: entry.rationale
   });
   const sessions = record ? [...record.archives, ...(record.session ? [record.session] : [])] : [];
   return [
@@ -46,7 +47,7 @@ export function legacyLog(record: PracticeRecord | null): LogEntry[] {
       body: f.summary,
       status: f.status,
       source: f.source,
-      historical: true,
+      historical: true
     })),
     ...(record?.manualEvents ?? []).map((e) => convert(e, "검증 기록")),
     ...sessions.flatMap((session, i) => {
@@ -63,12 +64,12 @@ export function legacyLog(record: PracticeRecord | null): LogEntry[] {
                 body: session.unsubmittedDraft,
                 context,
                 source: "실제 답변에 포함되지 않음",
-                at: session.finishedAt ? new Date(session.finishedAt).toISOString() : undefined,
-              },
+                at: session.finishedAt ? new Date(session.finishedAt).toISOString() : undefined
+              }
             ]
-          : []),
+          : [])
       ];
-    }),
+    })
   ].sort((a, b) => (Date.parse(a.at ?? "") || 0) - (Date.parse(b.at ?? "") || 0));
 }
 export function interviewLog(snapshot: Snapshot | null, result: Result | null): LogEntry[] {
@@ -84,7 +85,7 @@ export function interviewLog(snapshot: Snapshot | null, result: Result | null): 
       title: q.text,
       criterion: q.intent,
       context: q.question_id,
-      source: value.interview_id,
+      source: value.interview_id
     });
     if (!answer) continue;
     entries.push({
@@ -95,11 +96,11 @@ export function interviewLog(snapshot: Snapshot | null, result: Result | null): 
       body: answer.text,
       at: answer.received_at,
       context: q.question_id,
-      source: answer.submission_id,
+      source: answer.submission_id
     });
     if (!result?.reflection_submitted) continue;
     const decision = result.decisions.find(
-      (d) => d.submission_id === answer.submission_id && d.question_id === q.question_id,
+      (d) => d.submission_id === answer.submission_id && d.question_id === q.question_id
     );
     if (decision)
       entries.push({
@@ -111,7 +112,7 @@ export function interviewLog(snapshot: Snapshot | null, result: Result | null): 
         reason: decision.reason,
         unknowns: decision.unknowns,
         status: decision.action,
-        context: q.question_id,
+        context: q.question_id
       });
   }
   if (result?.reflection_submitted)
@@ -126,9 +127,8 @@ export function interviewLog(snapshot: Snapshot | null, result: Result | null): 
           (item.was_known ? "알고 있던 영역" : "새로 발견") +
           " · " +
           (item.useful ? "유용함" : "유용성 보류"),
-        evidence: result.submitted_answers.find((a) => a.submission_id === item.submission_id)
-          ?.text,
-      })),
+        evidence: result.submitted_answers.find((a) => a.submission_id === item.submission_id)?.text
+      }))
     );
   if (snapshot?.last_error)
     entries.push({
@@ -140,7 +140,7 @@ export function interviewLog(snapshot: Snapshot | null, result: Result | null): 
       unresolved: snapshot.last_error.retryable
         ? "동일 요청으로 다시 확인할 수 있습니다."
         : "현재 오류를 확인해 주세요.",
-      source: "현재 서버 상태",
+      source: "현재 서버 상태"
     });
   return entries;
 }
@@ -153,7 +153,7 @@ export function requestLog(raw: unknown): LogEntry[] {
   const data = object(raw);
   const calls = [
     ...(Array.isArray(data.model_calls) ? data.model_calls : []),
-    ...(Array.isArray(data.feedback_calls) ? data.feedback_calls : []),
+    ...(Array.isArray(data.feedback_calls) ? data.feedback_calls : [])
   ];
   return calls.map((value, i) => {
     const c = object(value),
@@ -180,7 +180,7 @@ export function requestLog(raw: unknown): LogEntry[] {
               : "상태 미기록",
       body: "입력 " + count("prompt_eval_count") + " / 출력 " + count("eval_count") + " 토큰",
       unresolved: typeof c.error_type === "string" ? c.error_type : undefined,
-      source: typeof execution.provider === "string" ? execution.provider : "공급자 미기록",
+      source: typeof execution.provider === "string" ? execution.provider : "공급자 미기록"
     };
   });
 }

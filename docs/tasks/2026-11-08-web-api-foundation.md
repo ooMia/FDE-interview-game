@@ -31,6 +31,7 @@
 
 ## 검증 결과
 
+<!--prettier-ignore-->
 | 디렉토리 | 명령 또는 시나리오 | 결과·증거 |
 | --- | --- | --- |
 | apps/web | `vp install` | lockfile 변경 없이 최신 상태 |

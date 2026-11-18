@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vite-plus/test";
+
 import InterviewApp from "./InterviewApp";
 
 const profile = {
@@ -8,7 +9,7 @@ const profile = {
   profile_version: "1",
   company: "합성 회사",
   title: "FDE",
-  persona_role: "가상 면접관",
+  persona_role: "가상 면접관"
 };
 const question = {
   question_id: "q1",
@@ -16,7 +17,7 @@ const question = {
   kind: "regular",
   text: "대안을 선택한 이유를 설명해 주세요.",
   intent: "근거 확인",
-  bases: [],
+  bases: []
 };
 const ready = {
   interview_id: "i1",
@@ -31,7 +32,7 @@ const ready = {
   last_error: null,
   question_deadline: null,
   interview_deadline: null,
-  server_time: "2026-11-10T00:00:00Z",
+  server_time: "2026-11-10T00:00:00Z"
 };
 
 function setup(uncertainCreation = false) {
@@ -51,7 +52,7 @@ function setup(uncertainCreation = false) {
           job: { company: profile.company, title: profile.title },
           source: { url: null, accessed_on: "2026-11-10" },
           persona: { role: profile.persona_role, objective: "합성 목표" },
-          disclaimer: "가상 연습",
+          disclaimer: "가상 연습"
         });
       if (path === "/api/models") return Response.json({ models: [{ model: "synthetic" }] });
       if (path === "/api/interviews" && options?.method !== "POST")
@@ -60,8 +61,8 @@ function setup(uncertainCreation = false) {
             interview_id: "i1",
             ...profile,
             status: state.status,
-            created_at: "2026-11-10T00:00:00Z",
-          },
+            created_at: "2026-11-10T00:00:00Z"
+          }
         ]);
       if (path === "/api/interviews") {
         if (uncertainCreation && first) {
@@ -70,7 +71,7 @@ function setup(uncertainCreation = false) {
         }
         return Response.json(
           { ...ready, status: "generating", current_question: null, questions: [] },
-          { status: 202 },
+          { status: 202 }
         );
       }
       if (path === "/api/interviews/i1/answers") {
@@ -78,7 +79,7 @@ function setup(uncertainCreation = false) {
           ...ready,
           status: "completed",
           current_question: null,
-          submitted_answers: [{ ...body, received_at: "2026-11-10T00:00:01Z" }],
+          submitted_answers: [{ ...body, received_at: "2026-11-10T00:00:01Z" }]
         };
         return Response.json({ ...state, status: "generating" }, { status: 202 });
       }
@@ -112,13 +113,13 @@ function setup(uncertainCreation = false) {
               reason: "확인",
               action: "transition",
               bases: [],
-              request_id: "r",
-            },
-          ],
+              request_id: "r"
+            }
+          ]
         });
       if (path === "/api/interviews/i1") return Response.json(state);
       return Response.json({ code: "not_found", message: "not found" }, { status: 404 });
-    }),
+    })
   );
   render(<InterviewApp />);
   return calls;
@@ -127,15 +128,15 @@ function setup(uncertainCreation = false) {
 async function prepare(setOptions?: () => void) {
   fireEvent.click(await screen.findByRole("checkbox", { name: "합성 회사 · FDE" }));
   fireEvent.change(screen.getByLabelText("지원 자료 텍스트"), {
-    target: { value: "  합성 지원 자료\n" },
+    target: { value: "  합성 지원 자료\n" }
   });
   fireEvent.click(screen.getByRole("button", { name: /면접 준비하기/ }));
   await waitFor(() =>
-    expect(document.querySelector('#interview-models option[value="synthetic"]')).not.toBeNull(),
+    expect(document.querySelector('#interview-models option[value="synthetic"]')).not.toBeNull()
   );
   fireEvent.change(screen.getByLabelText("모델 이름"), { target: { value: "synthetic" } });
   fireEvent.change(screen.getByLabelText("면접 전 생각해 둔 질문"), {
-    target: { value: "기존 걱정" },
+    target: { value: "기존 걱정" }
   });
   setOptions?.();
   fireEvent.click(screen.getByRole("button", { name: "면접 시작" }));
@@ -162,39 +163,39 @@ test("actual app sends materials and config, submits exact answer, collects refl
     max_regular: 3,
     supervisor_style: "challenger",
     context_policy: "source_refs_v1",
-    config: { system_prompt: expect.stringContaining("직접 구현한 범위") },
+    config: { system_prompt: expect.stringContaining("직접 구현한 범위") }
   });
   expect(created.materials_text).toBe("  합성 지원 자료\n");
   expect(created.pre_reflections).toEqual(["기존 걱정"]);
   expect(created.config).toMatchObject({
     model: "synthetic",
     options: { num_ctx: 32768 },
-    think: false,
+    think: false
   });
   fireEvent.change(screen.getByLabelText("면접 답변"), {
-    target: { value: "  비용을 비교했습니다.\n" },
+    target: { value: "  비용을 비교했습니다.\n" }
   });
   fireEvent.click(screen.getByRole("button", { name: "답변 전송" }));
   await screen.findByRole("heading", { name: "사후 회고" });
   expect(calls.find((c) => c.path.endsWith("/answers"))!.body!.text).toBe(
-    "  비용을 비교했습니다.\n",
+    "  비용을 비교했습니다.\n"
   );
   expect(screen.queryByText("모델의 내부 관찰")).toBeNull();
   expect(screen.queryByRole("button", { name: "최종 피드백 받기" })).toBeNull();
   fireEvent.change(screen.getByLabelText("새로 떠오른 질문이나 설명할 내용"), {
-    target: { value: "비교 비용의 범위는 무엇인가" },
+    target: { value: "비교 비용의 범위는 무엇인가" }
   });
   fireEvent.change(screen.getByLabelText("면접 전부터 알고 있었나요?"), {
-    target: { value: "no" },
+    target: { value: "no" }
   });
   fireEvent.change(screen.getByLabelText("다음 준비에 도움이 되나요?"), {
-    target: { value: "yes" },
+    target: { value: "yes" }
   });
   fireEvent.click(screen.getByRole("button", { name: "회고 제출" }));
   await screen.findByText("모델의 내부 관찰");
   expect(screen.getByRole("button", { name: "최종 피드백 받기" })).toBeTruthy();
   expect(calls.find((c) => c.path.endsWith("/reflections"))!.body!.items).toMatchObject([
-    { text: "비교 비용의 범위는 무엇인가", was_known: false, useful: true },
+    { text: "비교 비용의 범위는 무엇인가", was_known: false, useful: true }
   ]);
   expect(screen.queryByText(/합격|75점/)).toBeNull();
 });
@@ -219,7 +220,7 @@ test("draft survives navigation and stop uses actual server interruption", async
   fireEvent.click(screen.getByRole("button", { name: "준비" }));
   fireEvent.click(screen.getByRole("button", { name: "면접" }));
   expect((screen.getByLabelText("면접 답변") as HTMLTextAreaElement).value).toBe(
-    "전송하지 않은 초안",
+    "전송하지 않은 초안"
   );
   fireEvent.click(screen.getByRole("button", { name: "면접 중단" }));
   await waitFor(() => expect(calls.some((c) => c.path.endsWith("/interrupt"))).toBe(true));
@@ -233,9 +234,9 @@ test("a definitive rejected start unlocks configuration for correction", async (
   vi.stubGlobal("fetch", (path: string, options?: RequestInit) =>
     path === "/api/interviews" && options?.method === "POST"
       ? Promise.resolve(
-          Response.json({ message: "선택한 JD를 찾을 수 없습니다." }, { status: 404 }),
+          Response.json({ message: "선택한 JD를 찾을 수 없습니다." }, { status: 404 })
         )
-      : original(path, options),
+      : original(path, options)
   );
   await prepare();
   await screen.findByRole("alert");
@@ -248,7 +249,7 @@ test("a definitive rejected answer preserves an editable draft", async () => {
   vi.stubGlobal("fetch", (path: string, options?: RequestInit) =>
     path.endsWith("/answers")
       ? Promise.resolve(Response.json({ message: "현재 질문을 확인해 주세요." }, { status: 409 }))
-      : original(path, options),
+      : original(path, options)
   );
   await prepare();
   await screen.findByRole("heading", { name: question.text });
@@ -256,7 +257,7 @@ test("a definitive rejected answer preserves an editable draft", async () => {
   fireEvent.click(screen.getByRole("button", { name: "답변 전송" }));
   await screen.findByRole("alert");
   await waitFor(() =>
-    expect((screen.getByLabelText("면접 답변") as HTMLTextAreaElement).disabled).toBe(false),
+    expect((screen.getByLabelText("면접 답변") as HTMLTextAreaElement).disabled).toBe(false)
   );
   expect((screen.getByLabelText("면접 답변") as HTMLTextAreaElement).value).toBe("보존할 초안");
 });
@@ -307,7 +308,7 @@ test("pending reflection prevents replacing the session and releases busy afterw
   fireEvent.click(screen.getByRole("button", { name: /면접 준비하기/ }));
   await screen.findByRole("heading", { name: "면접 시작 전" });
   expect((screen.getByRole("button", { name: "면접 시작" }) as HTMLButtonElement).disabled).toBe(
-    false,
+    false
   );
 });
 
@@ -317,7 +318,7 @@ test("reflection limit includes draft and rejected submissions remain editable",
   vi.stubGlobal("fetch", (path: string, options?: RequestInit) =>
     path.endsWith("/reflections")
       ? Promise.resolve(Response.json({ detail: "invalid reflection" }, { status: 422 }))
-      : original(path, options),
+      : original(path, options)
   );
   await prepare();
   await screen.findByRole("heading", { name: question.text });
@@ -326,24 +327,24 @@ test("reflection limit includes draft and rejected submissions remain editable",
   await screen.findByRole("heading", { name: "사후 회고" });
   for (let i = 0; i < 20; i++) {
     fireEvent.change(screen.getByLabelText("새로 떠오른 질문이나 설명할 내용"), {
-      target: { value: `회고 ${i}` },
+      target: { value: `회고 ${i}` }
     });
     fireEvent.change(screen.getByLabelText("면접 전부터 알고 있었나요?"), {
-      target: { value: "no" },
+      target: { value: "no" }
     });
     fireEvent.change(screen.getByLabelText("다음 준비에 도움이 되나요?"), {
-      target: { value: "yes" },
+      target: { value: "yes" }
     });
     fireEvent.click(screen.getByRole("button", { name: "회고 항목 추가" }));
   }
   expect(
-    (screen.getByRole("button", { name: "회고 항목 추가" }) as HTMLButtonElement).disabled,
+    (screen.getByRole("button", { name: "회고 항목 추가" }) as HTMLButtonElement).disabled
   ).toBe(true);
   fireEvent.click(screen.getByRole("button", { name: "회고 항목 1 삭제" }));
   fireEvent.click(screen.getByRole("button", { name: "회고 제출" }));
   await screen.findByRole("alert");
   expect(
-    (screen.getByLabelText("새로 떠오른 질문이나 설명할 내용") as HTMLTextAreaElement).disabled,
+    (screen.getByLabelText("새로 떠오른 질문이나 설명할 내용") as HTMLTextAreaElement).disabled
   ).toBe(false);
   expect(calls.filter((c) => c.path.endsWith("/answers"))).toHaveLength(1);
 });
@@ -360,11 +361,11 @@ test("installed models remain suggestions until the user chooses one", async () 
   const calls = setup();
   fireEvent.click(await screen.findByRole("checkbox", { name: "합성 회사 · FDE" }));
   fireEvent.change(screen.getByLabelText("지원 자료 텍스트"), {
-    target: { value: "합성 지원 자료" },
+    target: { value: "합성 지원 자료" }
   });
   fireEvent.click(screen.getByRole("button", { name: /면접 준비하기/ }));
   await waitFor(() =>
-    expect(document.querySelector('#interview-models option[value="synthetic"]')).not.toBeNull(),
+    expect(document.querySelector('#interview-models option[value="synthetic"]')).not.toBeNull()
   );
   const input = screen.getByLabelText("모델 이름") as HTMLInputElement;
   const start = screen.getByRole("button", { name: "면접 시작" }) as HTMLButtonElement;
@@ -376,9 +377,9 @@ test("installed models remain suggestions until the user chooses one", async () 
   fireEvent.click(start);
   await screen.findByRole("heading", { name: question.text });
   expect(
-    calls.find((call) => call.path === "/api/interviews" && call.body)?.body?.config,
+    calls.find((call) => call.path === "/api/interviews" && call.body)?.body?.config
   ).toMatchObject({
-    model: "synthetic",
+    model: "synthetic"
   });
 });
 
@@ -399,16 +400,16 @@ function archiveService(failDelete = false, status = "completed") {
                   ...profile,
                   interview_id: "saved",
                   status,
-                  created_at: "2026-11-10T00:00:00Z",
-                },
-              ],
+                  created_at: "2026-11-10T00:00:00Z"
+                }
+              ]
         );
       if (path === "/api/interviews/saved")
         return Response.json({
           ...ready,
           interview_id: "saved",
           status,
-          current_question: null,
+          current_question: null
         });
       if (path.endsWith("/result"))
         return Response.json({
@@ -419,7 +420,7 @@ function archiveService(failDelete = false, status = "completed") {
           pre_reflections: ["보존된 사전 기록"],
           reflections: [],
           reflection_submitted: true,
-          decisions: [],
+          decisions: []
         });
       if (path.endsWith("/delete")) {
         if (failDelete)
@@ -428,7 +429,7 @@ function archiveService(failDelete = false, status = "completed") {
         return Response.json({ deleted: true });
       }
       return Response.json({ message: "not found" }, { status: 404 });
-    }),
+    })
   );
   render(<InterviewApp />);
   return calls;
@@ -483,17 +484,17 @@ test("temporary model outage offers retry without interrupting or resubmitting t
         return Response.json({
           ...ready,
           current_question: null,
-          last_error: { code: "overloaded", message: "일시적인 모델 오류", retryable: true },
+          last_error: { code: "overloaded", message: "일시적인 모델 오류", retryable: true }
         });
       return original(path, options);
-    }),
+    })
   );
   await prepare();
   fireEvent.click(await screen.findByRole("button", { name: "응답 다시 받기" }));
   await screen.findByText(question.text);
   expect(calls.filter((c) => c.path.endsWith("/retry"))).toHaveLength(1);
   expect(
-    calls.filter((c) => c.path.endsWith("/answers") || c.path.endsWith("/interrupt")),
+    calls.filter((c) => c.path.endsWith("/answers") || c.path.endsWith("/interrupt"))
   ).toHaveLength(0);
 });
 
@@ -513,14 +514,14 @@ test("an interrupted unreflected record can explicitly resume the original sessi
           pre_reflections: [],
           reflections: [],
           reflection_submitted: false,
-          decisions: [],
+          decisions: []
         });
       if (path === "/api/interviews/saved/resume") {
         resumeBody = JSON.parse(typeof options?.body === "string" ? options.body : "{}");
         return Response.json({ ...ready, interview_id: "saved" }, { status: 202 });
       }
       return originalFetch(path, options);
-    }),
+    })
   );
   fireEvent.click(await screen.findByRole("button", { name: "기록 열기" }));
   fireEvent.click(await screen.findByRole("button", { name: "이 면접 이어하기" }));
@@ -532,7 +533,7 @@ test("opted-in preparation restores exact raw text and JD order after remount", 
   setup();
   fireEvent.click(await screen.findByRole("checkbox", { name: "합성 회사 · FDE" }));
   fireEvent.change(screen.getByLabelText("지원 자료 텍스트"), {
-    target: { value: "  원문\n줄바꿈\n" },
+    target: { value: "  원문\n줄바꿈\n" }
   });
   fireEvent.click(screen.getByRole("checkbox", { name: "입력 자동 보관" }));
   cleanup();
@@ -541,17 +542,17 @@ test("opted-in preparation restores exact raw text and JD order after remount", 
   fireEvent.click(screen.getByRole("button", { name: "보관한 입력 복원" }));
   await screen.findByRole("checkbox", { name: "합성 회사 · FDE" });
   expect((screen.getByLabelText("지원 자료 텍스트") as HTMLTextAreaElement).value).toBe(
-    "  원문\n줄바꿈\n",
+    "  원문\n줄바꿈\n"
   );
   expect(
-    (screen.getByRole("checkbox", { name: "합성 회사 · FDE" }) as HTMLInputElement).checked,
+    (screen.getByRole("checkbox", { name: "합성 회사 · FDE" }) as HTMLInputElement).checked
   ).toBe(true);
 });
 
 test("private input stays out of browser storage until opt-in and leaving is protected", async () => {
   setup();
   fireEvent.change(await screen.findByLabelText("지원 자료 텍스트"), {
-    target: { value: "민감한 원문" },
+    target: { value: "민감한 원문" }
   });
   expect(localStorage.getItem("fde.interview.drafts.v1")).toBeNull();
   const event = new Event("beforeunload", { cancelable: true });
@@ -562,7 +563,7 @@ test("private input stays out of browser storage until opt-in and leaving is pro
   fireEvent.click(screen.getByRole("button", { name: "보관한 입력 삭제" }));
   expect(localStorage.getItem("fde.interview.drafts.v1")).toBeNull();
   expect((screen.getByLabelText("지원 자료 텍스트") as HTMLTextAreaElement).value).toBe(
-    "민감한 원문",
+    "민감한 원문"
   );
 });
 
@@ -582,7 +583,7 @@ test("reload after uncertain answer delivery reuses the exact submission ID", as
         throw new Error("connection lost");
       }
       return original(path, options);
-    }),
+    })
   );
   fireEvent.change(screen.getByLabelText("면접 답변"), { target: { value: "  재전송할 원문\n" } });
   fireEvent.click(screen.getByRole("button", { name: "답변 전송" }));
@@ -593,7 +594,7 @@ test("reload after uncertain answer delivery reuses the exact submission ID", as
   fireEvent.click(screen.getByRole("button", { name: "보관한 입력 복원" }));
   await screen.findByRole("heading", { name: question.text });
   expect((screen.getByLabelText("면접 답변") as HTMLTextAreaElement).value).toBe(
-    "  재전송할 원문\n",
+    "  재전송할 원문\n"
   );
   fireEvent.click(screen.getByRole("button", { name: "전송 결과 다시 확인" }));
   await screen.findByRole("heading", { name: "사후 회고" });
@@ -609,10 +610,10 @@ test("unsent reflection survives explicit reload restoration without a new model
   fireEvent.click(screen.getByRole("button", { name: "답변 전송" }));
   await screen.findByRole("heading", { name: "사후 회고" });
   fireEvent.change(screen.getByLabelText("새로 떠오른 질문이나 설명할 내용"), {
-    target: { value: "  복기 초안\n" },
+    target: { value: "  복기 초안\n" }
   });
   fireEvent.change(screen.getByLabelText("면접 전부터 알고 있었나요?"), {
-    target: { value: "no" },
+    target: { value: "no" }
   });
   const operations = calls.filter((c) => c.body).length;
   cleanup();
@@ -620,10 +621,10 @@ test("unsent reflection survives explicit reload restoration without a new model
   fireEvent.click(screen.getByRole("button", { name: "보관한 입력 복원" }));
   await screen.findByRole("heading", { name: "사후 회고" });
   expect(
-    (screen.getByLabelText("새로 떠오른 질문이나 설명할 내용") as HTMLTextAreaElement).value,
+    (screen.getByLabelText("새로 떠오른 질문이나 설명할 내용") as HTMLTextAreaElement).value
   ).toBe("  복기 초안\n");
   expect((screen.getByLabelText("면접 전부터 알고 있었나요?") as HTMLSelectElement).value).toBe(
-    "no",
+    "no"
   );
   expect(calls.filter((c) => c.body).length).toBe(operations);
 });
@@ -640,11 +641,11 @@ test("selected context capacity survives reload and reaches the interview reques
   render(<InterviewApp />);
   fireEvent.click(screen.getByRole("button", { name: "보관한 입력 복원" }));
   expect(((await screen.findByLabelText("참고 자료 수용량")) as HTMLSelectElement).value).toBe(
-    "65536",
+    "65536"
   );
   fireEvent.click(screen.getByRole("button", { name: "면접 시작" }));
   await screen.findByRole("heading", { name: question.text });
   expect(calls.find((c) => c.path === "/api/interviews" && c.body)?.body?.config).toMatchObject({
-    options: { num_ctx: 65536 },
+    options: { num_ctx: 65536 }
   });
 });

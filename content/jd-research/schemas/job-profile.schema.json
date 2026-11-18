@@ -15,10 +15,7 @@
           "type": "string"
         },
         "priority": {
-          "enum": [
-            "essential",
-            "supporting"
-          ],
+          "enum": ["essential", "supporting"],
           "title": "Priority",
           "type": "string"
         },
@@ -76,11 +73,7 @@
       "additionalProperties": false,
       "properties": {
         "field": {
-          "enum": [
-            "seniority",
-            "location",
-            "other"
-          ],
+          "enum": ["seniority", "location", "other"],
           "title": "Field",
           "type": "string"
         },
@@ -98,11 +91,7 @@
           "type": "string"
         }
       },
-      "required": [
-        "field",
-        "observations",
-        "handling"
-      ],
+      "required": ["field", "observations", "handling"],
       "title": "Discrepancy",
       "type": "object"
     },
@@ -115,12 +104,7 @@
           "type": "string"
         },
         "kind": {
-          "enum": [
-            "context",
-            "responsibility",
-            "required",
-            "preferred"
-          ],
+          "enum": ["context", "responsibility", "required", "preferred"],
           "title": "Kind",
           "type": "string"
         },
@@ -149,13 +133,7 @@
           "title": "Research Anchor"
         }
       },
-      "required": [
-        "id",
-        "kind",
-        "source_section",
-        "statement",
-        "research_anchor"
-      ],
+      "required": ["id", "kind", "source_section", "statement", "research_anchor"],
       "title": "Evidence",
       "type": "object"
     },
@@ -340,10 +318,7 @@
           "type": "string"
         }
       },
-      "required": [
-        "section",
-        "value"
-      ],
+      "required": ["section", "value"],
       "title": "Observation",
       "type": "object"
     },
@@ -409,14 +384,7 @@
           "title": "Url"
         }
       },
-      "required": [
-        "discovery_url",
-        "accessed_on",
-        "research_document",
-        "notes",
-        "origin",
-        "url"
-      ],
+      "required": ["discovery_url", "accessed_on", "research_document", "notes", "origin", "url"],
       "title": "PastedTextSource",
       "type": "object"
     },
@@ -442,11 +410,7 @@
           "type": "string"
         }
       },
-      "required": [
-        "interest",
-        "doubt",
-        "concern"
-      ],
+      "required": ["interest", "doubt", "concern"],
       "title": "Reactions",
       "type": "object"
     },
@@ -470,10 +434,7 @@
           "uniqueItems": true
         }
       },
-      "required": [
-        "statement",
-        "evidence_refs"
-      ],
+      "required": ["statement", "evidence_refs"],
       "title": "RoleGoal",
       "type": "object"
     },
@@ -523,14 +484,7 @@
           "uniqueItems": true
         }
       },
-      "required": [
-        "id",
-        "type",
-        "prompt",
-        "observe",
-        "competency_ids",
-        "evidence_refs"
-      ],
+      "required": ["id", "type", "prompt", "observe", "competency_ids", "evidence_refs"],
       "title": "SampleQuestion",
       "type": "object"
     },
@@ -568,13 +522,7 @@
           "type": "string"
         }
       },
-      "required": [
-        "0",
-        "1",
-        "2",
-        "3",
-        "4"
-      ],
+      "required": ["0", "1", "2", "3", "4"],
       "title": "ScoreAnchors",
       "type": "object"
     },
@@ -633,14 +581,7 @@
           "type": "string"
         }
       },
-      "required": [
-        "discovery_url",
-        "accessed_on",
-        "research_document",
-        "notes",
-        "origin",
-        "url"
-      ],
+      "required": ["discovery_url", "accessed_on", "research_document", "notes", "origin", "url"],
       "title": "WebListingSource",
       "type": "object"
     }

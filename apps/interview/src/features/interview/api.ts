@@ -1,5 +1,6 @@
-import { request } from "../../api/client";
 import type { Answer, Create, Reflection, Result, Snapshot, Summary } from "./types";
+
+import { request } from "../../api/client";
 
 const path = (id: string) => `/interviews/${encodeURIComponent(id)}`;
 export const interviewApi = {
@@ -16,5 +17,5 @@ export const interviewApi = {
   reflect: (id: string, items: Reflection[]) =>
     request<Result>(`${path(id)}/reflections`, { items }),
   delete: (id: string) => request<{ deleted: boolean }>(`${path(id)}/delete`, {}),
-  export: (id: string) => request<unknown>(`${path(id)}/export`),
+  export: (id: string) => request<unknown>(`${path(id)}/export`)
 };

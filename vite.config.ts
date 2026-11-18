@@ -1,18 +1,19 @@
-import { defineConfig } from "vite-plus";
+import { type UserConfig } from "vite-plus";
 
-export default defineConfig({
-  staged: {
-    "*": "vp check --no-fmt --fix",
-  },
+export default {
+  staged: { "*": "vp check --fix" },
   lint: {
+    plugins: ["react", "typescript", "oxc"],
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
-    rules: { "vite-plus/prefer-vite-plus-imports": "error" },
+    rules: {
+      "react/rules-of-hooks": "error",
+      "react/only-export-components": ["warn", { allowConstantExport: true }],
+      "vite-plus/prefer-vite-plus-imports": "error"
+    },
     options: { typeAware: true, typeCheck: true },
-    ignorePatterns: [
-      "apps/interview/tests/practice"
-    ]
+    ignorePatterns: ["apps/interview/tests/practice"]
   },
- // https://oxc.rs/docs/guide/usage/formatter/sorting.html
+  // https://oxc.rs/docs/guide/usage/formatter/sorting.html
   fmt: {
     sortImports: {
       groups: [
@@ -22,22 +23,15 @@ export default defineConfig({
         "value-internal",
         ["type-parent", "type-sibling", "type-index"],
         ["value-parent", "value-sibling", "value-index"],
-        "unknown",
-      ],
+        "unknown"
+      ]
     },
     endOfLine: "lf",
     semi: true,
     singleQuote: false,
     tabWidth: 2,
-    trailingComma: "es5",
-    printWidth: 80,
-    astroAllowShorthand: true,
-    sortPackageJson: {
-      sortScripts: true,
-    },
-    ignorePatterns: [
-      "pnpm-lock.yaml",
-      "*.{css,ts,tsx,toml,html,md,mjs,js,json}"
-    ],
-  },
-});
+    trailingComma: "none",
+    sortPackageJson: { sortScripts: true },
+    ignorePatterns: ["pnpm-lock.yaml", "*.{css,html}"]
+  }
+} satisfies UserConfig;

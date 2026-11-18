@@ -4,6 +4,7 @@
 
 ## 효율 판단
 
+<!--prettier-ignore-->
 | 선택 | 추가 작업 | G0 확인까지 | 재사용 |
 | --- | --- | --- | --- |
 | 파일 도구 | manifest, CSV 검증·조정·export | 사람에게 바로 배포 가능 | 원자 항목·버전/hash·검증 규칙 |
@@ -37,6 +38,7 @@ uv run --locked python -m server.evaluation.collection prepare \
 
 CSV 필드:
 
+<!--prettier-ignore-->
 | 필드 | 입력 |
 | --- | --- |
 | study_hash / reviewer_id / item_id | 배포값 유지 |

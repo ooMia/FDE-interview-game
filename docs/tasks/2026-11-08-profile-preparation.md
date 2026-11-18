@@ -34,6 +34,7 @@
 
 모든 검증은 `feat/jd-profile-preparation`의 격리 작업 트리에서 수행했다. Python 명령에는 `UV_CACHE_DIR=/private/tmp/fde-uv-cache`를 사용했다. 테스트 미수집·생략은 없었다.
 
+<!--prettier-ignore-->
 | 디렉토리 | 명령 또는 수동 시나리오 | 결과·증거 |
 | --- | --- | --- |
 | `apps/web` | `vp install` | exit 0, Already up to date |
@@ -67,12 +68,10 @@
 - 남은 작업 또는 차단 조건: 작업별 명세/품질 리뷰와 전체 리뷰 모두 승인. 미해결 결함 없음. 실제 면접·새 JD 생성·영속 저장은 범위 밖이다.
 - 다음 행동: 로컬 feat/jd-profile-preparation 브랜치와 관리형 작업 트리를 보존한다. 실제 면접 실행 등 다음 기능은 별도 계획으로 진행한다.
 
-
 ## 구현 중 확정한 조정
 
 - 상세 응답은 로더에서 검증된 JobProfile을 JSONResponse로 직렬화한다. 기존 중첩 ScoreAnchors의 숫자 별칭이 인스턴스 재검증에서 거부되는 문제를 공유 패키지 변경 없이 회피했다. OpenAPI의 ProfileDetail은 유지하며 응답 JSON의 JobProfile 왕복·0–4 키를 회귀 검사한다. 이 선택이 잘못되면 HTTP 응답 검증 우회가 문제가 될 수 있으므로 로더 검증과 직렬화 회귀가 필수다.
 - 동일 ID라도 목록 재조회로 버전이 달라지면 이전 상세와 진행 중 응답을 폐기하고 재조회한다. 이 선택의 비용은 상세 GET 한 번이며 오래된 상세를 최신 요약과 함께 표시하는 일을 방지한다.
-
 
 ## 최종 인수·리뷰
 

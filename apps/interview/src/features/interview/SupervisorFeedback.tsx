@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import { interviewApi } from "./api";
+
 import type { FeedbackEvidence, FeedbackPoint, Result } from "./types";
+
+import { interviewApi } from "./api";
 
 const criteria = {
   specificity: "설명의 구체성",
   reasoning: "판단 근거와 대안",
-  verification: "결과 검증 방법",
+  verification: "결과 검증 방법"
 };
 const ratings = {
   supported: "답변에서 확인됨",
   partial: "일부 설명됨",
-  not_observed: "이 대화에서 미확인",
+  not_observed: "이 대화에서 미확인"
 };
 
 function Evidence({ items }: { items: FeedbackEvidence[] }) {
@@ -45,7 +47,7 @@ function Points({ title, items }: { title: string; items: FeedbackPoint[] }) {
 
 export default function SupervisorFeedback({
   result,
-  onChange,
+  onChange
 }: {
   result: Result;
   onChange: (value: Result) => void;
@@ -102,7 +104,7 @@ export default function SupervisorFeedback({
     } catch {
       if (!alive.current) return;
       setConnectionError(
-        "요청 결과를 확인하고 있습니다. 시작 요청을 반복하지 않고 상태를 조회합니다.",
+        "요청 결과를 확인하고 있습니다. 시작 요청을 반복하지 않고 상태를 조회합니다."
       );
       setUncertain(true);
     } finally {

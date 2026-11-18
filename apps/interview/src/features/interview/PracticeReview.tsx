@@ -1,4 +1,5 @@
 import { useState } from "react";
+
 import type { Result } from "./types";
 
 export function PracticeComparison({ result }: { result: Result }) {

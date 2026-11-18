@@ -16,7 +16,7 @@ export function createRecordStorage(getStorage, key, decode) {
   }
   function protectedError() {
     const error = new Error(
-      "읽을 수 없는 기존 기록을 보호하고 있습니다. 원본을 내보내거나 확인한 기록을 직접 가져와 주세요.",
+      "읽을 수 없는 기존 기록을 보호하고 있습니다. 원본을 내보내거나 확인한 기록을 직접 가져와 주세요."
     );
     error.code = "protected_record";
     return error;
@@ -56,6 +56,6 @@ export function createRecordStorage(getStorage, key, decode) {
     },
     get blocked() {
       return unreadable;
-    },
+    }
   });
 }

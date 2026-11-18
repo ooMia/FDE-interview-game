@@ -40,7 +40,6 @@ length 실패로 이어지는 문제를 막는다. 근거를 제거하거나 원
 이미 수락한 내보내기를 버리지 않는다. _SYSTEM과 기존 SOURCE_INSTRUCTION은 변경하지 않았다.
 외부 모델 호출은 이 구현 단위에서 수행하지 않았다.
 
-
 최종 검사: apps/server 전체650개 통과(48.10초), 전체 Pyright0 errors/0 warnings.
 새 source/reviewer/test 파일 Ruff 통과. loop에는 기존8건이 있으며 전체 Ruff11건은
 이전과 동일하다. 동적 Annotated 모델 표기의 타입 진단2개는 명시적 cast 후 전체타입0으로

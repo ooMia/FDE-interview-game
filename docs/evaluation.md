@@ -36,7 +36,6 @@ uv run --locked python -m server.evaluation evaluate input.json --gate G1 --outp
 - known-bad와 `role: oracle_probe`는 면접관 성공률 분모에서 분리한다. CF의 양쪽 사전 기대값을 모두 만족해야 성공이다. action 쌍의 결과도 별도 기록한다.
 - 실패가 확인되면 FAIL, 필요한 증거가 없으면 INCONCLUSIVE, 모든 필수 조건이 만족할 때만 PASS다. 평균으로 critical 실패를 상쇄하지 않는다.
 
-
 G0 자료를 실제로 수집하려면 [파일 배포·판정·조정 도구](g0-collection.md)를 사용한다. 전용 웹을 만들기 전에도 평가자별 원문·빈 CSV를 배포하고 기존 평가 입력으로 연결할 수 있다.
 
 ## 인간 gold 생성과 Judge calibration

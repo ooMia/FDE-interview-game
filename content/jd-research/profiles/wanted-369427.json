@@ -135,27 +135,15 @@
   "role_goals": [
     {
       "statement": "창원 거점의 AI 엔지니어링 조직과 업무 체계를 구축·성장시킨다.",
-      "evidence_refs": [
-        "E01",
-        "E02",
-        "E04"
-      ]
+      "evidence_refs": ["E01", "E02", "E04"]
     },
     {
       "statement": "고객 요구를 AI/ML 문제·구조로 구체화하고 제안부터 배포·안정화까지 기술 리딩한다.",
-      "evidence_refs": [
-        "E02",
-        "E05",
-        "E06"
-      ]
+      "evidence_refs": ["E02", "E05", "E06"]
     },
     {
       "statement": "반복 해결을 기술 자산으로 표준화하고 고객·팀의 판단을 연결한다.",
-      "evidence_refs": [
-        "E03",
-        "E05",
-        "E08"
-      ]
+      "evidence_refs": ["E03", "E05", "E08"]
     }
   ],
   "competencies": [
@@ -165,11 +153,7 @@
       "priority": "essential",
       "weight": 30,
       "rationale": "조직 운영·성장과 일정·범위·품질·인력·기술 리스크를 함께 판단한다.",
-      "evidence_refs": [
-        "E02",
-        "E04",
-        "E05"
-      ],
+      "evidence_refs": ["E02", "E04", "E05"],
       "observable_signals": [
         "불확실한 기술 과제를 범위·위험·실행 단위로 나눈다.",
         "고객·팀의 의사결정을 조율하고 결과와 품질을 확인한다."
@@ -188,11 +172,7 @@
       "priority": "essential",
       "weight": 20,
       "rationale": "제조 고객의 요구를 실행 가능한 AI 과제·시스템 구조로 구체화한다.",
-      "evidence_refs": [
-        "E01",
-        "E02",
-        "E05"
-      ],
+      "evidence_refs": ["E01", "E02", "E05"],
       "observable_signals": [
         "고객 업무·데이터·현장 제약을 나누어 확인한다.",
         "모호한 요구를 검증 가능한 목표와 우선순위로 바꾼다."
@@ -211,10 +191,7 @@
       "priority": "essential",
       "weight": 20,
       "rationale": "ML 프로젝트 경험과 Python 이해로 코드·시스템 설계를 검토하는 기술 리딩을 관찰한다.",
-      "evidence_refs": [
-        "E04",
-        "E06"
-      ],
+      "evidence_refs": ["E04", "E06"],
       "observable_signals": [
         "업무 목표를 데이터·모델·평가 문제로 바꾼다.",
         "데이터 조건과 오류 유형을 분석하고 개선을 검증한다."
@@ -233,11 +210,7 @@
       "priority": "essential",
       "weight": 20,
       "rationale": "SI 전 과정의 제안·개발·검증·배포·현장 안정화를 완결하는지 본다.",
-      "evidence_refs": [
-        "E01",
-        "E02",
-        "E05"
-      ],
+      "evidence_refs": ["E01", "E02", "E05"],
       "observable_signals": [
         "시연·PoC와 실제 운영의 성공 조건을 구분한다.",
         "배포·현장 예외·관측·복구와 결과 확인을 설명한다."
@@ -256,10 +229,7 @@
       "priority": "supporting",
       "weight": 10,
       "rationale": "거점과 프로젝트의 반복 해결을 표준 절차·모듈·제품으로 자산화한다.",
-      "evidence_refs": [
-        "E03",
-        "E08"
-      ],
+      "evidence_refs": ["E03", "E08"],
       "observable_signals": [
         "고객별 요구와 반복되는 공통 문제를 구분한다.",
         "제품팀에 전달할 근거와 남길 기능·문서·운영 자산을 설명한다."
@@ -287,27 +257,14 @@
       "확인한 사실·실험 조건·남은 한계를 나누어 설명하도록 한다.",
       "새 역량의 탐색은 정규 질문으로 하고 현재 발화의 모호함은 비정규 질문으로 확인한다."
     ],
-    "priority_competency_ids": [
-      "lead",
-      "discovery",
-      "ml",
-      "delivery",
-      "reuse"
-    ],
+    "priority_competency_ids": ["lead", "discovery", "ml", "delivery", "reuse"],
     "reactions": {
       "interest": "산업 문제와 구현·검증 결과가 연결되면 관심을 보인다.",
       "doubt": "기술 이름이나 지표만 제시하면 데이터·조건·판단 근거를 확인한다.",
       "concern": "현장 조건과 실패 가능성을 확인하지 않은 일반화에는 우려를 보인다."
     },
     "clarification_style": "STT 원문을 고치지 않고 불명확한 표현의 뜻이나 대상을 되묻는다. 확인 대화는 같은 질문 묶음에서 통합 평가하며 별도 질문 수나 독립 점수를 만들지 않는다.",
-    "evidence_refs": [
-      "E01",
-      "E02",
-      "E03",
-      "E04",
-      "E05",
-      "E06"
-    ]
+    "evidence_refs": ["E01", "E02", "E03", "E04", "E05", "E06"]
   },
   "sample_questions": [
     {
@@ -315,57 +272,32 @@
       "type": "regular",
       "prompt": "연습 상황입니다. 창원 거점의 AI 엔지니어링 조직을 초기부터 운영하면서 여러 제조 고객 과제를 맡게 됐습니다. 조직·역할·성장·지원 부담과 기술 리스크를 어떻게 정하고 조율하겠습니까?",
       "observe": "조직 구축·운영과 기술 판단·위험의 연결을 관찰한다.",
-      "competency_ids": [
-        "lead"
-      ],
-      "evidence_refs": [
-        "E01",
-        "E02",
-        "E04",
-        "E05"
-      ]
+      "competency_ids": ["lead"],
+      "evidence_refs": ["E01", "E02", "E04", "E05"]
     },
     {
       "id": "Q02",
       "type": "regular",
       "prompt": "연습 상황입니다. 제조 고객의 모호한 요구를 AI/ML 과제로 제안해야 합니다. 사업 목표·데이터·제약을 어떤 문제와 시스템 구조·성공 조건으로 구체화하겠습니까?",
       "observe": "고객 요구의 기술 문제화와 아키텍처 판단을 관찰한다.",
-      "competency_ids": [
-        "discovery"
-      ],
-      "evidence_refs": [
-        "E02",
-        "E05"
-      ]
+      "competency_ids": ["discovery"],
+      "evidence_refs": ["E02", "E05"]
     },
     {
       "id": "Q03",
       "type": "regular",
       "prompt": "연습 상황입니다. 팀이 만든 Python·ML 코드와 시스템 설계를 검토하고 고객 현장에 배포하려 합니다. 어떤 모델·데이터·검증 근거를 확인하고 안정화까지 이끌겠습니까?",
       "observe": "ML 기술 검토와 전 과정 딜리버리 책임을 함께 관찰한다.",
-      "competency_ids": [
-        "ml",
-        "delivery"
-      ],
-      "evidence_refs": [
-        "E02",
-        "E04",
-        "E06"
-      ]
+      "competency_ids": ["ml", "delivery"],
+      "evidence_refs": ["E02", "E04", "E06"]
     },
     {
       "id": "Q04",
       "type": "regular",
       "prompt": "연습 상황입니다. 여러 프로젝트에서 해결한 방식이 반복됩니다. 무엇을 표준 절차·공통 모듈·제품 기능으로 바꾸고 조직에 정착시켰는지 어떻게 확인하겠습니까?",
       "observe": "반복 해결의 자산화와 조직적 적용을 관찰한다.",
-      "competency_ids": [
-        "reuse",
-        "lead"
-      ],
-      "evidence_refs": [
-        "E03",
-        "E08"
-      ]
+      "competency_ids": ["reuse", "lead"],
+      "evidence_refs": ["E03", "E08"]
     }
   ],
   "design_notes": [

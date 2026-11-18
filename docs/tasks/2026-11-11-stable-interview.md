@@ -6,6 +6,7 @@
 
 정본은 `wire_model()`의 Pydantic 모델과 여기서 생성한 JSON Schema다. 모델은 원문을 다시 작성하는 대신 `source_catalog`의 JD·이력서·답변 ID를 선택한다. 서버는 검증된 ID를 원문 구절로 복원하고 모델의 raw response는 그대로 남긴다. 공개 면접 API의 근거 표현은 변경하지 않았다.
 
+<!--prettier-ignore-->
 | 경계 | 지켜야 할 동작 | 증거 |
 | --- | --- | --- |
 | 생성 제약 | `text`, `intent`, `observation`, `reason`은 비공백 문자를 포함 | 수정 전 4 failed → 수정 후 4 passed |
@@ -28,6 +29,7 @@
 
 실제 이력서 4,478바이트를 UI에서 첨부하고 JD `wanted-369421`을 선택했다. 서버에 전달된 원문 해시가 원본과 일치했다. 개인 원문은 저장소에 추가하지 않았다.
 
+<!--prettier-ignore-->
 | 모델 | 결과 | 실제 호출 수 | Gateway 호출 구간 |
 | --- | --- | --- | --- |
 | qwen3.5:4b-q4_K_M | 첫 질문 ready, 오류 없음 | 1 | 13.946초 |

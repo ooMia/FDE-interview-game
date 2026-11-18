@@ -24,6 +24,7 @@ f68bc27는 명시적 문맥 투영, e500003은 계측/정책 전달을 소유한
 
 ## 검증 결과
 
+<!--prettier-ignore-->
 | 디렉토리 | 명령/시나리오 | 결과 |
 | --- | --- | --- |
 | apps/server | PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q -p no:cacheprovider | 628 passed |

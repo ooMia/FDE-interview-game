@@ -1,11 +1,12 @@
-import test from "node:test";
 import assert from "node:assert/strict";
+import test from "node:test";
+
 import {
   practiceDefaults,
   validatePracticeConfig,
   normalizeProfileSummary,
   normalizeProfileList,
-  normalizeProfileDetail,
+  normalizeProfileDetail
 } from "../../src/practice/practice-config.js";
 
 const persona = () => ({
@@ -19,10 +20,10 @@ const persona = () => ({
   reactions: {
     interest: "구체적인 근거에 관심",
     doubt: "모호함을 확인",
-    concern: "검증되지 않은 일반화를 확인",
+    concern: "검증되지 않은 일반화를 확인"
   },
   clarification_style: "불명확한 표현의 뜻을 확인합니다.",
-  evidence_refs: ["E01"],
+  evidence_refs: ["E01"]
 });
 function detail() {
   return {
@@ -33,15 +34,15 @@ function detail() {
       url: "https://example.com/jd/1",
       accessed_on: "2026-11-07",
       discovery_url: "https://example.com/search",
-      notes: ["raw note not retained"],
+      notes: ["raw note not retained"]
     },
     job: { company: "합성 회사", title: "Forward Deployed Engineer" },
     evidence: [
       { id: "E01", kind: "required", statement: "실제 문제를 구현하고 검증한 경험" },
-      { id: "E02", kind: "context", statement: "원문 맥락" },
+      { id: "E02", kind: "context", statement: "원문 맥락" }
     ],
     persona: persona(),
-    raw_response: "private field",
+    raw_response: "private field"
   };
 }
 function summary(id = "wanted-synthetic") {
@@ -51,7 +52,7 @@ function summary(id = "wanted-synthetic") {
     company: "합성 회사",
     title: "FDE",
     persona_role: "합성 리드",
-    raw_response: "drop",
+    raw_response: "drop"
   };
 }
 
@@ -65,9 +66,9 @@ test("practice defaults are independent and validated counts are strict integers
       maxRegular: 1,
       maxFollowups: 0,
       supervisorStyle: "coach",
-      raw: "drop",
+      raw: "drop"
     }),
-    { maxRegular: 1, maxFollowups: 0, supervisorStyle: "coach" },
+    { maxRegular: 1, maxFollowups: 0, supervisorStyle: "coach" }
   );
   for (const change of [
     { maxRegular: 0 },
@@ -78,7 +79,7 @@ test("practice defaults are independent and validated counts are strict integers
     { maxFollowups: -1 },
     { maxFollowups: 3 },
     { maxFollowups: "0" },
-    { supervisorStyle: "hiring-judge" },
+    { supervisorStyle: "hiring-judge" }
   ])
     assert.throws(() => validatePracticeConfig({ ...b, ...change }));
 });
@@ -93,7 +94,7 @@ test("profile catalog preserves every validated entry and rejects duplicate or m
     [summary(), summary()],
     { profiles: [summary()] },
     [summary(), { ...summary("other"), persona_role: "" }],
-    [{ ...summary(), profile_id: "../escape" }],
+    [{ ...summary(), profile_id: "../escape" }]
   ])
     assert.throws(() => normalizeProfileList(value));
 });
@@ -109,7 +110,7 @@ test("profile details expose only display metadata and that JD own fictional per
     "jdUrl",
     "jdObserved",
     "jdRequirements",
-    "persona",
+    "persona"
   ]);
   assert.equal(p.jdId, "wanted-synthetic");
   assert.equal(p.jdUrl, "https://example.com/jd/1");
@@ -130,7 +131,7 @@ test("profile details reject unsafe links, invalid dates and falsely factual per
     (r) => (r.persona.fictional = false),
     (r) => (r.persona.evidence_refs = ["E99"]),
     (r) => (r.evidence = []),
-    (r) => (r.persona.tone = [""]),
+    (r) => (r.persona.tone = [""])
   ]) {
     const raw = detail();
     change(raw);

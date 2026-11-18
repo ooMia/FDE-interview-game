@@ -59,7 +59,7 @@ export function validatePracticeConfig(value) {
   return {
     maxRegular: value.maxRegular,
     maxFollowups: value.maxFollowups,
-    supervisorStyle: value.supervisorStyle,
+    supervisorStyle: value.supervisorStyle
   };
 }
 export function normalizeProfileSummary(raw) {
@@ -75,7 +75,7 @@ export function normalizeProfileSummary(raw) {
     profile_version: raw.profile_version,
     company: optionalLabel(raw.company),
     title: optionalLabel(raw.title),
-    persona_role: raw.persona_role,
+    persona_role: raw.persona_role
   };
 }
 export function normalizeProfileList(raw) {
@@ -129,10 +129,10 @@ export function normalizeProfileDetail(raw) {
     reactions: {
       interest: string(p.reactions.interest),
       doubt: string(p.reactions.doubt),
-      concern: string(p.reactions.concern),
+      concern: string(p.reactions.concern)
     },
     clarification_style: string(p.clarification_style),
-    evidence_refs: refs,
+    evidence_refs: refs
   };
   const company = optionalLabel(raw.job.company),
     role = optionalLabel(raw.job.title),
@@ -145,6 +145,6 @@ export function normalizeProfileDetail(raw) {
     jdUrl: safeUrl(raw.source.url),
     jdObserved: isoDate(raw.source.accessed_on),
     jdRequirements: (requirements.length ? requirements : evidence).map((e) => e.statement),
-    persona,
+    persona
   };
 }

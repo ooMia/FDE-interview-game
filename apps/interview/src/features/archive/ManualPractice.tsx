@@ -1,17 +1,19 @@
 import { useEffect, useState } from "react";
+
+import type { PracticeRecord, Session } from "./types";
+
 import {
   advanceQuestion,
   confirmGap,
   finishSession,
   recordAnswer,
   remainingSeconds,
-  resolveCandidate,
+  resolveCandidate
 } from "../../practice/engine.js";
-import type { PracticeRecord, Session } from "./types";
 
 export default function ManualPractice({
   record,
-  update,
+  update
 }: {
   record: PracticeRecord;
   update: (next: PracticeRecord) => void;
@@ -75,7 +77,7 @@ export default function ManualPractice({
                     .filter((e) => e.type === "question" || e.type === "answer")
                     .map((e) => `${e.type === "question" ? "면접관" : "지원자"}: ${e.text}`)
                     .join(
-                      "\n",
+                      "\n"
                     )}\n같은 이력서를 첨부하고, 직전 답변 원문을 인용해 아직 확인되지 않은 선택 한 가지만 묻는 후속 질문과 판단 근거를 제안해 주세요. 평가 방식과 실제 면접관 성향은 미검증입니다.`}
                 />
               </details>
@@ -108,7 +110,7 @@ export default function ManualPractice({
                       change(() => {
                         const next = advanceQuestion(session, {
                           followup: true,
-                          customText: custom,
+                          customText: custom
                         });
                         const question = next.events.at(-1)!;
                         question.rationale = reason;

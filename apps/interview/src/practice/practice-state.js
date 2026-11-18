@@ -30,7 +30,7 @@ export function profileForState(state, fallback) {
     ...p,
     resumeHash: state.baseline.resumeHash,
     resumeName: state.baseline.resume?.name || fallback.resumeName,
-    resumeBytes: state.baseline.resume?.size ?? fallback.resumeBytes,
+    resumeBytes: state.baseline.resume?.size ?? fallback.resumeBytes
   };
 }
 export function validateBaseline(b, fallback) {
@@ -70,7 +70,7 @@ export function beginNewBaseline(state) {
     state.archives.push({
       ...structuredClone(state.session),
       frozenBaseline: structuredClone(state.session.frozenBaseline || state.baseline),
-      unsubmittedDraft: state.draft,
+      unsubmittedDraft: state.draft
     });
   }
   state.session = null;
@@ -83,7 +83,7 @@ export function beginNewBaseline(state) {
     id: "BL-" + crypto.randomUUID(),
     locked: false,
     lockedAt: null,
-    areas: ["", "", ""],
+    areas: ["", "", ""]
   };
   return state;
 }

@@ -53,6 +53,7 @@ UV_CACHE_DIR=/private/tmp/fde-uv-cache uv run --locked --no-sync python -m serve
 
 네트워크 접근이 허용된 실행에서, 동적 선택한 `http://192.168.0.105:11434`로 실제 검증한 결과:
 
+<!--prettier-ignore-->
 | 경로 | HTTP | 실제 타입 검증 |
 | --- | --- | --- |
 | `/api/version` | 200 | VersionResponse 통과, `0.34.3` |

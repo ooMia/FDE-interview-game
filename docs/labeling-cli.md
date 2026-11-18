@@ -29,6 +29,7 @@ uv run --locked python -m server.evaluation.label \
 
 ## 이동과 저장
 
+<!--prettier-ignore-->
 | 입력 | 기능 |
 | --- | --- |
 | `1` / `2` / `3` | yes / no / abstain |

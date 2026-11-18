@@ -143,6 +143,7 @@ show의 대상 모델은 `FDE_OLLAMA_PROBE_MODEL`이다. 이 모델이 없을 �
 모든 응답이 HTTP 200 및 대응 타입 검증을 통과해야 종료 코드 0, 그 외는 1이다.
 SDK 타입의 기본 변환 정책이 적용되며, 메타데이터 검증은 실제 추론·구조화 생성 검증을 대신하지 않는다.
 
+<!--prettier-ignore-->
 | 출력 stage/code | 확인된 실패 | 아직 단정할 수 없는 것 |
 | --- | --- | --- |
 | configuration / invalid_settings | 필수 환경값 누락·타입/범위 오류 | Windows 상태 |
@@ -226,10 +227,12 @@ CPU 검증·JSON 디코딩은 작업 스레드에서 수행한다. 제한 시간
   "request_id": "synthetic-1",
   "request": {
     "model": "example",
-    "messages": [{"role": "user", "content": "Return a JSON object with reply equal to hello."}],
+    "messages": [{ "role": "user", "content": "Return a JSON object with reply equal to hello." }],
     "format": {
-      "type": "object", "properties": {"reply": {"type": "string"}},
-      "required": ["reply"], "additionalProperties": false
+      "type": "object",
+      "properties": { "reply": { "type": "string" } },
+      "required": ["reply"],
+      "additionalProperties": false
     }
   },
   "expose_thinking": false
@@ -282,7 +285,6 @@ CPU 검증·JSON 디코딩은 작업 스레드에서 수행한다. 제한 시간
 
 봉인된 실제 모델 기록과 외부 의미 라벨의 Dataset 연결은 [판정 연결 안내](../../docs/capture-bindings.md)를 따른다. `python -m server.evaluation.bindings`는 생성 없이 준비/연결만 수행한다.
 
-
 ## 일시적인 모델 오류 복구
 
 면접의 연결·호스트 조회·시간 초과·과부하 오류는 1초, 2초 간격으로 최대 두 번 추가 시도한다.
@@ -304,7 +306,6 @@ CPU 검증·JSON 디코딩은 작업 스레드에서 수행한다. 제한 시간
 - `practice_feedback`은 사용자 복기 제출 후 질문·답변 인용·복기·기존 관찰/미확인 사항을 연결한 연습 제안이다. `score`/`feedback`/`assessments`의 미평가 정책은 유지한다.
 
 검증 범위와 재현 절차는 [안정적인 로컬 면접](../../docs/tasks/2026-11-11-stable-interview.md)을 참고한다.
-
 
 ## 감독관 최종 피드백
 

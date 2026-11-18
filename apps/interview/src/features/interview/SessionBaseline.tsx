@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { interviewApi } from "./api";
+
 import type { Snapshot, Result } from "./types";
 
+import { interviewApi } from "./api";
 import { supervisorStyles } from "./practiceOptions";
 
 export function SessionBaseline({ snapshot, result }: { snapshot: Snapshot; result?: Result }) {

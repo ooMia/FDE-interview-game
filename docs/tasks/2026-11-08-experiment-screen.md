@@ -24,6 +24,7 @@
 
 ## 검증 결과
 
+<!--prettier-ignore-->
 | 범위 | 검증 | 결과 |
 | --- | --- | --- |
 | apps/web | `vp check` | formatting·lint·타입 경고/오류 없음 |

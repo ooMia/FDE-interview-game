@@ -177,7 +177,7 @@ class InterviewSessions:
         self,
         *,
         db_path: Path | None = None,
-        retry_delay: float = 1.0,
+        retry_delay: float = 0.01,
         clock: Callable[[], datetime] | None = None,
     ) -> None:
         self._retry_delay = retry_delay

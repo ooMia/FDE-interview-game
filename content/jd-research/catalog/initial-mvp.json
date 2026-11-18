@@ -33,9 +33,7 @@
       "requested_name": "사이오닉에이아이",
       "search_url": "https://www.wanted.co.kr/search?query=%EC%82%AC%EC%9D%B4%EC%98%A4%EB%8B%89%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&search_method=direct&tab=position",
       "status": "ready",
-      "profile_ids": [
-        "wanted-394288"
-      ],
+      "profile_ids": ["wanted-394288"],
       "excluded_jobs": [],
       "note": "요청한 정확한 검색에서 7개 포지션을 모두 확인했고 명시 FDE 제목 1개를 선정했다. 다른 개발·영업 직무는 제외했다. 선정 공고는 상시 인재풀이라는 제한을 유지한다."
     },
@@ -44,10 +42,7 @@
       "requested_name": "베슬에이아이",
       "search_url": "https://www.wanted.co.kr/search?query=%EB%B2%A0%EC%8A%AC%EC%97%90%EC%9D%B4%EC%95%84%EC%9D%B4&search_method=direct&tab=position",
       "status": "ready",
-      "profile_ids": [
-        "wanted-388715",
-        "wanted-388716"
-      ],
+      "profile_ids": ["wanted-388715", "wanted-388716"],
       "excluded_jobs": [],
       "note": "요청한 정확한 검색에서 18개 포지션을 끝까지 확인하고 제목에 FDE를 명시한 Senior·Junior 2개를 모두 선정했다. 원티드 회사 20417의 표시명은 베슬에이아이(VESSL AI)이며 Technical Account Manager·SRE·다른 인프라 직무와 임의로 통합하지 않는다."
     },
@@ -56,9 +51,7 @@
       "requested_name": "제논",
       "search_url": "https://www.wanted.co.kr/search?query=%EC%A0%9C%EB%85%BC&search_method=direct&tab=position",
       "status": "ready",
-      "profile_ids": [
-        "wanted-289537"
-      ],
+      "profile_ids": ["wanted-289537"],
       "excluded_jobs": [],
       "note": "요청한 정확한 검색에서 14개 포지션을 모두 확인했으며 명시 FDE 제목 1개를 선정했다. 회사 탭에는 7개 관련 결과가 표시됐으나 본 공고 상단 회사 제논(원티드 company 2091)을 기준으로 삼았다. 다른 AI 연구·QA·PM 역할은 이 명시 엔지니어 공고와 구분해 제외했다."
     },
@@ -67,9 +60,7 @@
       "requested_name": "로앤컴퍼니",
       "search_url": "https://www.wanted.co.kr/search?query=%EB%A1%9C%EC%95%A4%EC%BB%B4%ED%8D%BC%EB%8B%88&search_method=direct&tab=position",
       "status": "ready",
-      "profile_ids": [
-        "wanted-393805"
-      ],
+      "profile_ids": ["wanted-393805"],
       "excluded_jobs": [
         {
           "profile_id": "wanted-393846",
@@ -83,16 +74,10 @@
       "requested_name": "인포시즈",
       "search_url": "https://www.wanted.co.kr/search?query=%EC%9D%B8%ED%8F%AC%EC%8B%9C%EC%A6%88&search_method=direct&tab=position",
       "status": "ready",
-      "profile_ids": [
-        "wanted-361641"
-      ],
+      "profile_ids": ["wanted-361641"],
       "excluded_jobs": [],
       "note": "요청한 정확한 검색에서 11개 포지션을 모두 확인하고 명시 FDE 엔지니어 공고 1개를 선정했다. Security Customer Engineer와 연구·플랫폼 개발 등 다른 제목의 역할은 이 명시 FDE 모집과 구분해 제외했다. 동명의 해외 Infosys로 추정하지 않고 원티드 회사 45460과 이 공고의 관찰값을 사용한다."
     }
   ],
-  "reference_profile_ids": [
-    "wanted-375402",
-    "wanted-341560",
-    "wanted-392765"
-  ]
+  "reference_profile_ids": ["wanted-375402", "wanted-341560", "wanted-392765"]
 }

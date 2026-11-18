@@ -34,7 +34,7 @@ function run(program, args, cwd, env = process.env) {
       cwd,
       env,
       stdio: "inherit",
-      detached: process.platform !== "win32",
+      detached: process.platform !== "win32"
     });
     child.once("error", reject);
     child.once("exit", (code, signal) => accept(code ?? (signal && stopping ? 0 : 1)));
@@ -44,14 +44,14 @@ function run(program, args, cwd, env = process.env) {
 const environment = {
   ...process.env,
   PYTHONPATH: join(server, "src"),
-  PYTHONDONTWRITEBYTECODE: "1",
+  PYTHONDONTWRITEBYTECODE: "1"
 };
 if (testing) {
   process.exitCode = await run(
     python,
     ["-m", "pytest", "-q", "-c", join(server, "pyproject.toml"), "tests/runner"],
     root,
-    environment,
+    environment
   );
 } else {
   // Only the FastAPI process binds the local address and handles model calls.
@@ -63,7 +63,7 @@ if (testing) {
       python,
       [join(root, "scripts/serve.py"), String(port)],
       server,
-      environment,
+      environment
     );
   }
 }

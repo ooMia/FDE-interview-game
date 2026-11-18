@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+
+import type { ProfileDetail, ProfileSummary } from "./types";
+
 import { ApiRequestError } from "../../api/client";
 import { useDrafts } from "../interview/draftContext";
 import { profileApi } from "./api";
-import type { ProfileDetail, ProfileSummary } from "./types";
 
 type Status = "loading" | "ready" | "error";
 function label(profile: ProfileSummary) {
@@ -15,7 +17,7 @@ function errorText(error: unknown) {
 export default function Preparation({
   active,
   onPreview,
-  onStart,
+  onStart
 }: {
   active: boolean;
   onPreview?: (profile: ProfileSummary) => void;
@@ -29,10 +31,10 @@ export default function Preparation({
   const [selected, setSelected] = useState<string[]>(
     Array.isArray(stored?.selected)
       ? stored.selected.filter((id): id is string => typeof id === "string")
-      : [],
+      : []
   );
   const [materials, setMaterials] = useState(
-    typeof stored?.materials === "string" ? stored.materials : "",
+    typeof stored?.materials === "string" ? stored.materials : ""
   );
   const [fileError, setFileError] = useState("");
   const fileGeneration = useRef(0);
@@ -98,7 +100,7 @@ export default function Preparation({
     () => () => {
       ++fileGeneration.current;
     },
-    [],
+    []
   );
 
   async function attachResume(file: File | undefined) {
@@ -152,7 +154,7 @@ export default function Preparation({
                     setSelected((ids) =>
                       ids.includes(profile.profile_id)
                         ? ids.filter((id) => id !== profile.profile_id)
-                        : [...ids, profile.profile_id],
+                        : [...ids, profile.profile_id]
                     );
                     void loadDetail(profile);
                   }}
@@ -271,7 +273,7 @@ export default function Preparation({
                 selected
                   .map((id) => profiles.find((profile) => profile.profile_id === id)!)
                   .filter(Boolean),
-                materials,
+                materials
               );
             else onPreview?.(first);
           }}

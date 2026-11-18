@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vite-plus/test";
+
 import InterviewPrototype from "../../InterviewPrototype";
 
 const A = {
@@ -8,14 +9,14 @@ const A = {
   profile_version: "1.0.0",
   company: "합성 A",
   title: "직무 A",
-  persona_role: "가상 리드 A",
+  persona_role: "가상 리드 A"
 };
 const B = {
   ...A,
   profile_id: "synthetic-b",
   company: "합성 B",
   title: "직무 B",
-  persona_role: "가상 리드 B",
+  persona_role: "가상 리드 B"
 };
 const disclaimer =
   "페르소나·평가기준·가중치는 JD를 근거로 설계한 연습용 가정이며 실제 회사의 면접관이나 채점표를 재현하지 않습니다.";
@@ -30,7 +31,7 @@ function detail(item = A) {
       seniority: [],
       location: [],
       application_status: null,
-      discrepancies: [],
+      discrepancies: []
     },
     source: {
       origin: "web_listing",
@@ -38,7 +39,7 @@ function detail(item = A) {
       discovery_url: null,
       accessed_on: "2026-11-08",
       research_document: null,
-      notes: [],
+      notes: []
     },
     persona: {
       persona_id: "synthetic-persona",
@@ -50,7 +51,7 @@ function detail(item = A) {
       priority_competency_ids: ["synthetic"],
       reactions: { interest: "관심", doubt: "의심", concern: "우려" },
       clarification_style: "확인",
-      evidence_refs: ["E01"],
+      evidence_refs: ["E01"]
     },
     disclaimer,
     evidence: [
@@ -59,8 +60,8 @@ function detail(item = A) {
         kind: "required",
         source_section: "합성",
         statement: "합성 근거",
-        research_anchor: null,
-      },
+        research_anchor: null
+      }
     ],
     role_goals: [{ statement: "합성 목표", evidence_refs: ["E01"] }],
     competencies: [
@@ -72,8 +73,8 @@ function detail(item = A) {
         rationale: "합성",
         evidence_refs: ["E01"],
         observable_signals: ["하나", "둘"],
-        anchors: { "0": "0", "1": "1", "2": "2", "3": "3", "4": "4" },
-      },
+        anchors: { "0": "0", "1": "1", "2": "2", "3": "3", "4": "4" }
+      }
     ],
     sample_questions: [
       {
@@ -82,10 +83,10 @@ function detail(item = A) {
         prompt: "합성 질문",
         observe: "합성 관찰",
         competency_ids: ["synthetic"],
-        evidence_refs: ["E01"],
-      },
+        evidence_refs: ["E01"]
+      }
     ],
-    design_notes: ["합성 하나", "합성 둘"],
+    design_notes: ["합성 하나", "합성 둘"]
   };
 }
 function deferred() {
@@ -101,9 +102,7 @@ function setup(handler?: (path: string) => Promise<Response>) {
     calls.push(path);
     if (handler) return handler(path);
     return Promise.resolve(
-      Response.json(
-        path === "/api/profiles" ? [A, B] : detail(path.endsWith(B.profile_id) ? B : A),
-      ),
+      Response.json(path === "/api/profiles" ? [A, B] : detail(path.endsWith(B.profile_id) ? B : A))
     );
   });
   const view = render(<InterviewPrototype />);
@@ -193,7 +192,7 @@ test("test_refreshed_list_prunes_only_missing_ids", async () => {
   fireEvent.click(screen.getByRole("button", { name: "목록 새로고침" }));
   expect(preview().disabled).toBe(true);
   expect(
-    (screen.getByRole("checkbox", { name: "합성 A · 직무 A" }) as HTMLInputElement).disabled,
+    (screen.getByRole("checkbox", { name: "합성 A · 직무 A" }) as HTMLInputElement).disabled
   ).toBe(true);
   await act(async () => refresh.resolve(Response.json([A])));
   expect(queue()).toEqual(["합성 A · 직무 A"]);
@@ -237,10 +236,10 @@ test("test_null_facts_and_fictional_disclaimer_are_visible", async () => {
           : {
               ...detail(),
               job: { ...detail().job, company: null, title: null },
-              source: { ...detail().source, origin: "pasted_text", url: null },
-            },
-      ),
-    ),
+              source: { ...detail().source, origin: "pasted_text", url: null }
+            }
+      )
+    )
   );
   await screen.findByRole("checkbox", { name: "회사 미기재 · 직무명 미기재" });
   fireEvent.click(screen.getByRole("button", { name: "회사 미기재 · 직무명 미기재 상세" }));
@@ -251,7 +250,7 @@ test("test_null_facts_and_fictional_disclaimer_are_visible", async () => {
     "출처 URL 미기재",
     "2026-11-08",
     "가상 리드 A",
-    disclaimer,
+    disclaimer
   ])
     expect(region.textContent).toContain(text);
   expect(queue()).toEqual([]);
@@ -264,7 +263,7 @@ test("test_preview_uses_first_selection_without_starting_an_interview", async ()
     if (path === "/api/profiles") {
       lists++;
       return Promise.resolve(
-        lists === 2 ? Response.json({}, { status: 503 }) : Response.json([A, B]),
+        lists === 2 ? Response.json({}, { status: 503 }) : Response.json([A, B])
       );
     }
     return Promise.resolve(Response.json(detail(path.endsWith(B.profile_id) ? B : A)));
@@ -275,26 +274,26 @@ test("test_preview_uses_first_selection_without_starting_an_interview", async ()
   select("합성 A · 직무 A");
   await screen.findByText(`목표 ${A.profile_id}`);
   expect((screen.getByRole("link", { name: "JD 출처" }) as HTMLAnchorElement).href).toBe(
-    "https://example.com/synthetic",
+    "https://example.com/synthetic"
   );
   fireEvent.click(screen.getByRole("button", { name: "목록 새로고침" }));
   await screen.findByRole("alert");
   expect(preview().disabled).toBe(true);
   expect(queue()).toEqual(["합성 B · 직무 B", "합성 A · 직무 A"]);
   expect(
-    (screen.getByRole("checkbox", { name: "합성 A · 직무 A" }) as HTMLInputElement).disabled,
+    (screen.getByRole("checkbox", { name: "합성 A · 직무 A" }) as HTMLInputElement).disabled
   ).toBe(true);
   fireEvent.click(screen.getByRole("button", { name: "목록 다시 시도" }));
   await waitFor(() => expect(preview().disabled).toBe(false));
   expect(screen.getByText("JD만 반영한 PoC · 질문·페르소나·시계는 합성 예시")).toBeTruthy();
   fireEvent.click(preview());
   expect(
-    within(screen.getByRole("region", { name: "면접관" })).getByText("합성 B · 직무 B"),
+    within(screen.getByRole("region", { name: "면접관" })).getByText("합성 B · 직무 B")
   ).toBeTruthy();
   expect(screen.getByText("합성 페르소나")).toBeTruthy();
   expect(screen.getByText("정적 표시 예시 · 실제 시계 미연결")).toBeTruthy();
   expect(
-    calls.some((path) => path.startsWith("/api/interviews") || path === "/api/experiments/chat"),
+    calls.some((path) => path.startsWith("/api/interviews") || path === "/api/experiments/chat")
   ).toBe(false);
 });
 
@@ -334,9 +333,9 @@ test("test_refresh_reloads_detail_for_changed_profile_version", async () => {
     next.resolve(
       Response.json({
         ...detail(updated),
-        persona: { ...detail().persona, objective: "새 버전 목표" },
-      }),
-    ),
+        persona: { ...detail().persona, objective: "새 버전 목표" }
+      })
+    )
   );
   expect(screen.getByText("새 버전 목표")).toBeTruthy();
   expect(queue()).toEqual(["합성 A · 직무 A"]);
@@ -346,7 +345,7 @@ test("resume file attachment preserves the complete original text", async () => 
   setup();
   const original = "  합성 지원자\n\nAPI 통합 경험\n공백도 보존합니다.  ";
   const file = Object.assign(new File([original], "resume.txt", { type: "text/plain" }), {
-    text: async () => original,
+    text: async () => original
   });
   fireEvent.change(screen.getByLabelText("이력서 원문 파일 첨부"), { target: { files: [file] } });
   await waitFor(() => expect(materials().value).toBe(original));

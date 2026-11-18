@@ -40,6 +40,7 @@ PY
 `httpx.Client(base_url=..., timeout=10, trust_env=False)`로 순차 조회했다.
 프록시 환경변수는 사용하지 않았고 모델 생성이나 설정 변경은 수행하지 않았다.
 
+<!--prettier-ignore-->
 | 경로 | 실제 결과 |
 | --- | --- |
 | `/api/version` | `httpx.ConnectTimeout: timed out` |
@@ -67,6 +68,7 @@ Windows의 현재 TCP 수신 주소와 `Invoke-RestMethod http://192.168.0.105:1
 
 2026-11-08 **05:13:54 KST** (`2026-11-07T20:13:54.600026+00:00`), 작업 디렉토리 `/Users/mia/Github/FDE/apps/server`에서 기존 uv 환경의 Python `3.12.15`와 httpx `0.28.1`로 실행했다. sandbox 밖에서 대상에 직접 연결했으며 프록시를 사용하지 않았다.
 
+<!--prettier-ignore-->
 | 요청 | 상태 | 확인한 응답 |
 | --- | --- | --- |
 | `GET http://192.168.0.105:11434/api/version` | 200 | `{"version":"0.34.3"}` |

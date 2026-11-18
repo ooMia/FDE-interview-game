@@ -1,6 +1,6 @@
 import { sourceProfile as defaultProfile } from "./data.js";
-import { validateBaseline, validateSessionMetadata } from "./practice-state.js";
 import { validatePracticeConfig } from "./practice-config.js";
+import { validateBaseline, validateSessionMetadata } from "./practice-state.js";
 export function validatePracticeRecord(raw) {
   const v = JSON.parse(raw);
   if (!v || v.schema !== 1) throw Error("기록 형식을 확인해 주세요.");
@@ -64,7 +64,7 @@ export function validatePracticeRecord(raw) {
           text(c.title, 4000) &&
           text(c.area, 1000) &&
           text(c.criterion, 4000) &&
-          ["candidate", "confirmed", "resolved"].includes(c.status),
+          ["candidate", "confirmed", "resolved"].includes(c.status)
       )
     )
       throw Error("발견 후보의 근거를 읽을 수 없습니다.");
@@ -76,7 +76,7 @@ export function validatePracticeRecord(raw) {
           text(g.evidence, 12000) &&
           text(g.area, 1000) &&
           text(g.criterion, 4000) &&
-          text(g.verification, 1000),
+          text(g.verification, 1000)
       )
     )
       throw Error("준비 과제의 근거를 읽을 수 없습니다.");
@@ -88,6 +88,6 @@ export function validatePracticeRecord(raw) {
   return {
     ...v,
     resumeText: typeof v.resumeText === "string" ? v.resumeText : "",
-    draft: typeof v.draft === "string" ? v.draft : "",
+    draft: typeof v.draft === "string" ? v.draft : ""
   };
 }

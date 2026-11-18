@@ -9,9 +9,7 @@
       "discovery_url": null,
       "accessed_on": "2026-01-01",
       "research_document": null,
-      "notes": [
-        "실제 공고가 아닌 실험용 합성 JD"
-      ],
+      "notes": ["실제 공고가 아닌 실험용 합성 JD"],
       "origin": "pasted_text",
       "url": null
     },
@@ -38,9 +36,7 @@
     "role_goals": [
       {
         "statement": "고객의 제약을 기술 선택과 검증으로 연결한다",
-        "evidence_refs": [
-          "E01"
-        ]
+        "evidence_refs": ["E01"]
       }
     ],
     "competencies": [
@@ -50,9 +46,7 @@
         "priority": "essential",
         "weight": 100,
         "rationale": "Derived from the stated responsibility",
-        "evidence_refs": [
-          "E01"
-        ],
+        "evidence_refs": ["E01"],
         "observable_signals": [
           "성공 기준과 우선순위를 명시한다",
           "둘 이상의 대안과 선택 이유를 설명한다",
@@ -72,25 +66,16 @@
       "fictional": true,
       "role": "Practice interviewer",
       "objective": "기술 선택의 근거와 검증 범위를 확인하며 미언급을 역량 부재로 단정하지 않는다",
-      "tone": [
-        "neutral"
-      ],
-      "questioning_style": [
-        "Ask for examples",
-        "Ask for verification"
-      ],
-      "priority_competency_ids": [
-        "integration"
-      ],
+      "tone": ["neutral"],
+      "questioning_style": ["Ask for examples", "Ask for verification"],
+      "priority_competency_ids": ["integration"],
       "reactions": {
         "interest": "When details are clear",
         "doubt": "When assumptions are hidden",
         "concern": "When testing is absent"
       },
       "clarification_style": "Ask what was observed",
-      "evidence_refs": [
-        "E01"
-      ]
+      "evidence_refs": ["E01"]
     },
     "sample_questions": [
       {
@@ -98,18 +83,11 @@
         "type": "regular",
         "prompt": "연동 대안과 검증을 설명해 주세요.",
         "observe": "성공 기준·대안·검증 범위",
-        "competency_ids": [
-          "integration"
-        ],
-        "evidence_refs": [
-          "E01"
-        ]
+        "competency_ids": ["integration"],
+        "evidence_refs": ["E01"]
       }
     ],
-    "design_notes": [
-      "실제 기업·지원자가 아닌 합성 실험용 자료",
-      "점수·채용 결과를 생성하지 않는다"
-    ]
+    "design_notes": ["실제 기업·지원자가 아닌 합성 실험용 자료", "점수·채용 결과를 생성하지 않는다"]
   },
   "opening_question": "주문 알림 연동 PoC에서 고객과 합의한 성공 기준, 비교한 대안, 선택 근거와 검증 결과를 설명해 주세요.",
   "job_description_text": "합성 FDE 실험용 직무 기술서\n고객과 성공 기준을 합의하고 API 연동 대안을 비교하며 검증 결과와 실패 복구 방식을 설명한다.\n이 역할은 주문 알림 PoC의 비용·지연·유실 방지 제약을 다룬다. 실제 기업 공고가 아닌 테스트 입력이다.\n",

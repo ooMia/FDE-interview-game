@@ -1,5 +1,5 @@
-import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
 
 const args = process.argv.slice(2);
 if (args.length !== 2 || args[0] !== "--origin") {
@@ -30,7 +30,7 @@ const http = createServer((request, response) => {
   response.writeHead(200, {
     "Content-Type": "text/html; charset=utf-8",
     "Cache-Control": "no-store",
-    "X-Content-Type-Options": "nosniff",
+    "X-Content-Type-Options": "nosniff"
   });
   response.end(request.method === "GET" ? html : undefined);
 });

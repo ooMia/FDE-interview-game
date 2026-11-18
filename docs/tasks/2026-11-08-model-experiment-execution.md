@@ -33,6 +33,7 @@
 
 ## 1단계 검증 결과 (당시)
 
+<!--prettier-ignore-->
 | 디렉토리 | 명령 또는 시나리오 | 결과 |
 | --- | --- | --- |
 | apps/server | uv run --locked --no-sync pytest -q | 114 passed |
@@ -67,6 +68,7 @@
 
 ### 2단계 최종 검증
 
+<!--prettier-ignore-->
 | 디렉토리 | 명령·시나리오 | 결과 |
 | --- | --- | --- |
 | apps/server | uv run --locked --no-sync pytest -q | 193 passed |
@@ -90,6 +92,7 @@
 
 ### 자동 회귀 검사
 
+<!--prettier-ignore-->
 | 요구사항 | 현재 증거 |
 | --- | --- |
 | 미구현 프로필·면접 7개만 501, 기본 입력 422 유지 | test_api_routes.py의 CASES 7개와 입력 검증 테스트 |
@@ -102,6 +105,7 @@
 | 전체 deadline·취소·성공/실패 후 클라이언트 정리 | test_deadline_and_client_cleanup 및 모델 gateway의 정리 테스트 |
 | 생성 timeout 필수·유한 양수·환경변수 우선 | test_settings.py, conftest.py의 example_server_environment |
 
+<!--prettier-ignore-->
 | 디렉토리 | 실행 명령 | 결과 |
 | --- | --- | --- |
 | apps/server | uv run --locked pytest -q | 193 passed |
@@ -133,6 +137,7 @@
 
 세 요청 모두 HTTP 200, request_id 보존, value={"reply":"hello"}, done=true, done_reason=stop을 확인했다. JSON Schema 검증은 실제 앱의 응답 변환 경로에서 수행되었다.
 
+<!--prettier-ignore-->
 | think | expose_thinking | 경과 시간(초) | 최상위 사고 문자 수 | raw_response의 thinking 키 |
 | --- | --- | --- | --- | --- |
 | false | false | 147.105 | 0 | 없음 |
@@ -148,6 +153,7 @@
 
 실제 서버 설정은 수정하지 않고 300초 환경변수 override가 없는 새 프로세스에서 확인했다. 세 요청 모두 HTTP 200, value={"reply":"hello"}, done=true, done_reason=stop, 각 request_id 보존을 검증했다.
 
+<!--prettier-ignore-->
 | think | expose_thinking | 경과 시간(초) | 최상위 사고 문자 수 | raw_response의 thinking 키 |
 | --- | --- | --- | --- | --- |
 | false | false | 11.975 | 0 | 없음 |

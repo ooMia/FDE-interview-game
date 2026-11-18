@@ -6,13 +6,9 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = ["pydantic>=2.12,<3"]
 
-[dependency-groups]
-dev = ["pytest>=8,<10"]
-
 [build-system]
 requires = ["uv_build>=0.13.1,<0.14"]
 build-backend = "uv_build"
 
-[tool.pytest.ini_options]
+[tool.pytest]
 testpaths = ["tests"]
-addopts = "-ra"

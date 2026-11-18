@@ -323,7 +323,10 @@ def _check_source_schema(
             and limits["followup_count"] >= limits["max_followups"]
         )
         expected_schema = wire_model(
-            catalog, decision=decision, terminal=terminal, bounded=True,
+            catalog,
+            decision=decision,
+            terminal=terminal,
+            bounded=True,
             replace_question="retry_feedback" in task,
         ).model_json_schema()
         if decision:

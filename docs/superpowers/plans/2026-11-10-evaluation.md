@@ -25,6 +25,7 @@
 
 Files: src/server/evaluation/{models,metrics,contract}.py; tests/evaluation/test_metrics.py.
 Interfaces: Metric(value,numerator,denominator,eligible_count,missing_count); typed Dataset.
+
 - [x] 손으로 계산한 confusion matrix·빈 분모·set diff·불법 span·엄격 타입·hash 변조 테스트 작성.
 - [x] 실패 확인 후 metric registry와 순수 함수를 구현한다.
 - [x] pytest tests/evaluation/test_metrics.py 및 전체 pytest 실행.
@@ -33,14 +34,16 @@ Interfaces: Metric(value,numerator,denominator,eligible_count,missing_count); ty
 
 Files: src/server/evaluation/{engine,gates}.py; tests/evaluation/test_engine.py.
 Interfaces: evaluate(dataset)->Report; 각 trial을 재계산, Gate 상태와 assertion ID 반환.
+
 - [x] G0–G3의 FAIL/INCONCLUSIVE/PASS, KB 10종, CF 6종, 정확히 3회 반복과 누락 테스트를 작성.
 - [x] 실패 확인 후 계산·Gate를 구현한다. G3는 사전등록 bootstrap 방식만 지원.
 - [x] pytest tests/evaluation 및 전체 pytest 실행.
 
 ## Task 3: 실행·루프 통합·증거
 
-Files: src/server/evaluation/{adapter,__main__}.py; tests/evaluation/test_cli_adapter.py; docs/evaluation.md; docs/tasks/2026-11-10-evaluation.md; README.md.
+Files: src/server/evaluation/{adapter,**main**}.py; tests/evaluation/test_cli_adapter.py; docs/evaluation.md; docs/tasks/2026-11-10-evaluation.md; README.md.
 Interfaces: normalize_loop(engine)->loop observations; python -m server.evaluation contract|evaluate INPUT|self-test.
+
 - [x] 실제 loop 객체/CLI 재실행·종료코드·중복 key·gold 미확정 테스트 작성 후 실패 확인.
 - [x] 어댑터·canonical JSON·hash 기반 실행 기록과 예제를 구현.
 - [x] 전체 265개 baseline+새 테스트, 새 파일 Ruff/Pyright, diff 검사 실행.

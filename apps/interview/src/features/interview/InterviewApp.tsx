@@ -1,33 +1,34 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ApiRequestError } from "../../api/client";
-import Experiment from "../experiment/Experiment";
-import { api as modelApi } from "../experiment/api";
-import Preparation from "../preparation/Preparation";
+
 import type { ProfileSummary } from "../preparation/types";
-import DraftBoundary from "./DraftBoundary";
-import SupervisorFeedback from "./SupervisorFeedback";
-import { useDrafts } from "./draftContext";
-import { interviewApi } from "./api";
+import type { RuntimeDraft, View } from "./runtimeDraft";
 import type { Answer, Create, Reflection, Result, Snapshot, Summary } from "./types";
+import type { PracticeFocus, SupervisorStyle, ContextPolicy } from "./types";
+
+import { ApiRequestError } from "../../api/client";
+import { interviewInstructions, practiceFocuses } from "../../practice/practice-settings.js";
+import PracticeArchive from "../archive/PracticeArchive";
+import { api as modelApi } from "../experiment/api";
+import Experiment from "../experiment/Experiment";
+import WorkspaceLog from "../log/WorkspaceLog";
 import "../../App.css";
 import "./InterviewApp.css";
 import "./PracticeTheme.css";
-
+import Preparation from "../preparation/Preparation";
+import { interviewApi } from "./api";
+import DraftBoundary from "./DraftBoundary";
+import { useDrafts } from "./draftContext";
 import { supervisorStyles } from "./practiceOptions";
-import { savedRuntime } from "./runtimeDraft";
-import type { RuntimeDraft, View } from "./runtimeDraft";
-import { InterviewClock, SessionBaseline } from "./SessionBaseline";
 import { PracticeComparison, ConversationTimeline } from "./PracticeReview";
-import { interviewInstructions, practiceFocuses } from "../../practice/practice-settings.js";
-import type { PracticeFocus, SupervisorStyle, ContextPolicy } from "./types";
-import PracticeArchive from "../archive/PracticeArchive";
-import WorkspaceLog from "../log/WorkspaceLog";
+import { savedRuntime } from "./runtimeDraft";
+import { InterviewClock, SessionBaseline } from "./SessionBaseline";
+import SupervisorFeedback from "./SupervisorFeedback";
 const views: Record<View, string> = {
   prepare: "준비",
   interview: "면접",
   result: "결과",
   log: "기록",
-  experiment: "실험",
+  experiment: "실험"
 };
 
 function errorText(error: unknown) {
@@ -62,7 +63,7 @@ function InterviewRuntime() {
   const [materials, setMaterials] = useState(initial?.materials ?? "");
   const [resumeMetadata, setResumeMetadata] = useState({
     resumeHash: initial?.resumeHash,
-    resumeName: initial?.resumeName,
+    resumeName: initial?.resumeName
   });
   const [setup, setSetup] = useState(initial?.setup ?? false);
   const [model, setModel] = useState(initial?.model ?? "");
@@ -74,10 +75,10 @@ function InterviewRuntime() {
   const [followups, setFollowups] = useState(initial?.followups ?? 2);
   const [focus, setFocus] = useState<PracticeFocus>(initial?.focus ?? "balanced");
   const [supervisorStyle, setSupervisorStyle] = useState<SupervisorStyle>(
-    initial?.supervisorStyle ?? "balanced",
+    initial?.supervisorStyle ?? "balanced"
   );
   const [contextPolicy, setContextPolicy] = useState<ContextPolicy>(
-    initial?.contextPolicy ?? "source_refs_v1",
+    initial?.contextPolicy ?? "source_refs_v1"
   );
   const [style, setStyle] = useState(initial?.style ?? "");
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
@@ -89,7 +90,7 @@ function InterviewRuntime() {
   const [stopping, setStopping] = useState(false);
   const [waitingSeconds, setWaitingSeconds] = useState(0);
   const [pendingResume, setPendingResume] = useState<{ id: string; requestId: string } | null>(
-    initial?.pendingResume ?? null,
+    initial?.pendingResume ?? null
   );
   const [pendingCreate, setPendingCreate] = useState<Create | null>(initial?.pendingCreate ?? null);
   const pendingAnswer = useRef<Answer | null>(initial?.pendingAnswer ?? null);
@@ -104,10 +105,10 @@ function InterviewRuntime() {
   const [known, setKnown] = useState(initial?.known ?? "");
   const [useful, setUseful] = useState(initial?.useful ?? "");
   const [reflectionItems, setReflectionItems] = useState<Reflection[]>(
-    initial?.reflectionItems ?? [],
+    initial?.reflectionItems ?? []
   );
   const [pendingReflection, setPendingReflection] = useState<Reflection[] | null>(
-    initial?.pendingReflection ?? null,
+    initial?.pendingReflection ?? null
   );
   const [history, setHistory] = useState<Summary[]>([]);
   const [historyError, setHistoryError] = useState("");
@@ -148,7 +149,7 @@ function InterviewRuntime() {
         useful,
         reflectionItems,
         pendingReflection,
-        historyMode,
+        historyMode
       } satisfies RuntimeDraft,
       !!draft ||
         !!reflectionText ||
@@ -157,7 +158,7 @@ function InterviewRuntime() {
         answerPending ||
         !!pendingReflection ||
         !!pendingResume ||
-        setup,
+        setup
     );
   }, [
     save,
@@ -189,7 +190,7 @@ function InterviewRuntime() {
     useful,
     reflectionItems,
     pendingReflection,
-    historyMode,
+    historyMode
   ]);
 
   useEffect(() => {
@@ -223,7 +224,7 @@ function InterviewRuntime() {
       .then((data) => {
         if (lifetime.signal.aborted) return;
         const names = [
-          ...new Set((data.models ?? []).map((m) => m.model || m.name || "").filter(Boolean)),
+          ...new Set((data.models ?? []).map((m) => m.model || m.name || "").filter(Boolean))
         ];
         setModels(names);
         if (!names.length)
@@ -232,7 +233,7 @@ function InterviewRuntime() {
       .catch(() => {
         if (!lifetime.signal.aborted)
           setModelError(
-            "모델 목록을 불러오지 못했습니다. 연결을 확인하거나 모델 이름을 직접 입력해 주세요.",
+            "모델 목록을 불러오지 못했습니다. 연결을 확인하거나 모델 이름을 직접 입력해 주세요."
           );
       });
     return () => {
@@ -351,7 +352,7 @@ function InterviewRuntime() {
         setReflectionAnswer((current) =>
           value.submitted_answers.some((a) => a.submission_id === current)
             ? current
-            : (value.submitted_answers[0]?.submission_id ?? ""),
+            : (value.submitted_answers[0]?.submission_id ?? "")
         );
         if (value.reflection_submitted) setPendingReflection(null);
         setView((current) => (current === "interview" ? "result" : current));
@@ -444,8 +445,8 @@ function InterviewRuntime() {
         model,
         system_prompt: [interviewInstructions(focus), style].filter(Boolean).join("\n"),
         options: { num_ctx: numCtx, num_predict: 1024 },
-        think: false,
-      },
+        think: false
+      }
     };
     setPendingCreate(body);
     setBusy(true);
@@ -491,7 +492,7 @@ function InterviewRuntime() {
       submission_id: crypto.randomUUID(),
       question_id: snapshot.current_question.question_id,
       text: draft,
-      input_mode: inputMode,
+      input_mode: inputMode
     };
     pendingAnswer.current = body;
     setAnswerPending(true);
@@ -591,7 +592,7 @@ function InterviewRuntime() {
       text: reflectionText,
       submission_id: reflectionAnswer,
       was_known: known === "yes",
-      useful: useful === "yes",
+      useful: useful === "yes"
     };
   }
   function addReflection() {
@@ -752,7 +753,7 @@ function InterviewRuntime() {
     try {
       const data = await interviewApi.export(snapshot.interview_id);
       const url = URL.createObjectURL(
-        new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
+        new Blob([JSON.stringify(data, null, 2)], { type: "application/json" })
       );
       const link = document.createElement("a");
       link.href = url;
@@ -1289,7 +1290,7 @@ function InterviewRuntime() {
                             disabled={busy || !!pendingReflection}
                             onClick={() =>
                               setReflectionItems((items) =>
-                                items.filter((_, target) => target !== i),
+                                items.filter((_, target) => target !== i)
                               )
                             }
                           >

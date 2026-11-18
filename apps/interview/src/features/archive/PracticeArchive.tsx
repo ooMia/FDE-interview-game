@@ -1,22 +1,24 @@
-import ActivityLog from "../log/ActivityLog";
-import { legacyLog } from "../log/logEntries";
 import { useState } from "react";
-import { useDrafts } from "../interview/draftContext";
+
+import type { PracticeRecord, Session } from "./types";
+
 import { createSession } from "../../practice/engine.js";
 import { exportableState } from "../../practice/transfer-record.js";
+import { useDrafts } from "../interview/draftContext";
+import ActivityLog from "../log/ActivityLog";
+import { legacyLog } from "../log/logEntries";
+import ArchiveEvaluation from "./ArchiveEvaluation";
 import { downloadJSON } from "./draftTransfer";
+import ManualPractice from "./ManualPractice";
+import PracticeChecks from "./PracticeChecks";
 import {
   importedPracticeRecord,
   newManualRecord,
   matchingResume,
   practiceDraft,
   readPracticeRecord,
-  writePracticeRecord,
+  writePracticeRecord
 } from "./practiceRecord";
-import ArchiveEvaluation from "./ArchiveEvaluation";
-import ManualPractice from "./ManualPractice";
-import PracticeChecks from "./PracticeChecks";
-import type { PracticeRecord, Session } from "./types";
 
 function title(session: Session) {
   return `${session.backendId ?? "수동 면접"} · ${new Date(session.startedAt).toLocaleString()}`;
@@ -37,8 +39,8 @@ export default function PracticeArchive() {
   const orderedIds = [
     ...new Set([
       ...(current ? (record?.gapOrder ?? []) : (session?.gapOrder ?? [])),
-      ...gaps.map((g) => g.id),
-    ]),
+      ...gaps.map((g) => g.id)
+    ])
   ].filter((id) => gaps.some((g) => g.id === id));
   function update(next: PracticeRecord) {
     try {
@@ -58,8 +60,8 @@ export default function PracticeArchive() {
         practiceDraft(
           record,
           session ?? null,
-          current && record.resumeVerified ? record.resumeText : linked,
-        ),
+          current && record.resumeVerified ? record.resumeText : linked
+        )
       );
       setError("");
     } catch (e) {
@@ -173,8 +175,8 @@ export default function PracticeArchive() {
                         ...record,
                         gapOrder: [
                           e.target.value,
-                          ...orderedIds.filter((id) => id !== e.target.value),
-                        ],
+                          ...orderedIds.filter((id) => id !== e.target.value)
+                        ]
                       })
                     }
                   >
@@ -227,11 +229,11 @@ export default function PracticeArchive() {
                       ? {
                           ...record.practice,
                           contextPolicy: "source_refs_v1",
-                          durationSeconds: 900,
+                          durationSeconds: 900
                         }
-                      : undefined,
+                      : undefined
                   },
-                  draft: "",
+                  draft: ""
                 })
               }
             >
@@ -256,7 +258,7 @@ export default function PracticeArchive() {
                       setError("");
                     } catch (reason) {
                       setError(
-                        reason instanceof Error ? reason.message : "파일을 읽지 못했습니다.",
+                        reason instanceof Error ? reason.message : "파일을 읽지 못했습니다."
                       );
                     }
                   }}
@@ -294,8 +296,8 @@ export default function PracticeArchive() {
                       ...record.session,
                       frozenBaseline: record.session.frozenBaseline ?? record.baseline,
                       unsubmittedDraft: record.draft,
-                      gapOrder: [...record.gapOrder],
-                    },
+                      gapOrder: [...record.gapOrder]
+                    }
                   ];
                   next.manualEvents = [...record.manualEvents];
                 }

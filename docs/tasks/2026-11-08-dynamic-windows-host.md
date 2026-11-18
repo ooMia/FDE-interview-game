@@ -22,6 +22,7 @@
 2026-11-08 05:18:11 KST (`2026-11-07T20:18:11.929443+00:00`), `apps/server`에서 `uv run --locked --no-sync python`으로 검증했다.
 기존 Python 3.12.15/httpx 환경을 사용했으며 sandbox 밖에서 `trust_env=False`, HTTP timeout 10초로 실제 요청했다.
 
+<!--prettier-ignore-->
 | 요청 | 결과 |
 | --- | --- |
 | 동적 URL + `/api/version` | HTTP 200, version `0.34.3` |

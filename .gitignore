@@ -5,7 +5,6 @@
 !.env.example
 
 .trail/
-graft/
 .ruff_cache/
 
 # Graft metadata is local, including nested application directories.
@@ -34,3 +33,6 @@ __pycache__/
 /apps/practice/var/
 /apps/web/node_modules/
 /apps/web/dist/
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/

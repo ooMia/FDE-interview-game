@@ -42,6 +42,7 @@ enum으로 제한한다. 답변별 의견, 구체성·판단 근거·검증 방�
 
 ## 검증 결과
 
+<!--prettier-ignore-->
 | 디렉토리 | 명령 또는 시나리오 | 결과 |
 | --- | --- | --- |
 | apps/server | 신규 `test_supervisor_feedback.py` | 9 passed |

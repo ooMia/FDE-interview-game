@@ -1,8 +1,11 @@
-import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { DraftContext } from "./draftContext";
-import { decodeDraft, downloadJSON, DRAFT_KEY } from "../archive/draftTransfer";
+
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+
 import type { DraftParts } from "../archive/draftTransfer";
+
+import { decodeDraft, downloadJSON, DRAFT_KEY } from "../archive/draftTransfer";
+import { DraftContext } from "./draftContext";
 
 function read() {
   let raw: string | null = null;
@@ -13,7 +16,7 @@ function read() {
     return {
       raw,
       parts: null,
-      error: "보관한 초안을 읽지 못했습니다. 원본을 내보내거나 확인한 파일을 열어 주세요.",
+      error: "보관한 초안을 읽지 못했습니다. 원본을 내보내거나 확인한 파일을 열어 주세요."
     };
   }
 }
@@ -44,7 +47,7 @@ export default function DraftBoundary({ children }: { children: ReactNode }) {
       dirty.current[part] = hasInput;
       if (enabled && !choosing) persist();
     },
-    [enabled, choosing, persist],
+    [enabled, choosing, persist]
   );
   function discard() {
     try {

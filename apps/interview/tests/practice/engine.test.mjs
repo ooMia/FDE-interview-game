@@ -1,5 +1,6 @@
-import test from "node:test";
 import assert from "node:assert/strict";
+import test from "node:test";
+
 import {
   INITIAL_QUESTIONS,
   createSession,
@@ -9,7 +10,7 @@ import {
   advanceQuestion,
   finishSession,
   confirmGap,
-  resolveCandidate,
+  resolveCandidate
 } from "../../src/practice/engine.js";
 
 const start = 1_800_000_000_000;
@@ -31,7 +32,7 @@ test("blank, oversized and duplicate answers are refused", () => {
   const answered = recordAnswer(session, "실제 답변", start + 1000);
   assert.throws(
     () => recordAnswer(answered, "중복 답변", start + 2000),
-    hasCode("ALREADY_ANSWERED"),
+    hasCode("ALREADY_ANSWERED")
   );
   assert.throws(() => advanceQuestion(session, { now: start + 1000 }), hasCode("ANSWER_REQUIRED"));
 });
@@ -54,7 +55,7 @@ test("followup quotes the answer and proposes a concrete unverified continuation
   const session = recordAnswer(
     createSession(start),
     "사용자 인터뷰를 통해 성공 기준을 정했습니다.",
-    start + 1000,
+    start + 1000
   );
   const proposal = proposeFollowup(session);
   assert.match(proposal.text, /사용자 인터뷰를 통해 성공 기준을 정했습니다/);
@@ -79,7 +80,7 @@ test("3 initial questions allow at most 2 followups each and complete after 9 an
     assert.equal(proposeFollowup(session), null);
     assert.throws(
       () => advanceQuestion(session, { followup: true, now }),
-      hasCode("FOLLOWUP_LIMIT"),
+      hasCode("FOLLOWUP_LIMIT")
     );
     session = advanceQuestion(session, { now: (now += 1000) });
   }
@@ -95,7 +96,7 @@ test("custom ChatGPT question retains provenance and escaped strings as literal 
   const next = advanceQuestion(session, {
     followup: true,
     customText: " 이 수치가 <5%일 때 선택은? ",
-    now: start + 2000,
+    now: start + 2000
   });
   assert.equal(next.currentQuestion.text, "이 수치가 <5%일 때 선택은?");
   assert.equal(next.currentQuestion.source, "user-supplied-chatgpt-question");
@@ -109,12 +110,12 @@ test("15-minute absolute deadline survives serialization and rejects work at exa
   assert.equal(remainingSeconds(session, start - 1000), 900);
   assert.throws(
     () => recordAnswer(session, "늦은 답변", start + 900000),
-    hasCode("SESSION_EXPIRED"),
+    hasCode("SESSION_EXPIRED")
   );
   const answered = recordAnswer(session, "시간 내 답변", start + 1000);
   assert.throws(
     () => advanceQuestion(answered, { now: start + 900000 }),
-    hasCode("SESSION_EXPIRED"),
+    hasCode("SESSION_EXPIRED")
   );
   const finished = finishSession(answered, start + 999999);
   assert.equal(finished.finishReason, "timeout");
@@ -126,18 +127,18 @@ test("only explicit user reflection promotes a candidate to a preparation gap", 
   const answered = recordAnswer(
     createSession(start),
     "개선했다고 생각하지만 비교 자료는 없습니다.",
-    start + 1000,
+    start + 1000
   );
   const candidate = answered.candidates[0];
   assert.throws(
     () => confirmGap(answered, candidate.id, " ", start + 2000),
-    hasCode("REFLECTION_REQUIRED"),
+    hasCode("REFLECTION_REQUIRED")
   );
   const confirmed = confirmGap(
     answered,
     candidate.id,
     "개선 전후를 같은 조건으로 비교하는 연습이 필요함",
-    start + 2000,
+    start + 2000
   );
   assert.equal(answered.gaps.length, 0);
   assert.equal(confirmed.gaps.length, 1);
@@ -147,7 +148,7 @@ test("only explicit user reflection promotes a candidate to a preparation gap", 
   assert.equal(confirmed.events.at(-1).criterion, candidate.criterion);
   assert.throws(
     () => confirmGap(confirmed, candidate.id, "다시", start + 3000),
-    hasCode("CANDIDATE_REVIEWED"),
+    hasCode("CANDIDATE_REVIEWED")
   );
 });
 
@@ -155,7 +156,7 @@ test("resolved candidate does not become a gap and keeps evidence in chronology"
   const answered = recordAnswer(
     createSession(start),
     "실패 사례 세 개를 확인했습니다.",
-    start + 1000,
+    start + 1000
   );
   const resolved = resolveCandidate(answered, answered.candidates[0].id, start + 2000);
   assert.equal(resolved.gaps.length, 0);
@@ -170,19 +171,19 @@ test("events stay chronological, finishing is idempotent, and finished answers a
     answered,
     answered.candidates[0].id,
     "내가 새롭게 인지한 빈틈",
-    start + 500,
+    start + 500
   );
   const finished = finishSession(discovered, start + 2000);
   const times = finished.events.map((item) => item.at);
   assert.deepEqual(
     times,
-    [...times].sort((a, b) => a - b),
+    [...times].sort((a, b) => a - b)
   );
   assert.equal(finishSession(finished, start + 3000), finished);
   assert.equal(remainingSeconds(finished, start + 999999), 898);
   assert.throws(
     () => recordAnswer(finished, "종료 후 답변", start + 3000),
-    hasCode("SESSION_FINISHED"),
+    hasCode("SESSION_FINISHED")
   );
 });
 
@@ -191,10 +192,10 @@ test("every finish reason gives the candidate a Korean timeline message", () => 
   assert.equal(finishSession(session, start + 1000).events.at(-1).text, "면접을 종료했습니다.");
   assert.equal(
     finishSession(session, start + 1000, "completed").events.at(-1).text,
-    "3개의 초기 질문을 완료했습니다.",
+    "3개의 초기 질문을 완료했습니다."
   );
   assert.equal(
     finishSession(session, start + 900000).events.at(-1).text,
-    "15분의 상한에 도달해 면접을 종료했습니다.",
+    "15분의 상한에 도달해 면접을 종료했습니다."
   );
 });

@@ -1,16 +1,17 @@
-import test from "node:test";
 import assert from "node:assert/strict";
+import test from "node:test";
+
+import { sourceProfile } from "../../src/practice/data.js";
 import {
   beginNewBaseline,
   validateBaseline,
-  profileForState,
+  profileForState
 } from "../../src/practice/practice-state.js";
-import { sourceProfile } from "../../src/practice/data.js";
 const baseline = () => ({
   locked: true,
   jdId: sourceProfile.jdId,
   resumeHash: sourceProfile.resumeHash,
-  areas: ["a", "", ""],
+  areas: ["a", "", ""]
 });
 test("legacy baseline keeps approved resume while a new selected profile is validated independently", () => {
   assert.equal(validateBaseline(baseline(), sourceProfile).jdId, sourceProfile.jdId);
@@ -20,7 +21,7 @@ test("legacy baseline keeps approved resume while a new selected profile is vali
     company: "다른 회사",
     role: "FDE",
     jdUrl: "https://example.com/jd",
-    jdRequirements: ["요구"],
+    jdRequirements: ["요구"]
   };
   b.jdId = "other";
   assert.equal(profileForState({ baseline: b }, sourceProfile).company, "다른 회사");
@@ -37,7 +38,7 @@ test("new baseline preserves previous metadata, answers and draft without copyin
     archives: [],
     draft: "미제출",
     gapOrder: ["x"],
-    checks: { comparison: true },
+    checks: { comparison: true }
   };
   beginNewBaseline(s);
   assert.equal(s.archives[0].frozenBaseline.jdId, sourceProfile.jdId);
@@ -51,7 +52,7 @@ test("uncertain or active sessions cannot be replaced by new baselines", () => {
   for (const v of [
     { session: { status: "active" }, backend: {} },
     { backend: { pendingCreate: {} } },
-    { backend: { pendingAnswer: {} } },
+    { backend: { pendingAnswer: {} } }
   ])
     assert.throws(() => beginNewBaseline(v));
 });
@@ -63,11 +64,11 @@ test("import rejects unbounded session settings and broken persona metadata befo
       maxFollowups: 0,
       supervisorStyle: "coach",
       durationSeconds: 900,
-      contextPolicy: "source_refs_v1",
+      contextPolicy: "source_refs_v1"
     },
     questionIndex: 0,
     answers: [],
-    followups: [0, 0, 0],
+    followups: [0, 0, 0]
   };
   validateSessionMetadata(valid, sourceProfile);
   for (const edit of [
@@ -77,7 +78,7 @@ test("import rejects unbounded session settings and broken persona metadata befo
     (s) => (s.settings.contextPolicy = "unknown"),
     (s) => (s.questionIndex = 2),
     (s) =>
-      (s.profile = { ...sourceProfile, persona: { role: "x", objective: "x", tone: "broken" } }),
+      (s.profile = { ...sourceProfile, persona: { role: "x", objective: "x", tone: "broken" } })
   ]) {
     const s = structuredClone(valid);
     edit(s);

@@ -4,6 +4,7 @@ import json
 from copy import deepcopy
 from datetime import date, datetime
 from pathlib import Path
+from typing import Any, Callable
 
 import fde_profile
 import pytest
@@ -12,19 +13,21 @@ from pydantic import ValidationError
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = sorted((ROOT / "profiles").glob("*.json"))
 
+pytestmark = pytest.mark.unit
 
-def model():
+
+def model() -> type[fde_profile.JobProfile]:
     result = getattr(fde_profile, "JobProfile", None)
     assert result is not None, "Python JobProfile schema has not been implemented"
     return result
 
 
 @pytest.fixture
-def payload():
+def payload() -> dict:
     return json.loads((ROOT / "profiles/wanted-375402.json").read_text())
 
 
-def set_at(payload, path, value):
+def set_at(payload: dict, path: tuple, value: Any) -> None:
     current = payload
     for key in path[:-1]:
         current = current[key]
@@ -32,7 +35,9 @@ def set_at(payload, path, value):
 
 
 @pytest.mark.parametrize("path", PROFILES, ids=lambda path: path.stem)
-def test_existing_profile_round_trips_without_changing_source_values(path):
+def test_existing_profile_round_trips_without_changing_source_values(
+    path: Path,
+) -> None:
     raw = path.read_text()
     profile = model().model_validate_json(raw)
     assert profile.model_dump(mode="json") == json.loads(raw)
@@ -40,13 +45,13 @@ def test_existing_profile_round_trips_without_changing_source_values(path):
     assert profile.competencies[0].anchors.zero
 
 
-def test_python_dict_and_json_accept_the_same_iso_date(payload):
+def test_python_dict_and_json_accept_the_same_iso_date(payload: dict) -> None:
     instance = model().model_validate(payload)
     assert instance.source.accessed_on == date(2026, 11, 7)
     assert instance.model_dump(mode="json") == payload
 
 
-def test_mutated_model_is_revalidated_at_the_public_boundary(payload):
+def test_mutated_model_is_revalidated_at_the_public_boundary(payload: dict) -> None:
     instance = model().model_validate(payload)
     instance.competencies[0].weight = True
     instance.competencies[1].weight = 59
@@ -80,13 +85,17 @@ def test_mutated_model_is_revalidated_at_the_public_boundary(payload):
     ],
     ids=lambda value: str(value),
 )
-def test_invalid_field_has_a_validation_error(payload, path, value):
+def test_invalid_field_has_a_validation_error(
+    payload: dict, path: tuple, value: Any
+) -> None:
     set_at(payload, path, value)
     with pytest.raises(ValidationError):
         model().model_validate(payload)
 
 
-def test_boolean_is_not_an_integer_weight_even_when_total_would_be_100(payload):
+def test_boolean_is_not_an_integer_weight_even_when_total_would_be_100(
+    payload: dict,
+) -> None:
     payload["competencies"][0]["weight"] = True
     payload["competencies"][1]["weight"] = 59
     with pytest.raises(ValidationError) as error:
@@ -99,7 +108,9 @@ def test_boolean_is_not_an_integer_weight_even_when_total_would_be_100(payload):
 @pytest.mark.parametrize(
     "path", [(), ("source",), ("job",), ("evidence", 0), ("persona",)]
 )
-def test_extra_fields_are_rejected_at_each_nested_level(payload, path):
+def test_extra_fields_are_rejected_at_each_nested_level(
+    payload: dict, path: tuple
+) -> None:
     target = payload
     for key in path:
         target = target[key]
@@ -109,13 +120,13 @@ def test_extra_fields_are_rejected_at_each_nested_level(payload, path):
 
 
 @pytest.mark.parametrize("key", ["company", "title", "application_status"])
-def test_nullable_job_fields_still_must_be_present(payload, key):
+def test_nullable_job_fields_still_must_be_present(payload: dict, key: str) -> None:
     del payload["job"][key]
     with pytest.raises(ValidationError):
         model().model_validate(payload)
 
 
-def test_pasted_jd_can_preserve_missing_company_title_and_urls(payload):
+def test_pasted_jd_can_preserve_missing_company_title_and_urls(payload: dict) -> None:
     payload["source"].update(
         origin="pasted_text", url=None, discovery_url=None, research_document=None
     )
@@ -208,13 +219,15 @@ def test_pasted_jd_can_preserve_missing_company_title_and_urls(payload):
     ],
     ids=lambda value: value if isinstance(value, str) else None,
 )
-def test_cross_field_invariants_are_enforced(payload, label, change):
+def test_cross_field_invariants_are_enforced(
+    payload: dict, label: str, change: Callable[[dict], None]
+) -> None:
     change(payload)
     with pytest.raises(ValidationError):
         model().model_validate(payload)
 
 
-def test_discrepancy_is_a_typed_record_with_at_least_two_observations():
+def test_discrepancy_is_a_typed_record_with_at_least_two_observations() -> None:
     payload = json.loads((ROOT / "profiles/wanted-392765.json").read_text())
     profile = model().model_validate(payload)
     assert profile.job.discrepancies[0].field == "seniority"

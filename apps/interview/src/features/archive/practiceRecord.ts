@@ -1,10 +1,11 @@
+import type { DraftParts } from "./draftTransfer";
+import type { PracticeRecord, Session } from "./types";
+
+import { sourceProfile } from "../../practice/data.js";
+import { createSession } from "../../practice/engine.js";
 import { validatePracticeRecord } from "../../practice/legacy-record.js";
 import { recoverPendingRequests, exportableState } from "../../practice/transfer-record.js";
 import { savedRuntime } from "../interview/runtimeDraft";
-import { createSession } from "../../practice/engine.js";
-import { sourceProfile } from "../../practice/data.js";
-import type { PracticeRecord, Session } from "./types";
-import type { DraftParts } from "./draftTransfer";
 
 export const PRACTICE_KEY = "fde-interview-lab-v1";
 export function readPracticeRecord() {
@@ -16,7 +17,7 @@ export function readPracticeRecord() {
     return {
       raw,
       record: null,
-      error: "기존 연습 기록을 읽지 못했습니다. 원본을 보관한 뒤 정상 기록을 가져오세요.",
+      error: "기존 연습 기록을 읽지 못했습니다. 원본을 보관한 뒤 정상 기록을 가져오세요."
     };
   }
 }
@@ -28,7 +29,7 @@ export function importedPracticeRecord(raw: string): PracticeRecord {
     ...clean,
     resumeText: "",
     resumeVerified: false,
-    backend: { ...pending, focus: record.backend?.focus },
+    backend: { ...pending, focus: record.backend?.focus }
   };
 }
 export function writePracticeRecord(record: PracticeRecord, previous: string | null) {
@@ -42,7 +43,7 @@ export function writePracticeRecord(record: PracticeRecord, previous: string | n
 export function practiceDraft(
   record: PracticeRecord,
   session: Session | null,
-  materials: string,
+  materials: string
 ): DraftParts {
   const current = session === record.session;
   const baseline = session?.frozenBaseline ?? (current ? record.baseline : null);
@@ -61,7 +62,7 @@ export function practiceDraft(
     profile_version: profile?.jdVersion ?? session?.profileVersion ?? "",
     company: profile?.company ?? (id === sourceProfile.jdId ? sourceProfile.company : null),
     title: profile?.role ?? (id === sourceProfile.jdId ? sourceProfile.role : null),
-    persona_role: profile?.persona?.role ?? "",
+    persona_role: profile?.persona?.role ?? ""
   };
   const create = pending.pendingCreate;
   return {
@@ -94,8 +95,8 @@ export function practiceDraft(
       useful: "",
       reflectionItems: [],
       pendingReflection: null,
-      historyMode: !!session?.backendId,
-    },
+      historyMode: !!session?.backendId
+    }
   };
 }
 export async function matchingResume(file: File, hash: string) {
@@ -103,7 +104,7 @@ export async function matchingResume(file: File, hash: string) {
     throw new Error("1 MB 이하의 UTF-8 이력서 파일을 선택해 주세요.");
   const bytes = await file.arrayBuffer();
   const digest = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), (n) =>
-    n.toString(16).padStart(2, "0"),
+    n.toString(16).padStart(2, "0")
   ).join("");
   if (digest !== hash) throw new Error("고정한 이력서 파일과 다릅니다.");
   const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
@@ -122,7 +123,7 @@ export async function newManualRecord(parts: DraftParts): Promise<PracticeRecord
   const resumeHash =
     draft.resumeHash ||
     Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), (n) =>
-      n.toString(16).padStart(2, "0"),
+      n.toString(16).padStart(2, "0")
     ).join("");
   const baseline = {
     id: "BL-" + crypto.randomUUID(),
@@ -138,8 +139,8 @@ export async function newManualRecord(parts: DraftParts): Promise<PracticeRecord
       jdVersion: selected.profile_version,
       jdId: selected.profile_id,
       jdRequirements: [],
-      jdUrl: null,
-    },
+      jdUrl: null
+    }
   };
   return {
     schema: 1,
@@ -152,9 +153,9 @@ export async function newManualRecord(parts: DraftParts): Promise<PracticeRecord
         maxFollowups: draft.followups,
         supervisorStyle: draft.supervisorStyle ?? "balanced",
         contextPolicy: draft.contextPolicy ?? "source_refs_v1",
-        durationSeconds: 900,
+        durationSeconds: 900
       },
-      practiceFocus: draft.focus ?? "balanced",
+      practiceFocus: draft.focus ?? "balanced"
     },
     archives: [],
     manualEvents: [],
@@ -162,6 +163,6 @@ export async function newManualRecord(parts: DraftParts): Promise<PracticeRecord
     gapOrder: [],
     draft: "",
     resumeText: "",
-    resumeVerified: false,
+    resumeVerified: false
   };
 }

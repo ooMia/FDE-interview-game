@@ -39,12 +39,14 @@ Task 1은 콘텐츠 읽기·검증과 설정, Task 2는 HTTP 변환·오류, Tas
 ### Task 1: 카탈로그 파일 로더와 콘텐츠 설정
 
 **Files:**
+
 - Create: `apps/server/src/server/profile_catalog.py` — HTTP와 무관한 파일 로딩·검증·안전한 도메인 오류.
 - Modify: `apps/server/src/server/settings.py`, `apps/server/.env.example`, `apps/server/README.md` — 선택적 경로와 적용 안내.
 - Test: `apps/server/tests/test_profile_catalog.py`, `apps/server/tests/test_settings.py`.
 - Modify: `apps/server/tests/conftest.py` — 합성 콘텐츠 fixture.
 
 **Interfaces:**
+
 - Consumes: `fde_profile.JobProfile.model_validate_json(json_data)` 및 기존 카탈로그 Schema.
 - Produces: `load_profiles(content_dir: Path) -> list[JobProfile]`, `ProfileCatalogError(Exception)` in `server.profile_catalog`.
 - Produces: `Settings.profile_content_dir: NonEmpty | None = None`. 상대 경로 해석은 Task 2의 소비자가 담당한다.
@@ -70,12 +72,14 @@ def test_loads_only_selected_profiles_in_catalog_order(profile_tree: Path) -> No
 ### Task 2: 프로필 목록·상세 API를 실행한다
 
 **Files:**
+
 - Modify: `apps/server/src/server/api/profiles.py` — 동기 dependency/GET 라우트.
 - Modify: `apps/server/src/server/api/contracts.py`, `apps/server/src/server/main.py` — nullable 요약·오류 코드·중앙 예외 처리.
 - Test: `apps/server/tests/test_profile_routes.py` (신규), `apps/server/tests/test_api_routes.py`.
 - Modify: `apps/server/README.md` — 실제 경로·오류·미구현 5개 안내.
 
 **Interfaces:**
+
 - Consumes: Task 1의 `load_profiles(content_dir: Path) -> list[JobProfile]`, `ProfileCatalogError`, `Settings.profile_content_dir`.
 - Produces: `get_profiles() -> list[JobProfile]` in `server.api.profiles`; 경로 설정을 apps/server 기준으로 resolve해 로더를 호출한다. 미설정은 `ProfileCatalogError`.
 - Produces: `list_profiles(profiles: Annotated[list[JobProfile], Depends(get_profiles)]) -> list[ProfileSummary]`, `get_profile(profile_id: Identifier, profiles: Annotated[list[JobProfile], Depends(get_profiles)]) -> JSONResponse`.
@@ -94,6 +98,7 @@ Task 2 실행 보정: 상세는 검증된 JobProfile을 JSONResponse로 직렬�
 ### Task 3: 준비 화면을 연결하고 실행 검증을 기록한다
 
 **Files:**
+
 - Create: `apps/web/src/api/client.ts` — 기존 공통 fetch·ApiRequestError 이동.
 - Modify: `apps/web/src/features/experiment/api.ts`, `apps/web/src/features/experiment/types.ts` — 공통 클라이언트 소비·기존 공개 import 호환 재노출.
 - Create: `apps/web/src/features/preparation/{api.ts,types.ts,Preparation.tsx,Preparation.test.tsx}` — 프로필 호출·사용 필드 타입·준비 화면·소비자 테스트.
@@ -102,6 +107,7 @@ Task 2 실행 보정: 상세는 검증된 JobProfile을 JSONResponse로 직렬�
 - Create: `docs/tasks/2026-11-08-profile-preparation.md` — 검증·인계 기록.
 
 **Interfaces:**
+
 - Consumes: Task 2의 두 GET API. source.url은 nullable, source.accessed_on은 ISO 날짜 문자열. 상세는 API 정본의 전체 JobProfile이며 웹 타입은 표시하는 필드만 선언한다.
 - Produces: 공용 JSON 타입 `JsonValue`·`JsonObject`, `request<T>(path: string, body?: unknown): Promise<T>`와 기존 `ApiRequestError` in `src/api/client.ts`; `/api` 접두어·오류·재시도 없음 동작을 그대로 옮긴다. 공용 클라이언트는 기능 폴더를 import하지 않으며 experiment/types.ts는 JSON 타입을 호환 재노출한다.
 - Produces: `profileApi.list(): Promise<ProfileSummary[]>`, `profileApi.detail(profileId: string): Promise<ProfileDetail>` in preparation/api.ts. 상세 ID는 `encodeURIComponent`로 경로에 넣는다.
@@ -117,7 +123,7 @@ Task 2 실행 보정: 상세는 검증된 JobProfile을 JSONResponse로 직렬�
   - `test_null_facts_and_fictional_disclaimer_are_visible`: nullable 사실 fallback 문구·가상 면접관 면책 문구·출처 링크 표시.
   - `test_preview_uses_first_selection_without_starting_an_interview`: 0개/목록 로딩·실패 시 비활성, 선택 첫 항목의 회사/직무와 합성 표시, `/api/interviews`·`/api/experiments/chat` 호출 0회.
   - `test_remount_resets_local_inputs`: 언마운트·새 마운트 후 선택 없음·지원 자료 비어 있음.
-  기존 experiment/api.test.ts·Experiment.test.ts가 공통 fetch 이동 후에도 그대로 통과해야 한다.
+    기존 experiment/api.test.ts·Experiment.test.ts가 공통 fetch 이동 후에도 그대로 통과해야 한다.
 - [x] **Step 5: 실행·검증 문서 갱신 및 전체 검사.** 신규 설정·준비 API·PoC 경계·읽기 전용 파일 배치와 아래 명령의 결과를 작업 기록에 남긴다. 과거 작업 기록은 수정하지 않는다.
 
 ```sh

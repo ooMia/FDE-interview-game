@@ -644,7 +644,7 @@ def test_resume_freezes_gateway_timeout_policy(tmp_path: Path) -> None:
     asyncio.run(
         run_experiment(suite(), ModelConfig(model="synthetic"), first, tmp_path / "run")
     )
-    changed_timeout = settings.ollama_generation_timeout_seconds + 1
+    changed_timeout = 0.1
     changed = settings.model_copy(
         update={"ollama_generation_timeout_seconds": changed_timeout}
     )

@@ -1,6 +1,7 @@
-import type { Session } from "./types";
-import { validateEvaluation } from "../../practice/evaluation.js";
 import type { FinalFeedback } from "../interview/types";
+import type { Session } from "./types";
+
+import { validateEvaluation } from "../../practice/evaluation.js";
 
 type SavedEvaluation = {
   interviewId: string;
@@ -21,9 +22,9 @@ export default function ArchiveEvaluation({ session }: { session: Session }) {
         score: null,
         outcome: value.outcome,
         reflection_submitted: value.reflectionSubmitted,
-        final_feedback: { ...value.feedback, request_id: value.feedback.requestId },
+        final_feedback: { ...value.feedback, request_id: value.feedback.requestId }
       },
-      session,
+      session
     );
     content = normalized.feedback.content;
   } catch {
@@ -71,7 +72,7 @@ export default function ArchiveEvaluation({ session }: { session: Session }) {
         [
           ["강점", content.strengths],
           ["보완점", content.improvements],
-          ["다음 연습", content.next_steps],
+          ["다음 연습", content.next_steps]
         ] as const
       ).map(([title, items]) => (
         <section key={title}>

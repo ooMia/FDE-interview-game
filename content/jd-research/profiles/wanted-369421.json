@@ -121,27 +121,15 @@
   "role_goals": [
     {
       "statement": "산업 데이터를 분석해 해결할 문제와 현장 Agent의 역할을 정의한다.",
-      "evidence_refs": [
-        "E01",
-        "E02"
-      ]
+      "evidence_refs": ["E01", "E02"]
     },
     {
       "statement": "Python 구현과 AI 연구의 학습·적용으로 산업 LLM/VLM 분석·자동화를 만든다.",
-      "evidence_refs": [
-        "E02",
-        "E03",
-        "E04",
-        "E05"
-      ]
+      "evidence_refs": ["E02", "E03", "E04", "E05"]
     },
     {
       "statement": "동료와 문제 정의부터 결과 완성까지 협업하며 적용 효율을 개선한다.",
-      "evidence_refs": [
-        "E01",
-        "E03",
-        "E05"
-      ]
+      "evidence_refs": ["E01", "E03", "E05"]
     }
   ],
   "competencies": [
@@ -151,10 +139,7 @@
       "priority": "essential",
       "weight": 30,
       "rationale": "Python과 라이브러리로 실제 문제를 구현하는 필수 역량을 관찰한다.",
-      "evidence_refs": [
-        "E03",
-        "E04"
-      ],
+      "evidence_refs": ["E03", "E04"],
       "observable_signals": [
         "입력·출력·처리 단계와 라이브러리의 역할을 설명한다.",
         "작은 코드·실험·예외 확인으로 실제 동작을 검증한다."
@@ -173,9 +158,7 @@
       "priority": "essential",
       "weight": 30,
       "rationale": "새 AI 연구를 빠르게 배우고 동료와 결과를 완성하는 역량을 관찰한다.",
-      "evidence_refs": [
-        "E05"
-      ],
+      "evidence_refs": ["E05"],
       "observable_signals": [
         "모르는 사실과 확인한 사실을 구분하고 학습·실험 계획을 제시한다.",
         "고객·동료와 판단·결과·다음 행동을 공유한다."
@@ -194,11 +177,7 @@
       "priority": "essential",
       "weight": 25,
       "rationale": "Agent·RAG·파인튜닝·산업 데이터 적용의 설계와 검증 접근을 확인한다.",
-      "evidence_refs": [
-        "E02",
-        "E03",
-        "E06"
-      ],
+      "evidence_refs": ["E02", "E03", "E06"],
       "observable_signals": [
         "업무 목표에 맞는 LLM·데이터·도구의 역할을 설명한다.",
         "정상·실패 사례로 품질과 실제 업무 효과를 검증한다."
@@ -217,10 +196,7 @@
       "priority": "supporting",
       "weight": 15,
       "rationale": "산업 데이터에서 구현할 문제와 성공 조건을 구체화한다.",
-      "evidence_refs": [
-        "E01",
-        "E02"
-      ],
+      "evidence_refs": ["E01", "E02"],
       "observable_signals": [
         "고객 업무·데이터·현장 제약을 나누어 확인한다.",
         "모호한 요구를 검증 가능한 목표와 우선순위로 바꾼다."
@@ -248,25 +224,14 @@
       "확인한 사실·실험 조건·남은 한계를 나누어 설명하도록 한다.",
       "새 역량의 탐색은 정규 질문으로 하고 현재 발화의 모호함은 비정규 질문으로 확인한다."
     ],
-    "priority_competency_ids": [
-      "implementation",
-      "ownership",
-      "llm",
-      "discovery"
-    ],
+    "priority_competency_ids": ["implementation", "ownership", "llm", "discovery"],
     "reactions": {
       "interest": "산업 문제와 구현·검증 결과가 연결되면 관심을 보인다.",
       "doubt": "기술 이름이나 지표만 제시하면 데이터·조건·판단 근거를 확인한다.",
       "concern": "현장 조건과 실패 가능성을 확인하지 않은 일반화에는 우려를 보인다."
     },
     "clarification_style": "STT 원문을 고치지 않고 불명확한 표현의 뜻이나 대상을 되묻는다. 확인 대화는 같은 질문 묶음에서 통합 평가하며 별도 질문 수나 독립 점수를 만들지 않는다.",
-    "evidence_refs": [
-      "E01",
-      "E02",
-      "E03",
-      "E04",
-      "E05"
-    ]
+    "evidence_refs": ["E01", "E02", "E03", "E04", "E05"]
   },
   "sample_questions": [
     {
@@ -274,53 +239,32 @@
       "type": "regular",
       "prompt": "연습 상황입니다. 설비 로그·이미지·문서 중 하나를 이용해 산업 업무를 자동화하려 합니다. 입력·처리·출력을 어떻게 나누고 Python으로 작은 구현과 검증을 시작하겠습니까?",
       "observe": "실제 문제를 구현 단계와 동작 확인으로 바꾸는지 본다.",
-      "competency_ids": [
-        "implementation"
-      ],
-      "evidence_refs": [
-        "E03",
-        "E04"
-      ]
+      "competency_ids": ["implementation"],
+      "evidence_refs": ["E03", "E04"]
     },
     {
       "id": "Q02",
       "type": "regular",
       "prompt": "낯선 최신 LLM 연구를 현장 시스템에 적용해야 한다면 무엇을 먼저 이해·실험하고 동료와 어떤 판단과 결과를 공유하겠습니까?",
       "observe": "빠른 학습·적용·협업과 결과 책임을 관찰한다.",
-      "competency_ids": [
-        "ownership"
-      ],
-      "evidence_refs": [
-        "E05"
-      ]
+      "competency_ids": ["ownership"],
+      "evidence_refs": ["E05"]
     },
     {
       "id": "Q03",
       "type": "regular",
       "prompt": "연습 상황입니다. 산업 데이터에 LLM/VLM이나 Agent를 적용하려 합니다. 데이터·모델·도구의 역할과 RAG 또는 파인튜닝의 필요성을 어떻게 판단하고 결과를 확인하겠습니까?",
       "observe": "구성 선택과 기본 검증 접근을 관찰하며 특정 선행 경험을 가정하지 않는다.",
-      "competency_ids": [
-        "llm"
-      ],
-      "evidence_refs": [
-        "E02",
-        "E03",
-        "E06"
-      ]
+      "competency_ids": ["llm"],
+      "evidence_refs": ["E02", "E03", "E06"]
     },
     {
       "id": "Q04",
       "type": "regular",
       "prompt": "연습 상황입니다. 산업 현장의 데이터는 있지만 해결할 문제가 모호합니다. 무엇을 분석하고 어떤 성공 조건과 첫 적용 범위를 정하겠습니까?",
       "observe": "데이터에서 문제와 적용 목표를 도출하는지 관찰한다.",
-      "competency_ids": [
-        "discovery",
-        "implementation"
-      ],
-      "evidence_refs": [
-        "E01",
-        "E02"
-      ]
+      "competency_ids": ["discovery", "implementation"],
+      "evidence_refs": ["E01", "E02"]
     }
   ],
   "design_notes": [

@@ -32,7 +32,7 @@ export function recoverPendingRequests(incoming, profileId) {
     const settings = validatePracticeConfig({
       maxRegular: c.max_regular ?? 3,
       maxFollowups: c.max_followups ?? 2,
-      supervisorStyle: c.supervisor_style ?? "balanced",
+      supervisorStyle: c.supervisor_style ?? "balanced"
     });
     if (
       c.duration_seconds !== undefined &&
@@ -52,17 +52,17 @@ export function recoverPendingRequests(incoming, profileId) {
           num_predict: 2048,
           ...(typeof c.config.options?.temperature === "number"
             ? { temperature: c.config.options.temperature }
-            : {}),
+            : {})
         },
         think: false,
-        expose_thinking: false,
+        expose_thinking: false
       },
       context_policy: c.context_policy === "source_refs_v1" ? "source_refs_v1" : "full",
       max_regular: settings.maxRegular,
       max_followups: settings.maxFollowups,
       supervisor_style: settings.supervisorStyle,
       duration_seconds: c.duration_seconds ?? 900,
-      pre_reflections: incoming.baseline.areas.filter(Boolean),
+      pre_reflections: incoming.baseline.areas.filter(Boolean)
     };
   }
   if (b.pendingAnswer) {
@@ -82,7 +82,7 @@ export function recoverPendingRequests(incoming, profileId) {
       submission_id: a.submission_id,
       question_id: a.question_id,
       text: a.text,
-      input_mode: "manual",
+      input_mode: "manual"
     };
   }
   return out;

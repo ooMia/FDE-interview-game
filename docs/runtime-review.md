@@ -37,6 +37,7 @@ uv run --locked python -m server.evaluation.label \
 
 ## 보존 파일
 
+<!--prettier-ignore-->
 | 파일 | 용도 |
 | --- | --- |
 | study.json, readme.md | 원문 artifact와 검토 질문, 안내 |

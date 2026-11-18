@@ -23,6 +23,7 @@ Important 2건(미응답의 대리 gold 생성, 다른 자료의 Dataset 선언 
 
 ## 검증
 
+<!--prettier-ignore-->
 | 검증 | 결과 |
 | --- | --- |
 | 신규 수집 테스트 | 25 passed |

@@ -1,12 +1,14 @@
 import { useState } from "react";
+
 import type { LogEntry } from "./logEntries";
+
 import "./ActivityLog.css";
 const kinds = {
   all: "전체",
   interview: "질문 · 답변",
   discovery: "발견",
   verification: "검증 · 미해결",
-  request: "호출",
+  request: "호출"
 };
 const labels: Record<string, string> = {
   question: "질문",
@@ -22,11 +24,11 @@ const labels: Record<string, string> = {
   "candidate-resolved": "발견 없음",
   "no-discovery": "새 발견 없음",
   "session-start": "면접 시작",
-  baseline: "Baseline 고정",
+  baseline: "Baseline 고정"
 };
 export default function ActivityLog({
   entries,
-  title = "상호작용·현황 로그",
+  title = "상호작용·현황 로그"
 }: {
   entries: LogEntry[];
   title?: string;
@@ -38,7 +40,7 @@ export default function ActivityLog({
   const visible = entries.filter(
     (e) =>
       (filter === "all" || e.kind === filter) &&
-      Object.values(e).join(" ").toLocaleLowerCase().includes(term),
+      Object.values(e).join(" ").toLocaleLowerCase().includes(term)
   );
   if (reverse) visible.reverse();
   return (
@@ -73,7 +75,7 @@ export default function ActivityLog({
                   {e.at
                     ? new Date(e.at).toLocaleString(
                         "ko-KR",
-                        e.historical ? { dateStyle: "medium" } : undefined,
+                        e.historical ? { dateStyle: "medium" } : undefined
                       )
                     : "기록 순서 · 시각 미기록"}
                 </time>

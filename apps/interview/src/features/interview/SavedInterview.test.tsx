@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vite-plus/test";
-import InterviewApp from "./InterviewApp";
+
 import fixture from "./fixtures/saved-synthetic.json";
+import InterviewApp from "./InterviewApp";
 
 afterEach(() => {
   cleanup();
@@ -22,7 +23,7 @@ test("opens stored synthetic questions, original answers and saved evaluation us
       if (path.endsWith(fixture.summary.interview_id)) return Response.json(fixture.snapshot);
       if (path.endsWith("/export")) return Response.json(fixture);
       throw new Error("Unexpected request " + path);
-    }),
+    })
   );
   for (let load = 0; load < 2; load++) {
     const view = render(<InterviewApp />);
@@ -32,7 +33,7 @@ test("opens stored synthetic questions, original answers and saved evaluation us
     expect(screen.getAllByText(fixture.result.submitted_answers[0].text).length).toBeGreaterThan(0);
     const quote = fixture.result.final_feedback.content.reviews[0].evidence[0].quote;
     expect(fixture.result.submitted_answers.some((answer) => answer.text.includes(quote))).toBe(
-      true,
+      true
     );
     expect(screen.getAllByText(quote).length).toBeGreaterThan(0);
     await waitFor(() => expect(calls.some((call) => call.path.endsWith("/result"))).toBe(true));

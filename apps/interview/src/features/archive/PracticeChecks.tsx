@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { evidenceFacts, nextCheck } from "../../practice/data.js";
+
 import type { PracticeRecord } from "./types";
+
+import { evidenceFacts, nextCheck } from "../../practice/data.js";
 
 export default function PracticeChecks({
   record,
-  update,
+  update
 }: {
   record: PracticeRecord | null;
   update: (next: PracticeRecord) => void | boolean;
@@ -21,7 +23,7 @@ export default function PracticeChecks({
     !!record?.session?.answers.length,
     record?.session?.followups.some((n) => n > 0),
     !!record?.session?.gaps.length || record?.noDiscovery,
-    record?.checks.comparison,
+    record?.checks.comparison
   ];
   return (
     <details>
@@ -38,7 +40,7 @@ export default function PracticeChecks({
                   onChange={(e) =>
                     update({
                       ...record,
-                      checks: { ...record.checks, comparison: e.target.checked },
+                      checks: { ...record.checks, comparison: e.target.checked }
                     })
                   }
                 />
@@ -113,9 +115,9 @@ export default function PracticeChecks({
                     nextAction,
                     status,
                     text,
-                    source: "본인 기록",
-                  },
-                ],
+                    source: "본인 기록"
+                  }
+                ]
               });
               if (saved === false) return;
               setText("");

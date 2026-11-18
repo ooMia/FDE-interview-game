@@ -1,15 +1,17 @@
 // Throwaway PoC: four B-layout combinations on /?variant=B1|B2|B3|B4.
 import { useEffect, useState, type ReactNode } from "react";
+
 import "./App.css";
+import type { ProfileSummary } from "./features/preparation/types";
+
 import Experiment from "./features/experiment/Experiment";
 import Preparation from "./features/preparation/Preparation";
-import type { ProfileSummary } from "./features/preparation/types";
 
 const variants = [
   { id: "B1", name: "기준", questionHeight: 190, historyWidth: 288 },
   { id: "B2", name: "질문 확대", questionHeight: 230, historyWidth: 288 },
   { id: "B3", name: "기록 확대", questionHeight: 190, historyWidth: 384 },
-  { id: "B4", name: "둘 다 확대", questionHeight: 230, historyWidth: 384 },
+  { id: "B4", name: "둘 다 확대", questionHeight: 230, historyWidth: 384 }
 ] as const;
 const screens = { prepare: "준비", interview: "면접", result: "결과", experiment: "실험" };
 type Screen = keyof typeof screens;
@@ -21,7 +23,7 @@ function readVariant() {
   const id = new URLSearchParams(window.location.search).get("variant");
   return Math.max(
     0,
-    variants.findIndex((item) => item.id === id),
+    variants.findIndex((item) => item.id === id)
   );
 }
 
@@ -128,7 +130,7 @@ export default function InterviewPrototype() {
           className="interview-grid"
           style={{
             gridTemplateColumns: `208px 1fr ${current.historyWidth}px`,
-            gridTemplateRows: `${current.questionHeight}px 1fr 100px`,
+            gridTemplateRows: `${current.questionHeight}px 1fr 100px`
           }}
         >
           <Panel area="persona" title="면접관">
@@ -259,7 +261,7 @@ export default function InterviewPrototype() {
                 {[
                   ["문제 정의", "3 / 4", "업무 병목과 성공 지표를 연결했습니다."],
                   ["기술 판단", "2 / 4", "대안 사이의 선택 근거가 더 필요합니다."],
-                  ["고객 협업", "미평가", "판단할 답변 근거가 없습니다."],
+                  ["고객 협업", "미평가", "판단할 답변 근거가 없습니다."]
                 ].map(([name, score, evidence]) => (
                   <article className="assessment-row" key={name}>
                     <div>

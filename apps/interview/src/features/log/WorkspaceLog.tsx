@@ -1,15 +1,17 @@
 import { useEffect, useState } from "react";
-import ActivityLog from "./ActivityLog";
-import { interviewLog, legacyLog, requestLog } from "./logEntries";
+
+import type { Result, Snapshot } from "../interview/types";
 import type { LogEntry } from "./logEntries";
+
 import PracticeChecks from "../archive/PracticeChecks";
 import { writePracticeRecord, readPracticeRecord } from "../archive/practiceRecord";
 import { interviewApi } from "../interview/api";
-import type { Result, Snapshot } from "../interview/types";
+import ActivityLog from "./ActivityLog";
+import { interviewLog, legacyLog, requestLog } from "./logEntries";
 
 export default function WorkspaceLog({
   snapshot,
-  result,
+  result
 }: {
   snapshot: Snapshot | null;
   result: Result | null;
@@ -55,7 +57,7 @@ export default function WorkspaceLog({
               ready: "답변 대기",
               generating: "응답 생성 중",
               completed: "완료",
-              interrupted: "중단",
+              interrupted: "중단"
             }[snapshot.status]
           }
         </p>
@@ -78,7 +80,7 @@ export default function WorkspaceLog({
           } catch (e) {
             setLocal((previous) => ({
               ...previous,
-              error: e instanceof Error ? e.message : "기록을 저장하지 못했습니다.",
+              error: e instanceof Error ? e.message : "기록을 저장하지 못했습니다."
             }));
             return false;
           }

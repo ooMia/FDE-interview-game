@@ -22,6 +22,7 @@
 
 ## 검증 결과
 
+<!--prettier-ignore-->
 | 디렉토리 | 검증 | 결과 |
 | --- | --- | --- |
 | apps/server | 변경 전 pytest 전체 | 265 passed |

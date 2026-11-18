@@ -4,6 +4,7 @@
 
 ## 현재 구현
 
+<!--prettier-ignore-->
 | 위치 | 책임 | 현재 상태 |
 | --- | --- | --- |
 | `apps/interview` | React·TypeScript 클라이언트 | 준비·실제 면접·회고·결과·기록 내보내기·실험 화면; 서버 기록 목록으로 새로고침 후 재진입; 레이아웃 실험은 `?lab=layout`; Vite+ 검사·테스트·빌드 |
@@ -42,14 +43,12 @@
 
 응답 경계·DNS 보완·재개·초안·실기 증거는 [안정적인 로컬 면접 기록](tasks/2026-11-11-stable-interview.md)을 따른다.
 
-
 최종 감독관 피드백은 `supervisor_feedback.py`가 생성 계약·답변 원문 복원을 소유한다.
 `InterviewSessions`가 면접 완료 후 별도 비동기 작업으로 실행·저장하며 면접의 완료 상태를
 바꾸지 않는다. 회고 제출 뒤 사용자 요청으로 전체 답변과 기존 관찰을 종합하고, 결과에는
 `final_feedback`, 원본 export에는 독립된 `feedback_calls`를 추가한다. 기존
 `practice_feedback`과 달리 새 모델 추론을 사용하지만 채용 점수·판정이나 검증된 역량을
 생성하지 않는다. [최종 피드백 작업 기록](tasks/2026-11-12-supervisor-feedback.md)을 따른다.
-
 
 로컬 면접의 공개 `session_config`는 초기/후속 질문 상한·전체 시간·문맥 정책·감독관 성향을
 확정된 설정으로 반환한다. 지원 자료·API 키·사용자 시스템 프롬프트는 포함하지 않는다.

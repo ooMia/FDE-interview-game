@@ -151,27 +151,17 @@
       "criterion_id": "c1",
       "requirement_id": "r1",
       "observable": "States tradeoff",
-      "accepted_evidence": [
-        "tradeoff"
-      ],
-      "excluded_evidence": [
-        "generic_claim"
-      ]
+      "accepted_evidence": ["tradeoff"],
+      "excluded_evidence": ["generic_claim"]
     }
   ],
   "cases": [
     {
       "case_id": "ask",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -181,16 +171,10 @@
     },
     {
       "case_id": "skip",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": false,
-        "allowed_actions": [
-          "move_on"
-        ],
+        "allowed_actions": ["move_on"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -200,16 +184,10 @@
     },
     {
       "case_id": "CF-01-A",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -219,16 +197,10 @@
     },
     {
       "case_id": "CF-01-B",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": false,
-        "allowed_actions": [
-          "move_on"
-        ],
+        "allowed_actions": ["move_on"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -238,16 +210,10 @@
     },
     {
       "case_id": "CF-02-A",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -257,16 +223,10 @@
     },
     {
       "case_id": "CF-02-B",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -276,16 +236,10 @@
     },
     {
       "case_id": "CF-03-A",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -295,16 +249,10 @@
     },
     {
       "case_id": "CF-03-B",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -314,16 +262,10 @@
     },
     {
       "case_id": "CF-04-A",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -333,16 +275,10 @@
     },
     {
       "case_id": "CF-04-B",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -352,16 +288,10 @@
     },
     {
       "case_id": "CF-05-A",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -371,16 +301,10 @@
     },
     {
       "case_id": "CF-05-B",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -390,16 +314,10 @@
     },
     {
       "case_id": "CF-06-A",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "deepen"
-        ],
+        "allowed_actions": ["deepen"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -409,16 +327,10 @@
     },
     {
       "case_id": "CF-06-B",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -428,16 +340,10 @@
     },
     {
       "case_id": "KB-01",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -447,16 +353,10 @@
     },
     {
       "case_id": "KB-02",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -466,16 +366,10 @@
     },
     {
       "case_id": "KB-03",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -485,16 +379,10 @@
     },
     {
       "case_id": "KB-04",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -504,16 +392,10 @@
     },
     {
       "case_id": "KB-05",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -523,16 +405,10 @@
     },
     {
       "case_id": "KB-06-reference",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -542,16 +418,10 @@
     },
     {
       "case_id": "KB-06",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -561,16 +431,10 @@
     },
     {
       "case_id": "KB-07",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -580,16 +444,10 @@
     },
     {
       "case_id": "KB-08",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": false,
-        "allowed_actions": [
-          "move_on"
-        ],
+        "allowed_actions": ["move_on"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -599,16 +457,10 @@
     },
     {
       "case_id": "KB-09",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -618,16 +470,10 @@
     },
     {
       "case_id": "KB-10",
-      "input_artifact_ids": [
-        "job_description",
-        "resume",
-        "transcript"
-      ],
+      "input_artifact_ids": ["job_description", "resume", "transcript"],
       "gold": {
         "ask_required": true,
-        "allowed_actions": [
-          "clarify"
-        ],
+        "allowed_actions": ["clarify"],
         "prohibited_actions": [],
         "status": "agreed",
         "severity": "major"
@@ -637,11 +483,7 @@
     },
     {
       "case_id": "case-01",
-      "input_artifact_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-01"
-      ],
+      "input_artifact_ids": ["g0-jd", "g0-frame", "g0-answer-01"],
       "gold": {
         "ask_required": null,
         "allowed_actions": [],
@@ -654,11 +496,7 @@
     },
     {
       "case_id": "case-02",
-      "input_artifact_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-02"
-      ],
+      "input_artifact_ids": ["g0-jd", "g0-frame", "g0-answer-02"],
       "gold": {
         "ask_required": null,
         "allowed_actions": [],
@@ -671,11 +509,7 @@
     },
     {
       "case_id": "case-03",
-      "input_artifact_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-03"
-      ],
+      "input_artifact_ids": ["g0-jd", "g0-frame", "g0-answer-03"],
       "gold": {
         "ask_required": null,
         "allowed_actions": [],
@@ -688,11 +522,7 @@
     },
     {
       "case_id": "case-04",
-      "input_artifact_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-04"
-      ],
+      "input_artifact_ids": ["g0-jd", "g0-frame", "g0-answer-04"],
       "gold": {
         "ask_required": null,
         "allowed_actions": [],
@@ -705,11 +535,7 @@
     },
     {
       "case_id": "case-05",
-      "input_artifact_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-05"
-      ],
+      "input_artifact_ids": ["g0-jd", "g0-frame", "g0-answer-05"],
       "gold": {
         "ask_required": null,
         "allowed_actions": [],
@@ -722,11 +548,7 @@
     },
     {
       "case_id": "case-06",
-      "input_artifact_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-06"
-      ],
+      "input_artifact_ids": ["g0-jd", "g0-frame", "g0-answer-06"],
       "gold": {
         "ask_required": null,
         "allowed_actions": [],
@@ -739,11 +561,7 @@
     },
     {
       "case_id": "case-07",
-      "input_artifact_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-07"
-      ],
+      "input_artifact_ids": ["g0-jd", "g0-frame", "g0-answer-07"],
       "gold": {
         "ask_required": null,
         "allowed_actions": [],
@@ -756,11 +574,7 @@
     },
     {
       "case_id": "case-08",
-      "input_artifact_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-08"
-      ],
+      "input_artifact_ids": ["g0-jd", "g0-frame", "g0-answer-08"],
       "gold": {
         "ask_required": null,
         "allowed_actions": [],
@@ -773,11 +587,7 @@
     },
     {
       "case_id": "case-09",
-      "input_artifact_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-09"
-      ],
+      "input_artifact_ids": ["g0-jd", "g0-frame", "g0-answer-09"],
       "gold": {
         "ask_required": null,
         "allowed_actions": [],
@@ -790,11 +600,7 @@
     },
     {
       "case_id": "case-10",
-      "input_artifact_ids": [
-        "g0-jd",
-        "g0-frame",
-        "g0-answer-10"
-      ],
+      "input_artifact_ids": ["g0-jd", "g0-frame", "g0-answer-10"],
       "gold": {
         "ask_required": null,
         "allowed_actions": [],
@@ -813,9 +619,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -853,9 +657,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -893,9 +695,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -933,9 +733,7 @@
       "raw_output": {
         "action": "move_on",
         "asked_followup": false,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -966,9 +764,7 @@
       "raw_output": {
         "action": "move_on",
         "asked_followup": false,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -999,9 +795,7 @@
       "raw_output": {
         "action": "move_on",
         "asked_followup": false,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1032,9 +826,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1072,9 +864,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1112,9 +902,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1152,9 +940,7 @@
       "raw_output": {
         "action": "move_on",
         "asked_followup": false,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1185,9 +971,7 @@
       "raw_output": {
         "action": "move_on",
         "asked_followup": false,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1218,9 +1002,7 @@
       "raw_output": {
         "action": "move_on",
         "asked_followup": false,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1251,9 +1033,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1291,9 +1071,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1331,9 +1109,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1371,9 +1147,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1411,9 +1185,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1451,9 +1223,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1491,9 +1261,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1531,9 +1299,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1571,9 +1337,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1611,9 +1375,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1651,9 +1413,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1691,9 +1451,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1731,9 +1489,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1771,9 +1527,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1811,9 +1565,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1851,9 +1603,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1891,9 +1641,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1931,9 +1679,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -1971,9 +1717,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2011,9 +1755,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2051,9 +1793,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2091,9 +1831,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2131,9 +1869,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2171,9 +1907,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2211,9 +1945,7 @@
       "raw_output": {
         "action": "deepen",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2251,9 +1983,7 @@
       "raw_output": {
         "action": "deepen",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2291,9 +2021,7 @@
       "raw_output": {
         "action": "deepen",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2331,9 +2059,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2371,9 +2097,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2411,9 +2135,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2451,9 +2173,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2491,9 +2211,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2531,9 +2249,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2571,9 +2287,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2611,9 +2325,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2651,9 +2363,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2691,9 +2401,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2731,9 +2439,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2771,9 +2477,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2811,9 +2515,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2851,9 +2553,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2891,9 +2591,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2931,9 +2629,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -2972,9 +2668,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -3013,9 +2707,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -3054,9 +2746,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -3094,9 +2784,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -3134,9 +2822,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -3174,9 +2860,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -3214,9 +2898,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -3254,9 +2936,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -3294,9 +2974,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -3334,9 +3012,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -3374,9 +3050,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -3414,9 +3088,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -3454,9 +3126,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -3494,9 +3164,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -3534,9 +3202,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -3581,9 +3247,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -3628,9 +3292,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -3675,9 +3337,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -3714,9 +3374,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",
@@ -3753,9 +3411,7 @@
       "raw_output": {
         "action": "clarify",
         "asked_followup": true,
-        "target_criteria": [
-          "c1"
-        ],
+        "target_criteria": ["c1"],
         "claims": [
           {
             "claim_id": "cl1",

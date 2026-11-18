@@ -1,10 +1,12 @@
 // @vitest-environment jsdom
-import { useState } from "react";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { useState } from "react";
 import { afterEach, expect, test, vi } from "vite-plus/test";
+
+import type { FinalFeedback, Result } from "./types";
+
 import { interviewApi } from "./api";
 import SupervisorFeedback from "./SupervisorFeedback";
-import type { FinalFeedback, Result } from "./types";
 
 const evidence = { submission_id: "a", question_id: "q", quote: "  비교 비용을 확인했습니다.  " };
 const point = { message: "같은 조건의 측정 결과를 준비하세요.", evidence: [evidence] };
@@ -22,15 +24,15 @@ const content: NonNullable<FinalFeedback["content"]> = {
         {
           criterion: "verification",
           rating: "not_observed",
-          rationale: "측정 방법은 이 답변에 없습니다.",
-        },
-      ],
-    },
+          rationale: "측정 방법은 이 답변에 없습니다."
+        }
+      ]
+    }
   ],
   strengths: [point],
   improvements: [point],
   next_steps: [point],
-  limitations: ["실제 업무 수행 능력은 미확인입니다."],
+  limitations: ["실제 업무 수행 능력은 미확인입니다."]
 };
 const result: Result = {
   interview_id: "i",
@@ -42,16 +44,16 @@ const result: Result = {
       kind: "regular",
       text: "선택 이유는?",
       intent: "판단 근거",
-      bases: [],
-    },
+      bases: []
+    }
   ],
   submitted_answers: [
-    { submission_id: "a", question_id: "q", text: evidence.quote, input_mode: "manual" },
+    { submission_id: "a", question_id: "q", text: evidence.quote, input_mode: "manual" }
   ],
   pre_reflections: [],
   reflections: [],
   reflection_submitted: true,
-  decisions: [],
+  decisions: []
 };
 function withFeedback(status: FinalFeedback["status"]): Result {
   return {
@@ -63,8 +65,8 @@ function withFeedback(status: FinalFeedback["status"]): Result {
       error:
         status === "error"
           ? { code: "connection", message: "연결을 확인한 뒤 다시 요청하세요.", retryable: true }
-          : null,
-    },
+          : null
+    }
   };
 }
 function Harness({ initial = result }: { initial?: Result }) {
@@ -85,7 +87,7 @@ test("saved synthesis renders supervisor opinions, criteria, linked evidence and
   expect(screen.getByText("판단 근거와 대안 · 답변에서 확인됨")).toBeTruthy();
   expect(screen.getByText("결과 검증 방법 · 이 대화에서 미확인")).toBeTruthy();
   expect(
-    screen.getAllByRole("link", { name: "원래 질문과 답변 보기" })[0].getAttribute("href"),
+    screen.getAllByRole("link", { name: "원래 질문과 답변 보기" })[0].getAttribute("href")
   ).toBe("#answer-a");
   expect(generate).not.toHaveBeenCalled();
 });
@@ -131,7 +133,7 @@ test("a late POST cannot replace another interview after navigating away", async
     () =>
       new Promise((r) => {
         resolve = r;
-      }),
+      })
   );
   const change = vi.fn();
   const { unmount } = render(<SupervisorFeedback result={result} onChange={change} />);

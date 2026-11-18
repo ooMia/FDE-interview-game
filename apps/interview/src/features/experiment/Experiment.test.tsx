@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vite-plus/test";
+
 import InterviewPrototype from "../../InterviewPrototype";
 
 afterEach(() => {
@@ -22,8 +23,8 @@ function setup() {
         content: '{"reply":"hello"}',
         thinking: null,
         raw_response: { done: true },
-        metrics: { total_duration: 100 },
-      }),
+        metrics: { total_duration: 100 }
+      })
     );
   });
   render(<InterviewPrototype />);
@@ -42,15 +43,15 @@ test("synchronizes JSON and forms without losing schema or extension options", a
         messages: [],
         format: { type: "object" },
         options: { seed: 7 },
-        stream: false,
-      }),
-    },
+        stream: false
+      })
+    }
   });
   await screen.findByRole("option", { name: "false" });
   fireEvent.change(screen.getByLabelText("Temperature"), { target: { value: "0.2" } });
   expect(JSON.parse((editor as HTMLTextAreaElement).value)).toMatchObject({
     format: { type: "object" },
-    options: { seed: 7, temperature: 0.2 },
+    options: { seed: 7, temperature: 0.2 }
   });
   fireEvent.change(screen.getByLabelText("사고 옵션"), { target: { value: "false" } });
   expect(JSON.parse((editor as HTMLTextAreaElement).value).think).toBe(false);
@@ -68,7 +69,7 @@ test("runs one request envelope and retains input and result across navigation",
   expect(sent).toMatchObject({
     request_id: expect.stringMatching(/^[a-f0-9-]{36}$/),
     expose_thinking: false,
-    request: { model: "org/example:tag", stream: false },
+    request: { model: "org/example:tag", stream: false }
   });
   expect(sent).not.toHaveProperty("request.think");
   fireEvent.click(screen.getByRole("button", { name: /01.*준비/ }));
@@ -105,7 +106,7 @@ test("locks editing and prevents duplicate runs while navigating during a reques
   fireEvent.click(screen.getByRole("button", { name: /02.*면접/ }));
   fireEvent.click(screen.getByRole("button", { name: /04.*실험/ }));
   expect((screen.getByRole("button", { name: "실행 중…" }) as HTMLButtonElement).disabled).toBe(
-    true,
+    true
   );
   finish(
     Response.json({
@@ -114,8 +115,8 @@ test("locks editing and prevents duplicate runs while navigating during a reques
       content: "42",
       thinking: null,
       raw_response: {},
-      metrics: {},
-    }),
+      metrics: {}
+    })
   );
   await waitFor(() => expect(screen.getByLabelText("검증된 값").textContent).toBe("42"));
   expect(generations).toBe(1);
@@ -137,8 +138,8 @@ test.each([422, 404, 503, 504])(
           status === 422
             ? { detail: [{ msg: "required", loc: ["body"], type: "missing" }] }
             : { code: "synthetic_failure", message: "safe", request_id: "id", retryable: true },
-          { status },
-        ),
+          { status }
+        )
       );
     });
     const editor = screen.getByLabelText("JSON 요청") as HTMLTextAreaElement;
@@ -148,7 +149,7 @@ test.each([422, 404, 503, 504])(
     expect(editor.value).toBe(before);
     expect(editor.disabled).toBe(false);
     expect(generations).toBe(1);
-  },
+  }
 );
 
 test("shows thinking separately only when requested and clears old result on toggle", async () => {
@@ -166,14 +167,14 @@ test("shows thinking separately only when requested and clears old result on tog
         content: "final",
         thinking: "synthetic thought",
         raw_response: { message: { thinking: "synthetic thought" } },
-        metrics: { eval_count: 7 },
-      }),
+        metrics: { eval_count: 7 }
+      })
     );
   });
   fireEvent.click(screen.getByLabelText("사고 출력 표시"));
   fireEvent.click(screen.getByRole("button", { name: "실행" }));
   await waitFor(() =>
-    expect(screen.getByLabelText("사고 출력 / thinking").textContent).toBe("synthetic thought"),
+    expect(screen.getByLabelText("사고 출력 / thinking").textContent).toBe("synthetic thought")
   );
   expect(body).toMatchObject({ expose_thinking: true });
   expect(screen.getByLabelText("최종 내용 / content").textContent).toBe("final");
@@ -214,8 +215,8 @@ test("loads models only after first entry and supports empty/error/explicit refr
       return Promise.resolve(
         Response.json(
           { code: "connection", message: "offline", retryable: true, request_id: null },
-          { status: 503 },
-        ),
+          { status: 503 }
+        )
       );
     return Promise.resolve(Response.json({ models: [{ name: "recovered" }] }));
   });
@@ -253,9 +254,9 @@ test("keeps unknown think values from JSON and removes the previous result befor
         model: "manual-model",
         messages: [],
         format: { type: "object" },
-        think: "high",
-      }),
-    },
+        think: "high"
+      })
+    }
   });
   await screen.findByText(/사고 옵션 지원 여부 미확인/);
   expect((screen.getByLabelText("사고 옵션") as HTMLSelectElement).value).toBe('"high"');
@@ -268,8 +269,8 @@ test("keeps unknown think values from JSON and removes the previous result befor
       content: "1",
       thinking: null,
       raw_response: {},
-      metrics: {},
-    }),
+      metrics: {}
+    })
   );
   await screen.findByLabelText("검증된 값");
   fireEvent.click(screen.getByRole("button", { name: "실행" }));
@@ -277,8 +278,8 @@ test("keeps unknown think values from JSON and removes the previous result befor
   finish(
     Response.json(
       { code: "timeout", message: "safe", request_id: "id", retryable: true },
-      { status: 504 },
-    ),
+      { status: 504 }
+    )
   );
   await screen.findByRole("alert");
 });

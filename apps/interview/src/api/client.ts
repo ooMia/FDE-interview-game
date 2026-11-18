@@ -9,7 +9,7 @@ export class ApiRequestError extends Error {
 
   constructor(status: number | null, body: JsonValue, cause?: unknown) {
     super(status === null ? "API 서버에 연결할 수 없습니다." : `API 요청 실패 (HTTP ${status})`, {
-      cause,
+      cause
     });
     this.name = "ApiRequestError";
     this.status = status;
@@ -28,8 +28,8 @@ export async function request<T>(path: string, body?: unknown): Promise<T> {
         : {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(body),
-          },
+            body: JSON.stringify(body)
+          }
     );
     text = await response.text();
   } catch (cause) {

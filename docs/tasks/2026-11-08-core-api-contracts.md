@@ -19,6 +19,7 @@
 
 아래 성공 응답은 모두 OpenAPI의 `200` 계약이다. 현재 유효 요청의 실제 응답은 `501`이다.
 
+<!--prettier-ignore-->
 | 화면·기능 | 메서드·경로 | 요청 | 성공 응답 타입 |
 | --- | --- | --- | --- |
 | 준비: JD 목록 | GET `/api/profiles` | 없음 | `list[ProfileSummary]` |
@@ -46,13 +47,18 @@
 합성 답변 요청 예시:
 
 ```json
-{"submission_id":"s1","question_id":"q1","text":"합성 답변입니다.","input_mode":"manual"}
+{ "submission_id": "s1", "question_id": "q1", "text": "합성 답변입니다.", "input_mode": "manual" }
 ```
 
 현재 응답 예시(HTTP 501):
 
 ```json
-{"code":"not_implemented","message":"This operation is not implemented yet.","request_id":"s1","retryable":false}
+{
+  "code": "not_implemented",
+  "message": "This operation is not implemented yet.",
+  "request_id": "s1",
+  "retryable": false
+}
 ```
 
 ## 완료 조건
@@ -72,6 +78,7 @@
 
 저장소 루트에서 실행. 문서화 단계에서 재검증한 결과다.
 
+<!--prettier-ignore-->
 | 명령 또는 확인 | 결과·증거 |
 | --- | --- |
 | `uv run --project apps/server --locked --no-sync pytest apps/server/tests -q` | 90개 통과. 계약·라우터·OpenAPI·기존 서버 동작 포함 |

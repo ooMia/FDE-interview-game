@@ -4,6 +4,8 @@ from string import Template
 
 from .io import TEMPLATE
 
+TABLE_IGNORE = "<!--prettier-ignore-->"
+
 KIND = {
     "context": "직무 배경",
     "responsibility": "담당 업무",
@@ -42,6 +44,7 @@ def render(profile: dict) -> str:
         metadata.append(f"- 발견 경로: [검색 페이지]({source['discovery_url']})")
     metadata.extend(f"- 출처 메모: {note}" for note in source["notes"])
     job_facts = [
+        TABLE_IGNORE,
         "| 항목 | 관찰 구역 | 원문에 표시된 값 |",
         "|---|---|---|",
         f"| 회사 | JD 표기 | {cell(job['company'])} |",
@@ -88,7 +91,7 @@ def render(profile: dict) -> str:
             f"- 게임용 우선순위: {priority}\n- 제안 가중치: **{item['weight']}%**\n"
             f"- JD 근거: {refs(item['evidence_refs'])}\n- 설계 이유: {item['rationale']}\n\n"
             f"관찰 신호:\n\n{bullets(item['observable_signals'])}\n\n"
-            f"| 수준 | 답변에서 관찰할 기준 |\n|---|---|\n{anchors}"
+            f"{TABLE_IGNORE}\n| 수준 | 답변에서 관찰할 기준 |\n|---|---|\n{anchors}"
         )
     competency_names = {item["id"]: item["name"] for item in profile["competencies"]}
     priorities = " → ".join(
@@ -99,7 +102,7 @@ def render(profile: dict) -> str:
         f"- 목표: {persona['objective']}\n- 말투: {' / '.join(persona['tone'])}\n"
         f"- 질문 우선순위: {priorities}\n- 역할 목표의 JD 근거: {refs(persona['evidence_refs'])}\n\n"
         f"질문 운영:\n\n{bullets(persona['questioning_style'])}\n\n"
-        f"| 반응 | 반응을 설계한 상황 |\n|---|---|\n"
+        f"{TABLE_IGNORE}\n| 반응 | 반응을 설계한 상황 |\n|---|---|\n"
         f"| 관심 | {cell(persona['reactions']['interest'])} |\n"
         f"| 의심 | {cell(persona['reactions']['doubt'])} |\n"
         f"| 우려 | {cell(persona['reactions']['concern'])} |\n\n"
@@ -148,6 +151,7 @@ def render_catalog(catalog: dict, indexed: dict, profiles: dict[str, dict]) -> s
         "",
         "## 회사별 조사 상태",
         "",
+        TABLE_IGNORE,
         "| 지정 회사 | 채택 JD 수 | 상태 | 검색 경로 |",
         "|---|---:|---|---|",
     ]
@@ -161,7 +165,11 @@ def render_catalog(catalog: dict, indexed: dict, profiles: dict[str, dict]) -> s
         jobs = {row["profile_id"]: row for row in source["jobs"]}
         if company["profile_ids"]:
             result.extend(
-                ["| 정확한 공고명 | 직무 분류 | 프로필 | 원문 |", "|---|---|---|---|"]
+                [
+                    TABLE_IGNORE,
+                    "| 정확한 공고명 | 직무 분류 | 프로필 | 원문 |",
+                    "|---|---|---|---|",
+                ]
             )
             for profile_id in company["profile_ids"]:
                 job = jobs[profile_id]

@@ -5,7 +5,7 @@ import type {
   Reflection,
   SupervisorStyle,
   PracticeFocus,
-  ContextPolicy,
+  ContextPolicy
 } from "./types";
 
 export type View = "prepare" | "interview" | "result" | "log" | "experiment";
@@ -62,7 +62,7 @@ export function savedRuntime(raw: unknown): RuntimeDraft | null {
     r.reflectionText,
     r.reflectionAnswer,
     r.known,
-    r.useful,
+    r.useful
   ];
   if (
     !strings.every((v) => typeof v === "string") ||
@@ -77,7 +77,7 @@ export function savedRuntime(raw: unknown): RuntimeDraft | null {
         p &&
         typeof p.profile_id === "string" &&
         typeof p.profile_version === "string" &&
-        typeof p.persona_role === "string",
+        typeof p.persona_role === "string"
     ) ||
     !Number.isInteger(r.index) ||
     r.index < 0 ||
@@ -101,7 +101,7 @@ export function savedRuntime(raw: unknown): RuntimeDraft | null {
         typeof i.text === "string" &&
         typeof i.submission_id === "string" &&
         typeof i.was_known === "boolean" &&
-        typeof i.useful === "boolean",
+        typeof i.useful === "boolean"
     );
   if (
     !reflections(r.reflectionItems) ||

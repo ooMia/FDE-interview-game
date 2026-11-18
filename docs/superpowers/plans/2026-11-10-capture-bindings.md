@@ -32,6 +32,7 @@
 
 Files: new `apps/server/src/server/evaluation/bindings.py`, new `apps/server/tests/evaluation/test_bindings.py`.
 Interface: `async prepare_bindings(folder: Path) -> BindingPreparation` (annotations/context/facts).
+
 - [x] RED tests: actual injected-runtime six-trial run prepares exactly six stable keys and preserves quote/text, blank origin/atoms/gold; incomplete/corrupt run rejected; no network/model calls and no original writes.
 - [x] Implement sealed replay using frozen backend/model identity; source snapshot hash checks when materializing views; derive exact practice criterion frame citations.
 - [x] GREEN targeted tests and whole server suite.
@@ -39,6 +40,7 @@ Interface: `async prepare_bindings(folder: Path) -> BindingPreparation` (annotat
 ### 2. Bind explicit semantic annotations
 
 Interface: `async bind_capture(folder: Path, annotations: BindingSet) -> BindingResult` (Dataset or explicit blocking missing fields, facts).
+
 - [x] RED tests: blank preparation produces INCOMPLETE without Dataset; explicit test-only synthetic span labels bind to six original cases/trials/actions and preserve support=null/unknown; existing evaluate consumes Dataset.
 - [x] RED adversarial tests: stale hash/run, omitted/duplicate/failed-trial annotations, overlap/gap/changed quote/unknown criterion or citation, irrelevant question judgment, incomplete critical/evaluative classifications.
 - [x] Build artifacts from exact captured sources, original runtime exports and declared annotations. Preserve failed trials and original statuses. No automatic gold/CF labels or calibration reuse.
