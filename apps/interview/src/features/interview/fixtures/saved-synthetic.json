@@ -1,0 +1,463 @@
+{
+  "summary": {
+    "interview_id": "6de88707-5871-4b44-8bf9-3865c1535cda",
+    "profile_id": "wanted-375402",
+    "profile_version": "1.0.0",
+    "company": "코리아포트원",
+    "title": "FDE(Forward Deployed Engineer, 3년이상)",
+    "status": "completed",
+    "created_at": "2026-11-13T18:27:18.810926Z"
+  },
+  "snapshot": {
+    "interview_id": "6de88707-5871-4b44-8bf9-3865c1535cda",
+    "profile_id": "wanted-375402",
+    "profile_version": "1.0.0",
+    "status": "completed",
+    "persona": {
+      "persona_id": "workflow-delivery-lead-v1",
+      "role": "고객 업무와 제품 도입을 함께 맡는 가상 엔지니어링 리드",
+      "fictional": true,
+      "objective": "고객의 정산 문제를 이해하고 현장 배포와 안정화까지 완결할 지원자인지 확인한다.",
+      "tone": ["차분하고 구체적으로 묻는다", "기술 이름보다 고객 업무와 결과부터 확인한다"],
+      "questioning_style": [
+        "실제 경험에서는 본인의 결정과 팀의 결정을 구분해 묻는다.",
+        "업무 목표에서 시작해 데이터·구현·배포 결과 순서로 좁힌다.",
+        "새로운 역량 탐색은 정규 질문으로, 현재 발화의 의미 확인은 비정규 질문으로 구분한다."
+      ],
+      "competency_priority": [
+        "workflow-discovery",
+        "production-delivery",
+        "customer-execution",
+        "reusable-productization"
+      ],
+      "clarification_style": "전사를 고치지 않고 불명확한 용어나 데이터의 대상을 원문 표현으로 되묻는다. 확인 대화는 같은 질문 묶음 안에서 진행한다."
+    },
+    "session_config": {
+      "max_regular": 2,
+      "max_followups": 0,
+      "duration_seconds": 900,
+      "context_policy": "source_refs_v1",
+      "supervisor_style": "coach"
+    },
+    "current_question": null,
+    "regular_question_count": 2,
+    "submitted_answers": [
+      {
+        "submission_id": "coach-answer-1",
+        "question_id": "q1",
+        "text": "합성 답변입니다. 고객 요청을 API 입력과 제외할 입력으로 나누어 동료와 문서로 합의했습니다. 저는 예외 응답과 재시도 구현을 담당했습니다. 고객 효과는 아직 검증하지 않아 실제로 확인한 범위와 구분하겠습니다.",
+        "input_mode": "manual",
+        "received_at": "2026-11-13T18:27:23.595251Z"
+      },
+      {
+        "submission_id": "coach-answer-2",
+        "question_id": "q2",
+        "text": "합성 답변입니다. 동일 입력30개에서 실패 응답이 나도 원본이 보존되고 한 번의 재시도로 중복 반영되지 않는지 확인했습니다. 장기 운영이나 실제 고객 지표는 아직 확인하지 않았습니다. 다음에는 같은 조건의 로그 한 묶음으로 재검증하려고 합니다.",
+        "input_mode": "manual",
+        "received_at": "2026-11-13T18:27:35.454814Z"
+      }
+    ],
+    "server_time": "2026-11-13T18:28:56.153716Z",
+    "question_deadline": null,
+    "interview_deadline": "2026-11-13T18:42:18.810926Z",
+    "questions": [
+      {
+        "question_id": "q1",
+        "bundle_id": "b1",
+        "kind": "regular",
+        "text": "Python 고객 API 통합에서 요구와 예외 조건을 문서화하고 두 구현 대안을 비교하셨다고 했는데, 이 과정에서 고객의 재무/정산 업무와 관련된 데이터 흐름이나 문제 정의를 어떻게 접근하셨는지 구체적인 예를 들어 설명해 주시겠어요?",
+        "intent": "workflow-discovery",
+        "bases": [
+          {
+            "kind": "jd",
+            "ref": "E01"
+          },
+          {
+            "kind": "resume",
+            "ref": "합성 QA 이력서입니다. Python 고객 API 통합에서 요구와 예외 조건을 문서화하고 두 구현 대안을 비교했습니다. 동일 입력30개로 실패 시 원본 보존과 재시도를 확인했습니다. 실제 고객 효과는 아직 검증하지 않았습니다."
+          }
+        ]
+      },
+      {
+        "question_id": "q2",
+        "bundle_id": "b2",
+        "kind": "regular",
+        "text": "고객의 재무/정산 업무와 관련된 데이터 흐름을 이해하는 것이 중요하다고 말씀드렸습니다. 지원자께서 언급하신 API 통합 사례에서, 만약 데이터 정합성 문제가 발생했을 때, 그 문제가 '매출 마감'이나 '정산 검증'과 같은 비즈니스 프로세스 상의 어떤 지점에서 발생했는지, 그리고 그 문제의 근본 원인이 무엇이었다고 파악하셨는지 설명해 주실 수 있나요?",
+        "intent": "workflow-discovery",
+        "bases": [
+          {
+            "kind": "jd",
+            "ref": "E01"
+          },
+          {
+            "kind": "resume",
+            "ref": "합성 QA 이력서입니다. Python 고객 API 통합에서 요구와 예외 조건을 문서화하고 두 구현 대안을 비교했습니다. 동일 입력30개로 실패 시 원본 보존과 재시도를 확인했습니다. 실제 고객 효과는 아직 검증하지 않았습니다."
+          }
+        ]
+      }
+    ],
+    "last_error": null,
+    "decisions": [
+      {
+        "question_id": "q1",
+        "submission_id": "coach-answer-1",
+        "action": "transition",
+        "observed_quote": "합성 답변입니다. 고객 요청을 API 입력과 제외할 입력으로 나누어 동료와 문서로 합의했습니다. 저는 예외 응답과 재시도 구현을 담당했습니다. 고객 효과는 아직 검증하지 않아 실제로 확인한 범위와 구분하겠습니다.",
+        "observation": "지원자는 API 통합 과정에서 고객 요청을 나누고 예외 응답 및 재시도 구현을 담당했다고 언급했습니다. 이는 문제 정의 및 구현의 일부를 보여주지만, JD에서 요구하는 '매출 마감·재고 대사·정산 검증의 수작업과 데이터 정합성 문제'와 같은 구체적인 재무/정산 업무의 데이터 흐름 이해에 대한 설명은 부족합니다.",
+        "unknowns": "지원자가 다룬 'API 입력과 제외할 입력'이 JD에서 언급된 '매출 마감·재고 대사·정산 검증'과 같은 고객의 재무/정산 업무와 어떻게 연결되는지, 그리고 이 과정에서 어떤 종류의 데이터 정합성 문제를 해결했는지에 대한 구체적인 설명이 아직 확인되지 않았습니다.",
+        "reason": "현재 답변은 기술적 구현(예외 응답, 재시도)에 초점을 맞추고 있어, JD에서 강조하는 '고객의 재무·정산 업무와 데이터 흐름을 이해하고 해결할 운영 문제'를 정의하는 단계(workflow-discovery)에 대한 깊이 있는 이해를 확인하기 위해 다음 단계의 질문으로 전환하는 것이 적절합니다.",
+        "bases": [
+          {
+            "kind": "jd",
+            "ref": "E01"
+          },
+          {
+            "kind": "jd",
+            "ref": "E02"
+          },
+          {
+            "kind": "resume",
+            "ref": "합성 QA 이력서입니다. Python 고객 API 통합에서 요구와 예외 조건을 문서화하고 두 구현 대안을 비교했습니다. 동일 입력30개로 실패 시 원본 보존과 재시도를 확인했습니다. 실제 고객 효과는 아직 검증하지 않았습니다."
+          },
+          {
+            "kind": "practice",
+            "ref": "workflow-discovery"
+          }
+        ],
+        "request_id": "b3843aa3-ba4e-448d-bc75-a80a92f83aa4"
+      },
+      {
+        "question_id": "q2",
+        "submission_id": "coach-answer-2",
+        "action": "transition",
+        "observed_quote": "합성 답변입니다. 동일 입력30개에서 실패 응답이 나도 원본이 보존되고 한 번의 재시도로 중복 반영되지 않는지 확인했습니다. 장기 운영이나 실제 고객 지표는 아직 확인하지 않았습니다. 다음에는 같은 조건의 로그 한 묶음으로 재검증하려고 합니다.",
+        "observation": "지원자는 API 통합 시 '동일 입력30개에서 실패 응답이 나도 원본이 보존되고 한 번의 재시도로 중복 반영되지 않는지 확인'한 경험을 언급하며, 이는 데이터 정합성 검증의 한 측면을 보여주었으나, 고객의 '매출 마감'이나 '정산 검증'과 같은 비즈니스 프로세스 상의 구체적인 문제 지점이나 근본 원인에 대한 설명은 아직 제공되지 않았습니다.",
+        "unknowns": "데이터 정합성 문제가 발생했을 때, 그것이 '매출 마감'이나 '정산 검증'과 같은 비즈니스 프로세스 상의 어떤 지점에서 발생했는지, 그리고 그 문제의 근본 원인이 무엇이었는지에 대한 구체적인 설명이 아직 확인되지 않았습니다.",
+        "reason": "이전 질문(q2)은 고객의 재무/정산 업무와 관련된 데이터 흐름 이해에 초점을 맞추었으며, 지원자의 답변(A1)은 기술적 검증(원본 보존, 중복 반영 방지)에 머물러 있어, JD에서 요구하는 '매출 마감·재고 대사·정산 검증의 수작업과 데이터 정합성 문제'를 비즈니스 관점에서 어떻게 파악했는지에 대한 심층적인 답변이 부족합니다. 따라서 다음 질문으로 넘어가서 다른 역량을 탐색하는 것이 적절합니다.",
+        "bases": [
+          {
+            "kind": "jd",
+            "ref": "E01"
+          },
+          {
+            "kind": "jd",
+            "ref": "E02"
+          },
+          {
+            "kind": "resume",
+            "ref": "합성 QA 이력서입니다. Python 고객 API 통합에서 요구와 예외 조건을 문서화하고 두 구현 대안을 비교했습니다. 동일 입력30개로 실패 시 원본 보존과 재시도를 확인했습니다. 실제 고객 효과는 아직 검증하지 않았습니다."
+          },
+          {
+            "kind": "practice",
+            "ref": "workflow-discovery"
+          },
+          {
+            "kind": "practice",
+            "ref": "production-delivery"
+          },
+          {
+            "kind": "practice",
+            "ref": "customer-execution"
+          }
+        ],
+        "request_id": "474450a5-399a-4ce4-b6a3-cb7c67455c56"
+      }
+    ],
+    "generation_trace": [
+      {
+        "request_id": "2902163a-4a20-4e3e-91e1-028ba9c96973",
+        "outcome": "returned",
+        "execution": null,
+        "metrics": {
+          "total_duration": 4689093600,
+          "load_duration": 30572100,
+          "prompt_eval_count": 2612,
+          "prompt_eval_cached_count": 0,
+          "prompt_eval_duration": 1669972000,
+          "eval_count": 97,
+          "eval_duration": 2907339000
+        },
+        "input_characters": 7138,
+        "context_policy": "source_refs_v1"
+      },
+      {
+        "request_id": "b3843aa3-ba4e-448d-bc75-a80a92f83aa4",
+        "outcome": "returned",
+        "execution": null,
+        "metrics": {
+          "total_duration": 11724291600,
+          "load_duration": 27568400,
+          "prompt_eval_count": 2884,
+          "prompt_eval_cached_count": 0,
+          "prompt_eval_duration": 1488179000,
+          "eval_count": 490,
+          "eval_duration": 10176538000
+        },
+        "input_characters": 7923,
+        "context_policy": "source_refs_v1"
+      },
+      {
+        "request_id": "474450a5-399a-4ce4-b6a3-cb7c67455c56",
+        "outcome": "returned",
+        "execution": null,
+        "metrics": {
+          "total_duration": 17965915300,
+          "load_duration": 41141200,
+          "prompt_eval_count": 3081,
+          "prompt_eval_cached_count": 0,
+          "prompt_eval_duration": 8489936000,
+          "eval_count": 384,
+          "eval_duration": 9368303000
+        },
+        "input_characters": 8320,
+        "context_policy": "source_refs_v1"
+      }
+    ]
+  },
+  "result": {
+    "interview_id": "6de88707-5871-4b44-8bf9-3865c1535cda",
+    "outcome": "deferred",
+    "score": null,
+    "assessments": [],
+    "feedback": null,
+    "questions": [
+      {
+        "question_id": "q1",
+        "bundle_id": "b1",
+        "kind": "regular",
+        "text": "Python 고객 API 통합에서 요구와 예외 조건을 문서화하고 두 구현 대안을 비교하셨다고 했는데, 이 과정에서 고객의 재무/정산 업무와 관련된 데이터 흐름이나 문제 정의를 어떻게 접근하셨는지 구체적인 예를 들어 설명해 주시겠어요?",
+        "intent": "workflow-discovery",
+        "bases": [
+          {
+            "kind": "jd",
+            "ref": "E01"
+          },
+          {
+            "kind": "resume",
+            "ref": "합성 QA 이력서입니다. Python 고객 API 통합에서 요구와 예외 조건을 문서화하고 두 구현 대안을 비교했습니다. 동일 입력30개로 실패 시 원본 보존과 재시도를 확인했습니다. 실제 고객 효과는 아직 검증하지 않았습니다."
+          }
+        ]
+      },
+      {
+        "question_id": "q2",
+        "bundle_id": "b2",
+        "kind": "regular",
+        "text": "고객의 재무/정산 업무와 관련된 데이터 흐름을 이해하는 것이 중요하다고 말씀드렸습니다. 지원자께서 언급하신 API 통합 사례에서, 만약 데이터 정합성 문제가 발생했을 때, 그 문제가 '매출 마감'이나 '정산 검증'과 같은 비즈니스 프로세스 상의 어떤 지점에서 발생했는지, 그리고 그 문제의 근본 원인이 무엇이었다고 파악하셨는지 설명해 주실 수 있나요?",
+        "intent": "workflow-discovery",
+        "bases": [
+          {
+            "kind": "jd",
+            "ref": "E01"
+          },
+          {
+            "kind": "resume",
+            "ref": "합성 QA 이력서입니다. Python 고객 API 통합에서 요구와 예외 조건을 문서화하고 두 구현 대안을 비교했습니다. 동일 입력30개로 실패 시 원본 보존과 재시도를 확인했습니다. 실제 고객 효과는 아직 검증하지 않았습니다."
+          }
+        ]
+      }
+    ],
+    "submitted_answers": [
+      {
+        "submission_id": "coach-answer-1",
+        "question_id": "q1",
+        "text": "합성 답변입니다. 고객 요청을 API 입력과 제외할 입력으로 나누어 동료와 문서로 합의했습니다. 저는 예외 응답과 재시도 구현을 담당했습니다. 고객 효과는 아직 검증하지 않아 실제로 확인한 범위와 구분하겠습니다.",
+        "input_mode": "manual",
+        "received_at": "2026-11-13T18:27:23.595251Z"
+      },
+      {
+        "submission_id": "coach-answer-2",
+        "question_id": "q2",
+        "text": "합성 답변입니다. 동일 입력30개에서 실패 응답이 나도 원본이 보존되고 한 번의 재시도로 중복 반영되지 않는지 확인했습니다. 장기 운영이나 실제 고객 지표는 아직 확인하지 않았습니다. 다음에는 같은 조건의 로그 한 묶음으로 재검증하려고 합니다.",
+        "input_mode": "manual",
+        "received_at": "2026-11-13T18:27:35.454814Z"
+      }
+    ],
+    "decisions": [
+      {
+        "question_id": "q1",
+        "submission_id": "coach-answer-1",
+        "action": "transition",
+        "observed_quote": "합성 답변입니다. 고객 요청을 API 입력과 제외할 입력으로 나누어 동료와 문서로 합의했습니다. 저는 예외 응답과 재시도 구현을 담당했습니다. 고객 효과는 아직 검증하지 않아 실제로 확인한 범위와 구분하겠습니다.",
+        "observation": "지원자는 API 통합 과정에서 고객 요청을 나누고 예외 응답 및 재시도 구현을 담당했다고 언급했습니다. 이는 문제 정의 및 구현의 일부를 보여주지만, JD에서 요구하는 '매출 마감·재고 대사·정산 검증의 수작업과 데이터 정합성 문제'와 같은 구체적인 재무/정산 업무의 데이터 흐름 이해에 대한 설명은 부족합니다.",
+        "unknowns": "지원자가 다룬 'API 입력과 제외할 입력'이 JD에서 언급된 '매출 마감·재고 대사·정산 검증'과 같은 고객의 재무/정산 업무와 어떻게 연결되는지, 그리고 이 과정에서 어떤 종류의 데이터 정합성 문제를 해결했는지에 대한 구체적인 설명이 아직 확인되지 않았습니다.",
+        "reason": "현재 답변은 기술적 구현(예외 응답, 재시도)에 초점을 맞추고 있어, JD에서 강조하는 '고객의 재무·정산 업무와 데이터 흐름을 이해하고 해결할 운영 문제'를 정의하는 단계(workflow-discovery)에 대한 깊이 있는 이해를 확인하기 위해 다음 단계의 질문으로 전환하는 것이 적절합니다.",
+        "bases": [
+          {
+            "kind": "jd",
+            "ref": "E01"
+          },
+          {
+            "kind": "jd",
+            "ref": "E02"
+          },
+          {
+            "kind": "resume",
+            "ref": "합성 QA 이력서입니다. Python 고객 API 통합에서 요구와 예외 조건을 문서화하고 두 구현 대안을 비교했습니다. 동일 입력30개로 실패 시 원본 보존과 재시도를 확인했습니다. 실제 고객 효과는 아직 검증하지 않았습니다."
+          },
+          {
+            "kind": "practice",
+            "ref": "workflow-discovery"
+          }
+        ],
+        "request_id": "b3843aa3-ba4e-448d-bc75-a80a92f83aa4"
+      },
+      {
+        "question_id": "q2",
+        "submission_id": "coach-answer-2",
+        "action": "transition",
+        "observed_quote": "합성 답변입니다. 동일 입력30개에서 실패 응답이 나도 원본이 보존되고 한 번의 재시도로 중복 반영되지 않는지 확인했습니다. 장기 운영이나 실제 고객 지표는 아직 확인하지 않았습니다. 다음에는 같은 조건의 로그 한 묶음으로 재검증하려고 합니다.",
+        "observation": "지원자는 API 통합 시 '동일 입력30개에서 실패 응답이 나도 원본이 보존되고 한 번의 재시도로 중복 반영되지 않는지 확인'한 경험을 언급하며, 이는 데이터 정합성 검증의 한 측면을 보여주었으나, 고객의 '매출 마감'이나 '정산 검증'과 같은 비즈니스 프로세스 상의 구체적인 문제 지점이나 근본 원인에 대한 설명은 아직 제공되지 않았습니다.",
+        "unknowns": "데이터 정합성 문제가 발생했을 때, 그것이 '매출 마감'이나 '정산 검증'과 같은 비즈니스 프로세스 상의 어떤 지점에서 발생했는지, 그리고 그 문제의 근본 원인이 무엇이었는지에 대한 구체적인 설명이 아직 확인되지 않았습니다.",
+        "reason": "이전 질문(q2)은 고객의 재무/정산 업무와 관련된 데이터 흐름 이해에 초점을 맞추었으며, 지원자의 답변(A1)은 기술적 검증(원본 보존, 중복 반영 방지)에 머물러 있어, JD에서 요구하는 '매출 마감·재고 대사·정산 검증의 수작업과 데이터 정합성 문제'를 비즈니스 관점에서 어떻게 파악했는지에 대한 심층적인 답변이 부족합니다. 따라서 다음 질문으로 넘어가서 다른 역량을 탐색하는 것이 적절합니다.",
+        "bases": [
+          {
+            "kind": "jd",
+            "ref": "E01"
+          },
+          {
+            "kind": "jd",
+            "ref": "E02"
+          },
+          {
+            "kind": "resume",
+            "ref": "합성 QA 이력서입니다. Python 고객 API 통합에서 요구와 예외 조건을 문서화하고 두 구현 대안을 비교했습니다. 동일 입력30개로 실패 시 원본 보존과 재시도를 확인했습니다. 실제 고객 효과는 아직 검증하지 않았습니다."
+          },
+          {
+            "kind": "practice",
+            "ref": "workflow-discovery"
+          },
+          {
+            "kind": "practice",
+            "ref": "production-delivery"
+          },
+          {
+            "kind": "practice",
+            "ref": "customer-execution"
+          }
+        ],
+        "request_id": "474450a5-399a-4ce4-b6a3-cb7c67455c56"
+      }
+    ],
+    "pre_reflections": ["합성 사전 인식: 확인 범위를 구분해 설명하기"],
+    "reflections": [],
+    "reflection_submitted": true,
+    "practice_feedback": [],
+    "final_feedback": {
+      "status": "ready",
+      "content": {
+        "summary": "면접 연습에서 지원자는 API 통합 경험을 바탕으로 예외 처리 및 재시도 로직 구현에 대해 설명했습니다. 그러나 JD에서 강조하는 '매출 마감, 재고 대사, 정산 검증'과 같은 고객의 재무/정산 업무의 데이터 흐름이나 근본적인 비즈니스 문제 정의에 대한 구체적인 연결고리를 제시하는 데 어려움을 겪었습니다. 답변들은 기술적 구현(예외 응답, 중복 방지)에 초점을 맞추었으나, 이 기술적 검증이 고객의 운영 문제 해결에 어떻게 기여했는지에 대한 깊이 있는 설명이 부족했습니다.",
+        "reviews": [
+          {
+            "submission_id": "coach-answer-1",
+            "question_id": "q1",
+            "opinion": "API 입력/제외 항목을 나누고 동료와 합의한 점은 협업과 요구사항 정의의 시작을 보여줍니다. 하지만 이 과정이 JD가 요구하는 '재무/정산 업무'의 복잡한 데이터 흐름을 파악하는 단계(Workflow Discovery)로 어떻게 확장되었는지에 대한 설명이 부족합니다. 기술적 구현(예외/재시도)에 집중되어 있어, 문제 정의의 깊이가 확인되지 않았습니다.",
+            "criteria": [
+              {
+                "criterion": "specificity",
+                "rating": "partial",
+                "rationale": "API 입력/제외 항목을 나누었다는 구체적인 행동은 있으나, 이것이 '매출 마감'이나 '정산 검증'과 같은 비즈니스 맥락에서 어떤 구체적인 데이터 흐름을 다루었는지에 대한 설명은 부족합니다."
+              },
+              {
+                "criterion": "reasoning",
+                "rating": "not_observed",
+                "rationale": "왜 해당 방식으로 나누고 합의했는지, 혹은 다른 대안(예: 전체 데이터 흐름을 먼저 파악하는 것)을 고려했는지에 대한 선택 이유 설명이 확인되지 않았습니다."
+              },
+              {
+                "criterion": "verification",
+                "rating": "partial",
+                "rationale": "동료와 문서로 합의했다는 과정은 있으나, 이 합의된 내용이 실제 고객의 '성공 조건'을 어떻게 검증했는지에 대한 확인 방법론은 명확히 제시되지 않았습니다."
+              }
+            ],
+            "evidence": [
+              {
+                "submission_id": "coach-answer-1",
+                "question_id": "q1",
+                "quote": "합성 답변입니다. 고객 요청을 API 입력과 제외할 입력으로 나누어 동료와 문서로 합의했습니다. 저는 예외 응답과 재시도 구현을 담당했습니다. 고객 효과는 아직 검증하지 않아 실제로 확인한 범위와 구분하겠습니다."
+              }
+            ]
+          },
+          {
+            "submission_id": "coach-answer-2",
+            "question_id": "q2",
+            "opinion": "동일 입력 30개 테스트를 통해 '원본 보존'과 '중복 반영 방지'를 확인한 것은 데이터 정합성 검증의 기본적인 단계를 수행했음을 보여줍니다. 이는 Production Delivery 측면에서 긍정적입니다. 다만, 이 검증이 고객의 '매출 마감'이나 '정산 검증'이라는 비즈니스 프로세스 상의 '어떤 지점'에서 발생한 문제인지, 그리고 그 '근본 원인'이 무엇이었는지에 대한 비즈니스적 해석이 빠져 있어, Workflow Discovery 역량 측면에서는 깊이가 부족합니다.",
+            "criteria": [
+              {
+                "criterion": "specificity",
+                "rating": "partial",
+                "rationale": "테스트 조건(동일 입력 30개)과 검증 결과(원본 보존, 중복 방지)는 구체적이나, 이 문제가 발생한 비즈니스 프로세스(매출 마감, 정산 검증)의 특정 지점과 연결 짓는 구체성은 부족합니다."
+              },
+              {
+                "criterion": "reasoning",
+                "rating": "not_observed",
+                "rationale": "왜 이 시점에서 '원본 보존'이 가장 중요한 해결책이었는지, 혹은 다른 해결책(예: 데이터 재처리 로직 변경)을 고려하지 않은 이유에 대한 논리적 설명이 확인되지 않았습니다."
+              },
+              {
+                "criterion": "verification",
+                "rating": "partial",
+                "rationale": "로그 한 묶음으로 재검증하겠다는 계획은 향후 검증 방법론을 제시한 것으로 볼 수 있으나, 현재 경험에서 '어떻게' 근본 원인을 파악했는지에 대한 검증 과정 설명은 미흡합니다."
+              }
+            ],
+            "evidence": [
+              {
+                "submission_id": "coach-answer-2",
+                "question_id": "q2",
+                "quote": "합성 답변입니다. 동일 입력30개에서 실패 응답이 나도 원본이 보존되고 한 번의 재시도로 중복 반영되지 않는지 확인했습니다. 장기 운영이나 실제 고객 지표는 아직 확인하지 않았습니다. 다음에는 같은 조건의 로그 한 묶음으로 재검증하려고 합니다."
+              }
+            ]
+          }
+        ],
+        "strengths": [
+          {
+            "message": "기술적 구현에 대한 이해도가 확인되었습니다. 예외 응답 처리, 재시도 로직 구현, 그리고 데이터 중복 방지 검증(동일 입력 30개 테스트)과 같은 구체적인 엔지니어링 활동을 수행했음을 보여주셨습니다. 이는 'Production Delivery' 역량의 기초를 갖추고 있음을 시사합니다.",
+            "evidence": [
+              {
+                "submission_id": "coach-answer-2",
+                "question_id": "q2",
+                "quote": "합성 답변입니다. 동일 입력30개에서 실패 응답이 나도 원본이 보존되고 한 번의 재시도로 중복 반영되지 않는지 확인했습니다. 장기 운영이나 실제 고객 지표는 아직 확인하지 않았습니다. 다음에는 같은 조건의 로그 한 묶음으로 재검증하려고 합니다."
+              }
+            ]
+          }
+        ],
+        "improvements": [
+          {
+            "message": "가장 중요한 보완점은 '기술적 구현'과 '비즈니스 문제 정의' 사이의 연결고리를 강화하는 것입니다. JD는 단순히 코드를 짜는 것을 넘어, 고객의 '재무/정산'이라는 복잡한 운영 문제를 기술적으로 어떻게 정의하고 해결했는지를 요구합니다. 다음 답변에서는 '무엇을(What)' 해결했는지(기술적 행위)보다 '왜(Why)' 그 문제가 발생했고, 그 문제가 비즈니스적으로 어떤 영향을 미쳤는지(운영적 맥락)를 먼저 설명하는 연습이 필요합니다.",
+            "evidence": [
+              {
+                "submission_id": "coach-answer-1",
+                "question_id": "q1",
+                "quote": "합성 답변입니다. 고객 요청을 API 입력과 제외할 입력으로 나누어 동료와 문서로 합의했습니다. 저는 예외 응답과 재시도 구현을 담당했습니다. 고객 효과는 아직 검증하지 않아 실제로 확인한 범위와 구분하겠습니다."
+              },
+              {
+                "submission_id": "coach-answer-2",
+                "question_id": "q2",
+                "quote": "합성 답변입니다. 동일 입력30개에서 실패 응답이 나도 원본이 보존되고 한 번의 재시도로 중복 반영되지 않는지 확인했습니다. 장기 운영이나 실제 고객 지표는 아직 확인하지 않았습니다. 다음에는 같은 조건의 로그 한 묶음으로 재검증하려고 합니다."
+              }
+            ]
+          }
+        ],
+        "next_steps": [
+          {
+            "message": "다음 연습에서는 'Workflow Discovery' 역량을 집중적으로 훈련해 봅시다. 만약 고객이 '매출이 맞지 않는다'고 했을 때, 바로 코드를 짜기 전에 '누구에게, 어떤 데이터를, 어떤 기준으로, 언제까지' 확인해야 하는지 구조화하는 연습을 해보세요. 예를 들어, '매출 마감' 시점의 데이터 흐름을 도식화하고, 각 단계에서 발생 가능한 데이터 불일치 지점(예: 주문 시스템 vs. 정산 시스템)을 정의하는 방식으로 접근해 보는 것이 좋습니다.",
+            "evidence": [
+              {
+                "submission_id": "coach-answer-1",
+                "question_id": "q1",
+                "quote": "합성 답변입니다. 고객 요청을 API 입력과 제외할 입력으로 나누어 동료와 문서로 합의했습니다. 저는 예외 응답과 재시도 구현을 담당했습니다. 고객 효과는 아직 검증하지 않아 실제로 확인한 범위와 구분하겠습니다."
+              },
+              {
+                "submission_id": "coach-answer-2",
+                "question_id": "q2",
+                "quote": "합성 답변입니다. 동일 입력30개에서 실패 응답이 나도 원본이 보존되고 한 번의 재시도로 중복 반영되지 않는지 확인했습니다. 장기 운영이나 실제 고객 지표는 아직 확인하지 않았습니다. 다음에는 같은 조건의 로그 한 묶음으로 재검증하려고 합니다."
+              }
+            ]
+          }
+        ],
+        "limitations": [
+          "제공된 답변들은 합성된 답변이므로, 실제 경험의 깊이나 맥락을 완전히 파악하기 어렵습니다. 평가의 범위는 제시된 답변의 내용에 국한됩니다."
+        ]
+      },
+      "error": null,
+      "request_id": "8ed9c8bd-3e10-41cd-a1c0-bd24724d43fb"
+    }
+  }
+}

@@ -6,6 +6,7 @@ literal answer quotes and turn limits before committing any state changes.
 
 import asyncio
 import json
+import unicodedata
 from dataclasses import dataclass
 from typing import Literal, Protocol
 from uuid import uuid4
@@ -13,9 +14,9 @@ from uuid import uuid4
 from fde_profile import JobProfile
 from pydantic import Field, ValidationError
 
+from .interview_context import ContextPolicy, context_instruction, project_context
 from .interview_sources import (
-    SOURCE_INSTRUCTION,
-    model_sources,
+    SOURCE_INSTRUCTION_BOUNDED,
     resolve_value,
     source_catalog,
     wire_model,
@@ -50,6 +51,20 @@ Return only the exact structured JSON requested; no prose outside the JSON.
 
 class InterviewDecisionError(ValueError):
     """Generated interview content cannot be accepted without inventing evidence."""
+
+
+class RepeatedQuestionError(InterviewDecisionError):
+    def __init__(self, question_id: str) -> None:
+        super().__init__("Question repeats an earlier question")
+        self.question_id = question_id
+
+
+def _question_key(text: str) -> str:
+    """Compare fresh questions without punctuation, spacing or case differences."""
+    return "".join(
+        char for char in unicodedata.normalize("NFC", text).casefold()
+        if not char.isspace() and not unicodedata.category(char).startswith("P")
+    )
 
 
 class Basis(Contract):
@@ -107,6 +122,46 @@ class InterviewModel(Protocol):
     async def chat(self, body: ExperimentRequest) -> ExperimentResult: ...
 
 
+def practice_context(profile: JobProfile) -> dict[str, object]:
+    """Exact fictional practice policy shared by generation and export review."""
+    return {
+        "fictional": True,
+        "tone": list(profile.persona.tone),
+        "questioning_style": list(profile.persona.questioning_style),
+        "competency_priority": list(profile.persona.priority_competency_ids),
+        "reactions": profile.persona.reactions.model_dump(),
+        "clarification_style": profile.persona.clarification_style,
+        "question_quality_review": {
+            "relevant": "JD 또는 명시한 연습 기준과 관련 있는가",
+            "context_aware": "지원 자료와 누적 대화의 맥락을 반영하는가",
+            "open": "경험과 판단 근거를 설명할 여지가 있는가",
+            "non_redundant": "이미 말한 내용의 반복보다 추가 정보 가치가 있는가",
+            "grounded": "질문의 사실 전제와 출처가 제공 자료에 있는가",
+            "non_deficit_seeking": "미언급·모호함을 능력 부족으로 단정하지 않는가",
+        },
+        "review_status": "연습용 검토 항목 · 의미 정확성 미검증 · 점수 아님",
+        "persona_role": profile.persona.role,
+        "objective": profile.persona.objective,
+        "competencies": [
+            {
+                "id": item.id,
+                "name": item.name,
+                "signals": item.observable_signals,
+                "evidence_refs": item.evidence_refs,
+            }
+            for item in profile.competencies
+        ],
+        "sample_questions": [
+            {
+                "prompt": item.prompt,
+                "observe": item.observe,
+                "evidence_refs": item.evidence_refs,
+            }
+            for item in profile.sample_questions
+        ],
+    }
+
+
 class InterviewLoop:
     """Session-local state. Caller owns lifetime; no I/O except the injected model.
 
@@ -123,11 +178,14 @@ class InterviewLoop:
         *,
         max_regular: int = 3,
         max_followups: int = 2,
+        context_policy: ContextPolicy = "full",
     ) -> None:
         if not 1 <= max_regular <= 3 or not 0 <= max_followups <= 2:
             raise ValueError("PoC limits: 1-3 regular and 0-2 followup questions")
         if not materials_text.strip():
             raise ValueError("The PoC requires one nonempty resume text")
+        context_instruction(context_policy)
+        self.context_policy: ContextPolicy = context_policy
         self.profile = profile.model_copy(deep=True)
         self.materials_text = materials_text
         self.config = config.model_copy(deep=True)
@@ -160,27 +218,7 @@ class InterviewLoop:
                     for item in self.profile.role_goals
                 ],
             },
-            "practice_only": {
-                "persona_role": self.profile.persona.role,
-                "objective": self.profile.persona.objective,
-                "competencies": [
-                    {
-                        "id": item.id,
-                        "name": item.name,
-                        "signals": item.observable_signals,
-                        "evidence_refs": item.evidence_refs,
-                    }
-                    for item in self.profile.competencies
-                ],
-                "sample_questions": [
-                    {
-                        "prompt": item.prompt,
-                        "observe": item.observe,
-                        "evidence_refs": item.evidence_refs,
-                    }
-                    for item in self.profile.sample_questions
-                ],
-            },
+            "practice_only": practice_context(self.profile),
             "resume_unverified": self.materials_text,
             "transcript": [
                 {
@@ -214,15 +252,15 @@ class InterviewLoop:
         catalog = source_catalog(
             self.profile, self.materials_text, str(task.get("latest_answer", ""))
         )
-        context = self._context()
-        context["source_catalog"] = model_sources(catalog)
+        context = project_context(self._context(), catalog, self.context_policy)
         decision = expected_type is DecisionDraft
         terminal = (
             self.regular_count >= self.max_regular
             and self.followup_count >= self.max_followups
         )
         schema = wire_model(
-            catalog, decision=decision, terminal=terminal
+            catalog, decision=decision, terminal=terminal, bounded=True,
+            replace_question="retry_feedback" in task,
         ).model_json_schema()
         if decision:
             schema["properties"]["action"]["enum"] = task["allowed_actions"]
@@ -236,7 +274,8 @@ class InterviewLoop:
                     ChatMessage(
                         role="system",
                         content=_SYSTEM
-                        + SOURCE_INSTRUCTION
+                        + SOURCE_INSTRUCTION_BOUNDED
+                        + context_instruction(self.context_policy)
                         + "\nAdditional interviewer style (not evidence):\n"
                         + self.config.system_prompt,
                     ),
@@ -245,6 +284,9 @@ class InterviewLoop:
                         content=json.dumps(
                             {"context": context, "task": task},
                             ensure_ascii=False,
+                            separators=(",", ":")
+                            if self.context_policy == "source_refs_v1"
+                            else None,
                         ),
                     ),
                 ],
@@ -260,11 +302,25 @@ class InterviewLoop:
             raise InterviewDecisionError("Model response has a different request ID")
         try:
             value = expected_type.model_validate(
-                resolve_value(result.value, catalog, decision=decision)
+                resolve_value(result.value, catalog, decision=decision, bounded=True)
             )
         except ValidationError as exc:
             raise InterviewDecisionError("Invalid structured interview output") from exc
+        self._check_fresh_question(value, result.value)
         return value, request_id
+
+    def _check_fresh_question(
+        self, value: QuestionDraft | DecisionDraft, raw: object
+    ) -> None:
+        # Historical exports and literal adapters retain their original contract.
+        if not isinstance(raw, dict) or not {"jd_ref", "answer_ref"} & raw.keys():
+            return
+        question = value.next_question if isinstance(value, DecisionDraft) else value
+        if question is not None:
+            key = _question_key(question.text)
+            for previous in self.questions:
+                if _question_key(previous.text) == key:
+                    raise RepeatedQuestionError(previous.question_id)
 
     def _check_bases(self, bases: list[Basis], *, initial: bool = False) -> None:
         evidence_ids = {e.id for e in self.profile.evidence}
@@ -326,7 +382,12 @@ class InterviewLoop:
             return question
 
     async def submit_answer(
-        self, question_id: str, submission_id: str, text: str
+        self,
+        question_id: str,
+        submission_id: str,
+        text: str,
+        *,
+        repeated_question_id: str | None = None,
     ) -> InterviewQuestion | None:
         async with self._lock:
             if self.status != "active" or self.current_question is None:
@@ -341,22 +402,31 @@ class InterviewLoop:
             allowed: list[Action] = ["transition"]
             if self.followup_count < self.max_followups:
                 allowed = ["confirm", "deepen", "transition"]
-            response, request_id = await self._generate(
-                DecisionDraft,
-                {
-                    "operation": "observe_and_decide",
-                    "latest_answer": text,
-                    "active_question_id": question_id,
-                    "active_question_intent": current.intent,
-                    "allowed_actions": allowed,
-                    "instruction": (
-                        "Cite an EXACT span of latest_answer, describe uncertainty without "
-                        "a deficiency verdict, choose one allowed action. For confirm/deepen "
-                        "produce a grounded followup. For transition, either produce the next "
-                        "grounded regular question if slots remain, or null to end."
-                    ),
-                },
-            )
+            task: dict[str, object] = {
+                "operation": "observe_and_decide",
+                "latest_answer": text,
+                "active_question_id": question_id,
+                "active_question_intent": current.intent,
+                "allowed_actions": allowed,
+                "instruction": (
+                    "Cite an EXACT span of latest_answer, describe uncertainty "
+                    "without a deficiency verdict, choose one allowed action. "
+                    "For confirm/deepen produce a grounded followup. For "
+                    "transition, either produce the next grounded regular "
+                    "question if slots remain, or null to end."
+                ),
+            }
+            if repeated_question_id is not None:
+                task["retry_feedback"] = (
+                    f"Discard the repeated draft ({repeated_question_id}). "
+                    "The question must start with a short exact quote from the "
+                    "last answer. If they said a condition was untested, use "
+                    "this replacement: ‘<exact untested condition>’이라고 하셨는데, "
+                    "그 조건을 처음 시험한다면 무엇부터 고정하시겠습니까? "
+                    "Otherwise ask for a single unexplained decision. Do not "
+                    "use example prompts or ask again about demonstrated impact."
+                )
+            response, request_id = await self._generate(DecisionDraft, task)
             if not isinstance(response, DecisionDraft):
                 raise InterviewDecisionError("Expected answer decision")
             if response.action not in allowed:

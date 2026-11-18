@@ -37,6 +37,7 @@ def restore_loop(
         model,
         max_regular=config.max_regular,
         max_followups=config.max_followups,
+        context_policy=config.context_policy,
     )
     loop.interview_id = snapshot.interview_id
     for q in questions:

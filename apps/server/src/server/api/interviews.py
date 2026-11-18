@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, Request
 from fde_profile import JobProfile
 
 from ..interview_sessions import InterviewOperationError, InterviewSessions
-from ..ollama_gateway import OllamaGateway, get_ollama_gateway
+from ..model_gateway import ModelGateway, get_model_gateway
 from ..ollama_types import Identifier
 from ..settings import get_settings
 from .contracts import (
@@ -38,7 +38,7 @@ async def get_sessions(request: Request) -> InterviewSessions:
 
 Sessions = Annotated[InterviewSessions, Depends(get_sessions)]
 Profiles = Annotated[list[JobProfile], Depends(get_profiles)]
-Gateway = Annotated[OllamaGateway, Depends(get_ollama_gateway)]
+Gateway = Annotated[ModelGateway, Depends(get_model_gateway)]
 
 
 @router.get("", response_model=list[InterviewSummary])

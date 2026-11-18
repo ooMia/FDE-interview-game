@@ -12,7 +12,7 @@ import json
 from collections.abc import Callable
 from copy import deepcopy
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any, Literal
 from uuid import uuid4
@@ -24,6 +24,7 @@ from .api.contracts import (
     ApiError,
     DecisionTrace,
     FinalFeedbackState,
+    GenerationTrace,
     InterviewCreate,
     InterviewResult,
     InterviewSnapshot,
@@ -31,16 +32,36 @@ from .api.contracts import (
     PersonaView,
     Question,
     ReflectionSubmit,
+    SessionConfigView,
     SubmittedAnswer,
 )
 from .interview_feedback import practice_feedback
-from .interview_loop import InterviewDecisionError, InterviewLoop, InterviewModel
+from .interview_loop import (
+    InterviewDecisionError,
+    InterviewLoop,
+    InterviewModel,
+    RepeatedQuestionError,
+)
 from .interview_recovery import restore_loop
 from .interview_storage import InterviewStorageError, InterviewStore, StoredInterview
 from .ollama_gateway import OllamaCallError, observe_responses
-from .ollama_types import ExperimentRequest, ExperimentResult
+from .ollama_types import (
+    ExperimentRequest,
+    ExperimentResult,
+    GenerationMetrics,
+    ProviderExecution,
+)
 from .supervisor_feedback import request as feedback_request
 from .supervisor_feedback import resolve as resolve_feedback
+
+DEADLINE_MESSAGE = (
+    "면접 제한 시간이 지났습니다. 최대 15분 안에서 진행하며, "
+    "전송한 답변과 기록은 보존했습니다. 새 면접을 시작해 주세요."
+)
+
+
+class InterviewDeadlineElapsed(Exception):
+    """A response arrived outside its session's absolute generation budget."""
 
 
 class InterviewOperationError(ValueError):
@@ -66,17 +87,27 @@ class Session:
     model_calls: list[dict[str, Any]] = field(default_factory=list)
     resume_requests: list[str] = field(default_factory=list)
     created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
+    deadline_expired: bool = False
+
+    @property
+    def deadline(self) -> datetime:
+        return self.created_at + timedelta(seconds=self.body.duration_seconds)
 
 
 class RecordedModel:
     def __init__(
-        self, model: InterviewModel, session: Session, persist: Callable[[], None]
+        self,
+        model: InterviewModel,
+        session: Session,
+        persist: Callable[[], None],
+        clock: Callable[[], datetime],
     ) -> None:
         self.model = model
         self.session = session
         self.persist = persist
+        self.clock = clock
 
-    async def chat(self, body: ExperimentRequest) -> ExperimentResult:
+    def _constrain_request(self, body: ExperimentRequest) -> ExperimentRequest:
         # Match constrained decoding to the loop's existing runtime limits.
         # Validation still rejects noncompliant providers; never rewrite output.
         body = body.model_copy(deep=True)
@@ -89,6 +120,26 @@ class RecordedModel:
                 action["enum"] = ["transition"]
                 if loop.regular_count >= loop.max_regular:
                     properties["next_question"] = {"type": "null"}
+        return body
+
+    async def _within_deadline(self, body: ExperimentRequest) -> ExperimentResult:
+        remaining = (self.session.deadline - self.clock()).total_seconds()
+        if remaining <= 0:
+            raise InterviewDeadlineElapsed
+        budget = asyncio.timeout(remaining)
+        try:
+            async with budget:
+                response = await self.model.chat(body)
+        except TimeoutError:
+            if budget.expired():
+                raise InterviewDeadlineElapsed from None
+            raise
+        if budget.expired() or self.clock() >= self.session.deadline:
+            raise InterviewDeadlineElapsed
+        return response
+
+    async def chat(self, body: ExperimentRequest) -> ExperimentResult:
+        body = self._constrain_request(body)
         record: dict[str, Any] = {
             "request": body.model_dump(mode="json"),
             "started_at": datetime.now(UTC).isoformat(),
@@ -98,18 +149,23 @@ class RecordedModel:
         self.session.model_calls.append(record)
         self.persist()
         try:
-            response = await self.model.chat(body)
+            response = await self._within_deadline(body)
             record["response"] = response.model_dump(mode="json")
+            if response.execution is not None:
+                record["execution"] = response.execution.model_dump(mode="json")
             if self.session.interrupted:
                 raise asyncio.CancelledError
             record["outcome"] = "returned"
             return response
-        except asyncio.CancelledError:
+        except (asyncio.CancelledError, InterviewDeadlineElapsed):
             record["outcome"] = "cancelled"
             raise
         except Exception as exc:
             record["outcome"] = "error"
             record["error_type"] = type(exc).__name__
+            execution = getattr(exc, "execution", None)
+            if isinstance(execution, ProviderExecution):
+                record["execution"] = execution.model_dump(mode="json")
             raise
         finally:
             record["finished_at"] = datetime.now(UTC).isoformat()
@@ -118,9 +174,14 @@ class RecordedModel:
 
 class InterviewSessions:
     def __init__(
-        self, *, db_path: Path | None = None, retry_delay: float = 1.0
+        self,
+        *,
+        db_path: Path | None = None,
+        retry_delay: float = 1.0,
+        clock: Callable[[], datetime] | None = None,
     ) -> None:
         self._retry_delay = retry_delay
+        self._clock = clock or (lambda: datetime.now(UTC))
         self._sessions: dict[str, Session] = {}
         self._creations: dict[str, tuple[str, str]] = {}
         self._store = InterviewStore(db_path) if db_path is not None else None
@@ -235,10 +296,13 @@ class InterviewSessions:
             model,
             max_regular=body.max_regular,
             max_followups=body.max_followups,
+            context_policy=body.context_policy,
         )
-        session = Session(body=body.model_copy(deep=True), loop=loop)
+        session = Session(
+            body=body.model_copy(deep=True), loop=loop, created_at=self._clock()
+        )
         loop.model = RecordedModel(
-            model, session, lambda: self._persist(loop.interview_id)
+            model, session, lambda: self._persist(loop.interview_id), self._clock
         )
         self._sessions[loop.interview_id] = session
         if body.creation_id:
@@ -247,6 +311,116 @@ class InterviewSessions:
         session.task = asyncio.create_task(self._generate(session))
         return self.get(loop.interview_id)
 
+    def _expire(self, session: Session, *, force: bool = False) -> bool:
+        if (
+            session.deadline_expired
+            or session.loop.status == "completed"
+            or (not force and self._clock() < session.deadline)
+        ):
+            return False
+        session.deadline_expired = True
+        session.interrupted = True
+        session.retry_pending = False
+        session.error = ApiError(code="conflict", message=DEADLINE_MESSAGE)
+        if session.task and session.task is not asyncio.current_task():
+            session.task.cancel()
+        return True
+
+    def _require_time(self, session: Session) -> None:
+        if self._expire(session) or session.deadline_expired:
+            self._persist(session.loop.interview_id)
+            raise InterviewOperationError(DEADLINE_MESSAGE)
+
+    @staticmethod
+    def _session_config(body: InterviewCreate) -> SessionConfigView:
+        return SessionConfigView(
+            max_regular=body.max_regular,
+            max_followups=body.max_followups,
+            duration_seconds=body.duration_seconds,
+            context_policy=body.context_policy,
+            supervisor_style=body.supervisor_style,
+        )
+
+    @staticmethod
+    def _execution(call: dict[str, Any]) -> ProviderExecution | None:
+        value = call.get("execution")
+        if value is None and isinstance(call.get("response"), dict):
+            value = call["response"].get("execution")
+        if value is None:
+            return None
+        try:
+            return ProviderExecution.model_validate(value)
+        except ValueError:
+            return None
+
+    @classmethod
+    def _generation_trace(cls, calls: list[dict[str, Any]]) -> list[GenerationTrace]:
+        traces = []
+        for call in calls:
+            request = call["request"]
+            messages = request.get("request", {}).get("messages", [])
+            contents = [message.get("content") for message in messages]
+            characters = (
+                sum(len(content) for content in contents)
+                if contents and all(isinstance(content, str) for content in contents)
+                else None
+            )
+            response = call.get("response")
+            raw_metrics = (
+                response.get("metrics") if isinstance(response, dict) else None
+            )
+            try:
+                metrics = (
+                    GenerationMetrics.model_validate(raw_metrics)
+                    if isinstance(raw_metrics, dict)
+                    else None
+                )
+            except ValueError:
+                metrics = None
+            policy: Literal["full", "source_refs_v1"] = "full"
+            for message in messages:
+                if message.get("role") != "user":
+                    continue
+                try:
+                    payload = json.loads(message.get("content", ""))
+                except (ValueError, TypeError):
+                    continue
+                context = payload.get("context") if isinstance(payload, dict) else None
+                if (
+                    isinstance(context, dict)
+                    and context.get("context_policy") == "source_refs_v1"
+                ):
+                    policy = "source_refs_v1"
+                break
+            traces.append(
+                GenerationTrace(
+                    request_id=request["request_id"],
+                    outcome=call.get("outcome", "error"),
+                    execution=cls._execution(call),
+                    metrics=metrics,
+                    input_characters=characters,
+                    context_policy=policy,
+                )
+            )
+        return traces
+
+    @staticmethod
+    def _decision_traces(session: Session) -> list[DecisionTrace]:
+        return [
+            DecisionTrace(
+                question_id=d.question_id,
+                submission_id=d.submission_id,
+                action=d.action,
+                observed_quote=d.observed_quote,
+                observation=d.observation,
+                unknowns=d.unknowns,
+                reason=d.reason,
+                bases=list(d.bases),
+                request_id=d.request_id,
+            )
+            for d in session.loop.decisions
+        ]
+
     async def _recover_transient(
         self,
         session: Session,
@@ -254,6 +428,29 @@ class InterviewSessions:
         exc: OllamaCallError,
         attempt: int,
     ) -> bool:
+        execution = getattr(exc, "execution", None)
+        if execution is None and session.model_calls:
+            execution = self._execution(session.model_calls[-1])
+        groq_attempted = isinstance(execution, ProviderExecution) and any(
+            item.provider == "groq" for item in execution.attempts
+        )
+        if groq_attempted or exc.code in {
+            "authentication",
+            "rate_limit",
+            "provider_configuration",
+        }:
+            session.retry_pending = True
+            session.retry_answer = answer.model_copy(deep=True) if answer else None
+            session.error = ApiError(
+                code=exc.code,
+                request_id=exc.request_id,
+                retryable=exc.code not in {"authentication", "provider_configuration"},
+                message=(
+                    "모델 응답을 확인하지 못했습니다. 입력과 기록은 보존했습니다. "
+                    "자동 호출을 반복하지 않으며 연결·키·사용 한도를 확인해 주세요."
+                ),
+            )
+            return False
         if exc.code == "context_limit":
             session.retry_pending = True
             session.retry_answer = answer.model_copy(deep=True) if answer else None
@@ -306,23 +503,29 @@ class InterviewSessions:
         session: Session,
         answer: AnswerSubmit | None,
     ) -> None:
+        repeated_question_id = None
         for attempt in range(3):
-            if session.interrupted:
+            if self._expire(session) or session.interrupted:
                 return
             try:
                 if answer is None:
                     await session.loop.start()
                 else:
                     await session.loop.submit_answer(
-                        answer.question_id, answer.submission_id, answer.text
+                        answer.question_id,
+                        answer.submission_id,
+                        answer.text,
+                        repeated_question_id=repeated_question_id,
                     )
                 session.retry_pending = False
                 session.retry_answer = None
                 session.error = None
                 return
-            except asyncio.CancelledError:
+            except (asyncio.CancelledError, InterviewDeadlineElapsed):
                 raise
             except (OllamaCallError, InterviewDecisionError) as exc:
+                if isinstance(exc, RepeatedQuestionError):
+                    repeated_question_id = exc.question_id
                 error = (
                     exc
                     if isinstance(exc, OllamaCallError)
@@ -351,6 +554,8 @@ class InterviewSessions:
     ) -> None:
         try:
             await self._attempt_generation(session, answer)
+        except InterviewDeadlineElapsed:
+            self._expire(session, force=True)
         except OllamaCallError as exc:
             session.error = ApiError(
                 code=exc.code, message=exc.message, request_id=exc.request_id
@@ -375,8 +580,19 @@ class InterviewSessions:
 
     def get(self, ident: str) -> InterviewSnapshot:
         if ident not in self._sessions:
-            return self._archived(ident).snapshot.model_copy(deep=True)
+            record = self._archived(ident)
+            snapshot = record.snapshot.model_copy(deep=True)
+            snapshot.session_config = self._session_config(record.configuration)
+            snapshot.server_time = self._clock()
+            snapshot.interview_deadline = record.summary.created_at + timedelta(
+                seconds=record.configuration.duration_seconds
+            )
+            snapshot.decisions = record.result.decisions
+            snapshot.generation_trace = self._generation_trace(record.model_calls)
+            return snapshot.model_copy(deep=True)
         session = self._session(ident)
+        if self._expire(session):
+            self._persist(ident)
         loop = session.loop
         questions = [
             Question(
@@ -415,15 +631,23 @@ class InterviewSessions:
             persona=PersonaView(
                 persona_id=loop.profile.persona.persona_id,
                 role=loop.profile.persona.role,
+                objective=loop.profile.persona.objective,
+                tone=list(loop.profile.persona.tone),
+                questioning_style=list(loop.profile.persona.questioning_style),
+                competency_priority=list(loop.profile.persona.priority_competency_ids),
+                clarification_style=loop.profile.persona.clarification_style,
             ),
+            session_config=self._session_config(session.body),
             current_question=current,
             regular_question_count=loop.regular_count,
             submitted_answers=[a.model_copy(deep=True) for a in session.submissions],
-            server_time=datetime.now(UTC),
+            server_time=self._clock(),
             question_deadline=None,
-            interview_deadline=None,
+            interview_deadline=session.deadline,
             questions=questions,
             last_error=session.error,
+            decisions=self._decision_traces(session),
+            generation_trace=self._generation_trace(session.model_calls),
         ).model_copy(deep=True)
 
     def _summary(self, ident: str, session: Session) -> InterviewSummary:
@@ -448,6 +672,7 @@ class InterviewSessions:
         if ident in self._archives:
             raise InterviewOperationError("종료된 면접에는 답변을 추가할 수 없습니다.")
         session = self._session(ident)
+        self._require_time(session)
         for previous in session.submissions:
             if previous.submission_id == body.submission_id:
                 if previous.model_dump(exclude={"received_at"}) != body.model_dump():
@@ -468,7 +693,7 @@ class InterviewSessions:
         if not body.text.strip():
             raise InterviewOperationError("답변을 입력해 주세요.")
         session.submissions.append(
-            SubmittedAnswer(**body.model_dump(), received_at=datetime.now(UTC))
+            SubmittedAnswer(**body.model_dump(), received_at=self._clock())
         )
         self._persist(ident)
         session.task = asyncio.create_task(
@@ -481,6 +706,7 @@ class InterviewSessions:
     ) -> InterviewSnapshot:
         if ident in self._sessions:
             session = self._sessions[ident]
+            self._require_time(session)
             if request_id in session.resume_requests:
                 return self.get(ident)
             if not session.interrupted:
@@ -498,6 +724,11 @@ class InterviewSessions:
             )
         else:
             record = self._archived(ident)
+            deadline = record.summary.created_at + timedelta(
+                seconds=record.configuration.duration_seconds
+            )
+            if self._clock() >= deadline:
+                raise InterviewOperationError(DEADLINE_MESSAGE)
             if request_id in record.resume_requests:
                 return self.get(ident)
         try:
@@ -517,7 +748,9 @@ class InterviewSessions:
             created_at=record.summary.created_at,
             resume_requests=[*record.resume_requests, request_id],
         )
-        loop.model = RecordedModel(model, restored, lambda: self._persist(ident))
+        loop.model = RecordedModel(
+            model, restored, lambda: self._persist(ident), self._clock
+        )
         self._sessions[ident] = restored
         self._archives.pop(ident, None)
         self._persist(ident)
@@ -527,6 +760,11 @@ class InterviewSessions:
 
     def retry(self, ident: str) -> InterviewSnapshot:
         session = self._session(ident)
+        self._require_time(session)
+        if session.error is not None and not session.error.retryable:
+            raise InterviewOperationError(
+                "모델 설정과 인증을 확인한 뒤 새 면접을 시작해 주세요."
+            )
         if session.interrupted or session.loop.status == "completed":
             raise InterviewOperationError("종료된 면접은 재시도할 수 없습니다.")
         if session.task:
@@ -574,20 +812,7 @@ class InterviewSessions:
             final_feedback=self._feedback.get(ident, FinalFeedbackState()),
             questions=snapshot.questions,
             submitted_answers=snapshot.submitted_answers,
-            decisions=[
-                DecisionTrace(
-                    question_id=d.question_id,
-                    submission_id=d.submission_id,
-                    action=d.action,
-                    observed_quote=d.observed_quote,
-                    observation=d.observation,
-                    unknowns=d.unknowns,
-                    reason=d.reason,
-                    bases=list(d.bases),
-                    request_id=d.request_id,
-                )
-                for d in session.loop.decisions
-            ],
+            decisions=snapshot.decisions,
             pre_reflections=list(session.body.pre_reflections),
             reflections=[]
             if session.reflections is None
@@ -619,12 +844,18 @@ class InterviewSessions:
             return result
         if ident in self._sessions:
             profile = self._sessions[ident].loop.profile
-            config = self._sessions[ident].body.config
+            configuration = self._sessions[ident].body
         else:
             record = self._archived(ident)
             profile = JobProfile.model_validate(record.profile)
-            config = record.configuration.config
-        request = feedback_request(result, profile, config, str(uuid4()))
+            configuration = record.configuration
+        request = feedback_request(
+            result,
+            profile,
+            configuration.config,
+            str(uuid4()),
+            supervisor_style=configuration.supervisor_style,
+        )
         previous = self._feedback.get(ident, FinalFeedbackState())
         try:
             self._save_feedback(

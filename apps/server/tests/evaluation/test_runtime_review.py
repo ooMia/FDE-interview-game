@@ -371,3 +371,80 @@ def test_shared_reader_accepts_empty_interruption_only_when_explicit() -> None:
     assert read_runtime_export(raw, allow_empty=True).snapshot.questions == []
     with pytest.raises(ValueError):
         read_runtime_export(raw)
+
+
+def _legacy_practice_context(data: dict[str, Any]) -> dict[str, Any]:
+    legacy = deepcopy(data)
+    fields = {"persona_role", "objective", "competencies", "sample_questions"}
+    for call in legacy["model_calls"]:
+        message = call["request"]["request"]["messages"][-1]
+        payload = json.loads(message["content"])
+        payload["context"]["practice_only"] = {
+            key: value
+            for key, value in payload["context"]["practice_only"].items()
+            if key in fields
+        }
+        message["content"] = json.dumps(payload, ensure_ascii=False)
+    return legacy
+
+
+@pytest.mark.parametrize("legacy", [False, True])
+def test_exact_legacy_and_current_persona_projections_remain_reviewable(
+    legacy: bool,
+) -> None:
+    data = runtime_export()
+    if legacy:
+        data = _legacy_practice_context(data)
+    else:
+        payload = json.loads(
+            data["model_calls"][0]["request"]["request"]["messages"][-1]["content"]
+        )
+        policy = payload["context"]["practice_only"]
+        assert policy["fictional"] is True
+        assert policy["tone"] == data["profile"]["persona"]["tone"]
+        assert len(policy["question_quality_review"]) == 6
+    original = deepcopy(data)
+    assert len(build(data).items) == 8
+    assert data == original
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("fictional", False),
+        ("tone", ["unrecorded persona tone"]),
+        ("questioning_style", ["unrecorded question style"]),
+        ("competency_priority", ["absent competency"]),
+        ("reactions", {}),
+        ("clarification_style", "unrecorded clarification style"),
+        ("question_quality_review", {}),
+        ("review_status", "semantically validated"),
+        ("extra_policy", "unrecorded policy"),
+    ],
+)
+def test_current_persona_policy_tampering_is_rejected(field: str, value: Any) -> None:
+    data = runtime_export()
+    message = data["model_calls"][0]["request"]["request"]["messages"][-1]
+    payload = json.loads(message["content"])
+    payload["context"]["practice_only"][field] = value
+    message["content"] = json.dumps(payload, ensure_ascii=False)
+    with pytest.raises(ValueError):
+        build(data)
+
+
+@pytest.mark.parametrize("legacy", [False, True])
+def test_persona_context_cannot_be_partially_downgraded_or_rewritten(
+    legacy: bool,
+) -> None:
+    data = runtime_export()
+    if legacy:
+        data = _legacy_practice_context(data)
+    message = data["model_calls"][-1]["request"]["request"]["messages"][-1]
+    payload = json.loads(message["content"])
+    if legacy:
+        payload["context"]["practice_only"]["persona_role"] = "different role"
+    else:
+        del payload["context"]["practice_only"]["tone"]
+    message["content"] = json.dumps(payload, ensure_ascii=False)
+    with pytest.raises(ValueError):
+        build(data)

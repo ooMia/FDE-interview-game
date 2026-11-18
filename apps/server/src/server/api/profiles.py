@@ -20,10 +20,14 @@ router = APIRouter(
 
 
 def get_profiles() -> list[JobProfile]:
-    content_dir = get_settings().profile_content_dir
+    settings = get_settings()
+    content_dir = settings.profile_content_dir
     if content_dir is None:
         raise ProfileCatalogError("Profile content directory is not configured")
-    return load_profiles(Path(__file__).resolve().parents[3] / content_dir)
+    return load_profiles(
+        Path(__file__).resolve().parents[3] / content_dir,
+        include_references=settings.profile_catalog_scope == "all",
+    )
 
 
 @router.get("", response_model=list[ProfileSummary])

@@ -29,6 +29,25 @@ Think = bool | Identifier | None
 HistoryPolicy = Literal["keep", "reset"]
 T = TypeVar("T", bound=BaseModel)
 
+ErrorCode = Literal[
+    "host_resolution",
+    "connection",
+    "timeout",
+    "model_missing",
+    "unsupported_setting",
+    "upstream_error",
+    "overloaded",
+    "invalid_output",
+    "context_limit",
+    "busy",
+    "cancelled",
+    "stale_result",
+    "request_conflict",
+    "authentication",
+    "rate_limit",
+    "provider_configuration",
+]
+
 
 class Contract(BaseModel):
     model_config = ConfigDict(
@@ -164,6 +183,7 @@ class GenerationMetrics(Contract):
     total_duration: int | None = Field(default=None, ge=0)
     load_duration: int | None = Field(default=None, ge=0)
     prompt_eval_count: int | None = Field(default=None, ge=0)
+    prompt_eval_cached_count: int | None = Field(default=None, ge=0)
     prompt_eval_duration: int | None = Field(default=None, ge=0)
     eval_count: int | None = Field(default=None, ge=0)
     eval_duration: int | None = Field(default=None, ge=0)
@@ -175,12 +195,28 @@ class ExperimentRequest(Contract):
     expose_thinking: bool = False
 
 
+class ProviderAttempt(Contract):
+    provider: Literal["ollama", "groq"]
+    model: Identifier
+    status: Literal["succeeded", "failed"]
+    error_code: ErrorCode | None
+    duration_ms: float = Field(ge=0)
+
+
+class ProviderExecution(Contract):
+    provider: Literal["ollama", "groq"]
+    model: Identifier
+    fallback_reason: ErrorCode | None
+    attempts: list[ProviderAttempt] = Field(min_length=1)
+
+
 class ExperimentResult(Contract):
     request_id: Identifier
     value: JsonValue
     content: str
     thinking: str | None = None
     raw_response: dict[str, JsonValue]
+    execution: ProviderExecution | None = None
     metrics: GenerationMetrics = Field(default_factory=GenerationMetrics)
 
 
@@ -199,23 +235,6 @@ class ParsedResponse[T: BaseModel](Contract):
 
     value: T
     raw: ChatResponse
-
-
-ErrorCode = Literal[
-    "host_resolution",
-    "connection",
-    "timeout",
-    "model_missing",
-    "unsupported_setting",
-    "upstream_error",
-    "overloaded",
-    "invalid_output",
-    "context_limit",
-    "busy",
-    "cancelled",
-    "stale_result",
-    "request_conflict",
-]
 
 
 class ErrorResponse(Contract):
@@ -334,6 +353,8 @@ __all__ = [
     "Options",
     "ParsedResponse",
     "ProcessResponse",
+    "ProviderAttempt",
+    "ProviderExecution",
     "PromptRequest",
     "ResetContextRequest",
     "RuntimeOptions",

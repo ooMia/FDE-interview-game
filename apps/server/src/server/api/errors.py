@@ -22,6 +22,9 @@ def ollama_error_response(error: "OllamaCallError") -> JSONResponse:
         "timeout": 504,
         "model_missing": 404,
         "overloaded": 503,
+        "authentication": 502,
+        "rate_limit": 429,
+        "provider_configuration": 503,
     }.get(error.code, 502)
     body = ApiError(
         code=error.code,

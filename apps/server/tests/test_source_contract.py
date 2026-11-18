@@ -72,6 +72,13 @@ class SourceIdModel(Model):
                 "basis_ids": ["jd:E01"],
                 "next_question": None,
             }
+        if "retry_feedback" in payload["task"]:
+            value["next_question"] = {
+                "text": "다음 검증 조건은 무엇인가요?",
+                "intent": "검증 계획",
+                "jd_ref": "jd:E01",
+                "resume_ref": "resume:R1",
+            }
         assert Draft202012Validator(body.request.format).is_valid(value)
         content = json.dumps(value, ensure_ascii=False)
         return ExperimentResult(

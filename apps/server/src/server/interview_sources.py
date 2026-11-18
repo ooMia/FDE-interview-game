@@ -7,10 +7,10 @@ resolves validated IDs to exact original source spans.
 import json
 import re
 from enum import Enum
-from typing import Any, cast
+from typing import Annotated, Any, cast
 
 from fde_profile import JobProfile
-from pydantic import BaseModel, Field, create_model
+from pydantic import AfterValidator, BaseModel, Field, create_model
 
 from .ollama_types import Contract, Identifier
 
@@ -25,6 +25,17 @@ SOURCE_INSTRUCTION = SOURCE_INSTRUCTION_V1.replace("ids-v1", "ids-v2") + (
     "Never include reference IDs in question text, intent, observation, "
     "unknowns or reason; use them only in reference fields.\n"
 )
+
+SOURCE_INSTRUCTION_BOUNDED = SOURCE_INSTRUCTION.replace("ids-v2", "ids-v3") + (
+    "Decision basis_ids must contain 1 to 6 distinct IDs. "
+    "Choose the most relevant sources; never repeat an ID.\n"
+)
+
+
+def _unique_basis_ids(values: list[Any]) -> list[Any]:
+    if len(values) != len(set(values)):
+        raise ValueError("Source IDs must be distinct")
+    return values
 
 
 def text_spans(text: str, prefix: str) -> dict[str, str]:
@@ -88,7 +99,12 @@ def _enum(name: str, values: list[str]) -> type[Enum]:
 
 
 def wire_model(
-    catalog: dict[str, dict[str, str]], *, decision: bool, terminal: bool = False
+    catalog: dict[str, dict[str, str]],
+    *,
+    decision: bool,
+    terminal: bool = False,
+    replace_question: bool = False,
+    bounded: bool = False,
 ) -> type[BaseModel]:
     jd = _enum("JDReference", [k for k, v in catalog.items() if v["kind"] == "jd"])
     resume = _enum(
@@ -112,6 +128,16 @@ def wire_model(
     )
     from typing import Literal
 
+    references = (
+        Annotated[
+            list[basis],  # type: ignore[valid-type]
+            Field(min_length=1, max_length=6, json_schema_extra={"uniqueItems": True}),
+            AfterValidator(_unique_basis_ids),
+        ]
+        if bounded
+        else Annotated[list[basis], Field(min_length=1)]  # type: ignore[valid-type]
+    )
+    next_question = question if replace_question else question | None
     return create_model(
         "SourceDecision",
         __base__=Contract,
@@ -120,20 +146,24 @@ def wire_model(
         observation=(Identifier, ...),
         unknowns=(str, ...),
         reason=(Identifier, ...),
-        basis_ids=(list[basis], Field(min_length=1)),  # type: ignore[valid-type]
-        next_question=(type(None) if terminal else question | None, ...),
+        basis_ids=(cast(Any, references), ...),
+        next_question=(type(None) if terminal else next_question, ...),
     )
 
 
 def resolve_value(
-    value: Any, catalog: dict[str, dict[str, str]], *, decision: bool
+    value: Any,
+    catalog: dict[str, dict[str, str]],
+    *,
+    decision: bool,
+    bounded: bool = False,
 ) -> Any:
     # Domain adapters predating ids-v1 still use literal references. They retain
     # the existing exact-source validators; live requests use the strict ID schema.
     if not isinstance(value, dict) or not ({"jd_ref", "answer_ref"} & value.keys()):
         return value
     parsed = (
-        wire_model(catalog, decision=decision)
+        wire_model(catalog, decision=decision, bounded=bounded)
         .model_validate_json(json.dumps(value, ensure_ascii=False), strict=True)
         .model_dump(mode="json")
     )

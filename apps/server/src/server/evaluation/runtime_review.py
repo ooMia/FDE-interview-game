@@ -14,13 +14,16 @@ from fde_profile import JobProfile
 from pydantic import Field
 
 from ..api.contracts import InterviewCreate, InterviewResult, InterviewSnapshot
-from ..interview_loop import _SYSTEM
+from ..interview_context import context_instruction, project_context
+from ..interview_loop import _SYSTEM, practice_context
 from ..interview_sources import (
     SOURCE_INSTRUCTION,
+    SOURCE_INSTRUCTION_BOUNDED,
     SOURCE_INSTRUCTION_V1,
     model_sources,
     resolve_value,
     source_catalog,
+    wire_model,
 )
 from ..ollama_types import ExperimentRequest, ExperimentResult
 from .collection import ReviewItem, Study, prepare, study_hash
@@ -220,19 +223,57 @@ def _expected_context(data: RuntimeExport, task: dict[str, Any]) -> dict[str, An
     return context
 
 
+def _context_candidates(
+    data: RuntimeExport,
+    task: dict[str, Any],
+    received: dict[str, Any],
+    request: ExperimentRequest,
+) -> set[str]:
+    expected = _expected_context(data, task)
+    current = {**expected, "practice_only": practice_context(data.profile)}
+    policy = data.configuration.context_policy
+    catalog = source_catalog(
+        data.profile, data.materials_text, task.get("latest_answer", "")
+    )
+    if policy == "source_refs_v1":
+        if request.request.truncate is not False or request.request.shift is not False:
+            raise ValueError("면접 입력의 자동 잘림 방지 설정이 다릅니다.")
+        return {canonical_json(project_context(current, catalog, policy))}
+    if "source_catalog" in received:
+        if received["source_catalog"] == catalog:
+            source_view = catalog  # Earlier ids-v1/v2 exports.
+        else:
+            source_view = model_sources(catalog)
+            if (
+                request.request.truncate is not False
+                or request.request.shift is not False
+            ):
+                raise ValueError("면접 입력의 자동 잘림 방지 설정이 다릅니다.")
+        expected["source_catalog"] = source_view
+        current["source_catalog"] = source_view
+    return {canonical_json(expected), canonical_json(current)}
+
+
 def _request_context(data: RuntimeExport, request: ExperimentRequest) -> dict[str, Any]:
     messages, config = request.request.messages, data.configuration.config
     payload = _json(messages[1].content)
     task = payload["task"]
     uses_ids = "source_catalog" in payload["context"]
+    policy = data.configuration.context_policy
+    instructions = (
+        (SOURCE_INSTRUCTION, SOURCE_INSTRUCTION_BOUNDED)
+        if policy == "source_refs_v1"
+        else (SOURCE_INSTRUCTION_V1, SOURCE_INSTRUCTION, SOURCE_INSTRUCTION_BOUNDED)
+        if uses_ids
+        else ("",)
+    )
     expected_prompts = {
         _SYSTEM
         + instruction
+        + context_instruction(policy)
         + "\nAdditional interviewer style (not evidence):\n"
         + config.system_prompt
-        for instruction in (
-            (SOURCE_INSTRUCTION_V1, SOURCE_INSTRUCTION) if uses_ids else ("",)
-        )
+        for instruction in instructions
     }
     if not (
         len(messages) == 2
@@ -245,25 +286,57 @@ def _request_context(data: RuntimeExport, request: ExperimentRequest) -> dict[st
         and request.request.keep_alive == config.keep_alive
     ):
         raise ValueError("모델 요청 설정이 다릅니다.")
-    payload = _json(messages[1].content)
-    task = payload["task"]
-    expected_context = _expected_context(data, task)
-    if uses_ids:
+    # Reconstruct an entire known projection; never accept partial mixed context.
+    if canonical_json(payload["context"]) not in _context_candidates(
+        data, task, payload["context"], request
+    ):
+        raise ValueError("모델이 받은 맥락이 검토 자료와 다릅니다.")
+    bounded_prompt = (
+        _SYSTEM
+        + SOURCE_INSTRUCTION_BOUNDED
+        + context_instruction(policy)
+        + "\nAdditional interviewer style (not evidence):\n"
+        + config.system_prompt
+    )
+    bounded = messages[0].content == bounded_prompt
+    _check_source_schema(data, request, task, bounded=bounded)
+    task = dict(task)
+    task["_bounded_sources"] = bounded
+    return task
+
+
+def _check_source_schema(
+    data: RuntimeExport,
+    request: ExperimentRequest,
+    task: dict[str, Any],
+    *,
+    bounded: bool,
+) -> None:
+    if bounded:
         catalog = source_catalog(
             data.profile, data.materials_text, task.get("latest_answer", "")
         )
-        if payload["context"]["source_catalog"] == catalog:
-            expected_context["source_catalog"] = catalog  # Earlier ids-v1/v2 exports.
-        else:
-            expected_context["source_catalog"] = model_sources(catalog)
-            if (
-                request.request.truncate is not False
-                or request.request.shift is not False
-            ):
-                raise ValueError("면접 입력의 자동 잘림 방지 설정이 다릅니다.")
-    if canonical_json(payload["context"]) != canonical_json(expected_context):
-        raise ValueError("모델이 받은 맥락이 검토 자료와 다릅니다.")
-    return task
+        limits = _expected_context(data, task)["limits"]
+        decision = task["operation"] == "observe_and_decide"
+        terminal = (
+            limits["regular_count"] >= limits["max_regular"]
+            and limits["followup_count"] >= limits["max_followups"]
+        )
+        expected_schema = wire_model(
+            catalog, decision=decision, terminal=terminal, bounded=True,
+            replace_question="retry_feedback" in task,
+        ).model_json_schema()
+        if decision:
+            expected_schema["properties"]["action"]["enum"] = task["allowed_actions"]
+            if terminal:
+                expected_schema["properties"]["next_question"] = {"type": "null"}
+        if canonical_json(request.request.format) != canonical_json(expected_schema):
+            raise ValueError("모델 요청의 버전형 근거 제한이 다릅니다.")
+    elif task["operation"] == "observe_and_decide":
+        properties = request.request.format.get("properties", {})
+        bounds = properties.get("basis_ids", {}) if isinstance(properties, dict) else {}
+        if isinstance(bounds, dict) and ({"maxItems", "uniqueItems"} & bounds.keys()):
+            raise ValueError("모델 요청의 근거 제한과 지시 버전이 다릅니다.")
 
 
 def _returned_calls(
@@ -316,7 +389,12 @@ def _check_opening(
         response
         for task, response in returned.values()
         if task["operation"] == "opening"
-        and resolve_value(response.value, task["_verified_catalog"], decision=False)
+        and resolve_value(
+            response.value,
+            task["_verified_catalog"],
+            decision=False,
+            bounded=task["_bounded_sources"],
+        )
         == first
     ]
     if not opening:
@@ -344,7 +422,12 @@ def _check_decisions(
             raise ValueError("인용이 답변 원문에 없습니다.")
         task, response = returned[decision.request_id]
         _check_response_text(response)
-        value = resolve_value(response.value, task["_verified_catalog"], decision=True)
+        value = resolve_value(
+            response.value,
+            task["_verified_catalog"],
+            decision=True,
+            bounded=task["_bounded_sources"],
+        )
         expected = decision.model_dump(
             mode="json", exclude={"question_id", "submission_id", "request_id"}
         )

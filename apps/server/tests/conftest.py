@@ -20,7 +20,11 @@ def example_server_environment(
 ) -> dict[str, str | None]:
     monkeypatch.setattr("server.ollama_host._system_ipv4", lambda hostname: set())
     for key in list(os.environ):
-        if key.startswith("FDE_"):
+        if key.startswith("FDE_") or key in {
+            "GROQ_API_KEY",
+            "LLM_PROVIDER",
+            "LLM_MODEL",
+        }:
             monkeypatch.delenv(key)
     # Redirect the settings source itself, not just individual values: a missing
     # example field must never silently fall back to the developer's .env.

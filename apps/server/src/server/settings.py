@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     )
     api_title: NonEmpty
     profile_content_dir: NonEmpty | None = None
+    profile_catalog_scope: Literal["selected", "all"] = "selected"
     interview_db_path: Path = (
         Path(__file__).resolve().parents[2] / "var" / "interviews.sqlite3"
     )

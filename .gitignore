@@ -25,3 +25,9 @@ __pycache__/
 
 # Local interview data (resumes and model requests).
 /apps/server/var/
+
+# Local interview stores and historical build output after client cutover.
+/apps/interview/var/
+/apps/practice/var/
+/apps/web/node_modules/
+/apps/web/dist/

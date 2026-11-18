@@ -15,6 +15,7 @@ from .api.contracts import (
     FeedbackPoint,
     FinalFeedbackContent,
     InterviewResult,
+    SupervisorStyle,
 )
 from .interview_sources import text_spans
 from .ollama_types import (
@@ -47,6 +48,19 @@ summary 역시 참조된 답변의 범위 안에서만 종합하세요.
 사용자 회고와 감독관 해석은 구분하세요. limitations에 미확인과 평가 범위를 명시하세요.
 합격/불합격, 채용 적합성, 확정적 역량 단정이나 점수는 만들지 마세요.
 """
+
+
+SUPERVISOR_STYLES: dict[SupervisorStyle, str] = {
+    "balanced": "전체 답변의 확인된 강점과 미확인을 균형 있게 설명하세요.",
+    "coach": (
+        "학습을 돕는 코치의 말투로 설명하세요. 확인된 강점을 먼저 짚고, "
+        "답변의 근거에서 출발한 다음 작은 연습 한 가지를 실행 가능하게 제안하세요."
+    ),
+    "challenger": (
+        "가정을 점검하는 감독관의 말투로 설명하세요. 대안과 반례, 검증 조건에서 "
+        "아직 확인하지 못한 부분을 우선 짚되 미언급을 능력 부족으로 단정하지 마세요."
+    ),
+}
 
 
 def sources(result: InterviewResult) -> dict[str, dict[str, str]]:
@@ -112,7 +126,12 @@ def wire_model(result: InterviewResult) -> type[BaseModel]:
 
 
 def request(
-    result: InterviewResult, profile: JobProfile, config: ModelConfig, request_id: str
+    result: InterviewResult,
+    profile: JobProfile,
+    config: ModelConfig,
+    request_id: str,
+    *,
+    supervisor_style: SupervisorStyle = "balanced",
 ) -> ExperimentRequest:
     options = config.options.model_copy(deep=True)
     # A multi-answer synthesis is longer than a single interview decision.
@@ -128,13 +147,19 @@ def request(
             keep_alive=config.keep_alive,
             format=wire_model(result).model_json_schema(),
             messages=[
-                ChatMessage(role="system", content=SYSTEM),
+                ChatMessage(
+                    role="system",
+                    content=SYSTEM
+                    + "\n연습용 감독관 성향:\n"
+                    + SUPERVISOR_STYLES[supervisor_style],
+                ),
                 ChatMessage(
                     role="user",
                     content=json.dumps(
                         {
                             "task": {"operation": "final_feedback"},
                             "context": {
+                                "supervisor_style": supervisor_style,
                                 "jd": profile.model_dump(mode="json", by_alias=True),
                                 "questions": [
                                     q.model_dump(mode="json") for q in result.questions

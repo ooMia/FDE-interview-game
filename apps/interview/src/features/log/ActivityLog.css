@@ -1,0 +1,93 @@
+.activity-log {
+  min-width: 0;
+}
+.log-toolbar,
+.log-filters,
+.log-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+.log-toolbar {
+  margin: 18px 0;
+}
+.log-toolbar label {
+  flex: 1;
+  min-width: min(100%, 200px);
+}
+.log-filters button[aria-pressed="true"] {
+  background: var(--forest, #193d31);
+  color: #f6faef;
+}
+.log-entries {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+.log-entries > li {
+  border-left: 1px solid #c9d6bd;
+  padding: 0 0 24px 22px;
+  margin-left: 5px;
+  position: relative;
+}
+.log-entries > li::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 18px;
+  width: 7px;
+  height: 7px;
+  background: #91ac75;
+  border-radius: 50%;
+}
+.log-entries article {
+  overflow-wrap: anywhere;
+  padding-top: 8px;
+}
+.log-meta,
+.log-source {
+  color: var(--muted);
+  font-size: 11px;
+}
+.log-tag,
+.log-status {
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #eef3e5;
+  color: #416339;
+}
+.log-entries h3 {
+  margin: 12px 0;
+}
+.log-entries p {
+  margin-block: 8px;
+}
+@media (max-width: 700px) {
+  .log-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .log-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .log-filters button {
+    min-height: 44px;
+    white-space: nowrap;
+  }
+}
+.log-status[data-status="실패"],
+.log-status[data-status="failed"],
+.log-status[data-status="호출 실패"] {
+  background: #faeeea;
+  color: #964738;
+}
+.log-status[data-status="미해결"],
+.log-status[data-status="미검증"],
+.log-status[data-status="unverified"],
+.log-status[data-status="부분 검증"],
+.log-status[data-status="partial"] {
+  background: #f6f1e5;
+  color: #806127;
+}

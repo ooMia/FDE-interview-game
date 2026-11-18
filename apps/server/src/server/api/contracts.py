@@ -12,6 +12,7 @@ from ..ollama_types import (
     ErrorCode,
     Identifier,
     ModelConfig,
+    ProviderExecution,
 )
 
 ModelDetail = ollama_types.ModelDetail
@@ -21,6 +22,7 @@ ExperimentRequest = ollama_types.ExperimentRequest
 ExperimentResult = ollama_types.ExperimentResult
 ProfileDetail = JobProfile
 Level = Annotated[int, Field(ge=0, le=4)]
+SupervisorStyle = Literal["balanced", "coach", "challenger"]
 
 
 class ProfileSummary(Contract):
@@ -35,9 +37,12 @@ class InterviewCreate(Contract):
     profile_id: Identifier
     materials_text: str = ""
     config: ModelConfig
+    context_policy: Literal["full", "source_refs_v1"] = "full"
+    supervisor_style: SupervisorStyle = "balanced"
     creation_id: Identifier | None = None
     max_regular: int = Field(default=3, ge=1, le=3)
     max_followups: int = Field(default=2, ge=0, le=2)
+    duration_seconds: int = Field(default=900, ge=60, le=900)
     pre_reflections: list[Identifier] = Field(default_factory=list, max_length=3)
 
 
@@ -69,6 +74,30 @@ class PersonaView(Contract):
     persona_id: Identifier
     role: str
     fictional: Literal[True] = True
+    objective: str = ""
+    tone: list[str] = Field(default_factory=list)
+    questioning_style: list[str] = Field(default_factory=list)
+    competency_priority: list[str] = Field(default_factory=list)
+    clarification_style: str = ""
+
+
+class GenerationTrace(Contract):
+    request_id: Identifier
+    outcome: Literal["pending", "returned", "error", "cancelled"]
+    execution: ProviderExecution | None = None
+    metrics: ollama_types.GenerationMetrics | None = None
+    input_characters: int | None = Field(default=None, ge=0)
+    context_policy: Literal["full", "source_refs_v1"] = "full"
+
+
+class SessionConfigView(Contract):
+    """Frozen public session choices, without private materials or model prompts."""
+
+    max_regular: int = Field(ge=1, le=3)
+    max_followups: int = Field(ge=0, le=2)
+    duration_seconds: int = Field(ge=60, le=900)
+    context_policy: Literal["full", "source_refs_v1"]
+    supervisor_style: SupervisorStyle
 
 
 class InterviewSnapshot(Contract):
@@ -77,6 +106,7 @@ class InterviewSnapshot(Contract):
     profile_version: Identifier
     status: Literal["ready", "generating", "completed", "interrupted"]
     persona: PersonaView
+    session_config: SessionConfigView | None = None
     current_question: Question | None
     regular_question_count: int = Field(ge=0)
     submitted_answers: list[SubmittedAnswer]
@@ -85,6 +115,8 @@ class InterviewSnapshot(Contract):
     interview_deadline: AwareDatetime | None
     questions: list[Question] = Field(default_factory=list)
     last_error: "ApiError | None" = None
+    decisions: list["DecisionTrace"] = Field(default_factory=list)
+    generation_trace: list[GenerationTrace] = Field(default_factory=list)
 
 
 class ReflectionItem(Contract):

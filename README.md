@@ -1,53 +1,40 @@
 # FDE Interview
 
 JD 기반의 가상 면접관과 면접을 연습하는 미니 게임 프로젝트.
-현재 웹 준비 화면은 JD 프로필 목록·상세 조회와 복수 선택을 지원한다. FastAPI는 `/api/health`, 프로필 조회 2개, 모델 목록·상세·구조화 실험 3개 API를 구현했다. 실험 화면은 실제 Ollama 요청을 수행하며, 면접 API 5개는 `501 not_implemented`다. 면접·결과 화면의 질문·페르소나·시계·평가는 합성 PoC다.
+로컬 면접 연습실은 제공된 JD와 이력서로 면접을 진행하고, 본인의 회고와 근거 기반 평가를 저장한다. 저장소 루트에서 다음 명령을 실행한 뒤 [연습실](http://127.0.0.1:4173)을 연다.
+
+```sh
+npm --prefix apps/interview run dev
+```
+
+실행 환경과 기록 이전·복구 방법은 [연습실 사용 안내](apps/interview/README.md)를 따른다.
 
 ## 제품과 JD 프로필 모듈
 
-게임 전체의 공통 용어는 [용어집](GLOSSARY.md), 현재 구현·모듈 책임은 [시스템 구조](docs/architecture.md), 미구현 목표는 [제품 계획 초안](docs/product-plan.md)에서 확인한다. 앱에서 재사용할 프로필 자료형·검증 계약은 [`fde-profile`](packages/fde-profile/README.md)이 제공하고, JD별 근거·카탈로그·생성 문서는 [`jd-research` 콘텐츠 작업 공간](content/jd-research/README.md)이 관리한다. 서버는 별도 파일 로더로 카탈로그의 채택 프로필만 읽고 검증한다. 콘텐츠 작성 도구를 import하지 않으며 면접 실행은 후속 구현 대상이다.
+게임 전체의 공통 용어는 [용어집](GLOSSARY.md), 현재 구현·모듈 책임은 [시스템 구조](docs/architecture.md), 미구현 목표는 [제품 계획 초안](docs/product-plan.md)에서 확인한다. 앱에서 재사용할 프로필 자료형·검증 계약은 [`fde-profile`](packages/fde-profile/README.md)이 제공하고, JD별 근거·카탈로그·생성 문서는 [`jd-research` 콘텐츠 작업 공간](content/jd-research/README.md)이 관리한다. 서버는 별도 파일 로더로 카탈로그를 검증한다. 연습실은 채택·참고 프로필 15개를 제공한다.
 
 ## 로컬 준비
 
 필수 도구는 Vite+의 `vp`, Python 프로젝트 관리용 `uv`다. 코드 탐색에는 `trail`을 사용한다.
-Python 버전은 `apps/server/.python-version`, 웹 패키지 관리자 버전은 `apps/web/package.json`을 기준으로 한다.
-아래 명령은 저장소 루트에서 시작한다.
-
-최초 서버 설정은 [서버 환경 설정](apps/server/README.md#환경-설정)을 먼저 따른다. 기존 `.env`는 덮어쓰지 않는다.
-
-터미널 1 — 서버:
+Python 버전은 `apps/server/.python-version`, 프런트엔드 도구 버전은 `apps/interview/package.json`과 잠금 파일을 따른다. 처음 사용할 때 [서버 환경 설정](apps/server/README.md#환경-설정)을 적용하고 저장소 루트에서 의존성을 설치한다.
 
 ```sh
-cd apps/server
-uv sync --locked
-uv run --locked uvicorn server.main:app --reload --reload-dir src
+(cd apps/server && uv sync --locked)
+(cd apps/interview && vp install --frozen-lockfile)
 ```
 
-상태 확인: <http://localhost:8000/api/health>, API 문서: <http://localhost:8000/docs>.
-현재 `uv run server` 진입점은 미구현 상태이므로 uvicorn 명령을 사용한다.
-
-터미널 2 — 웹:
-
-```sh
-cd apps/web
-vp install --frozen-lockfile
-vp dev
-```
-
-접속 주소는 Vite가 출력하는 주소를 따른다. `/api` 개발 프록시를 통해 준비 화면에서 프로필 조회 API를, 실험 화면에서 모델 목록·상세·구조화 생성 API를 호출한다. [웹 개발 연결 안내](apps/web/README.md)를 참고한다.
-
-웹 PoC는 1280×680 고정 화면이다. 선호한 B 배치를 기준으로 B1(기준)·B2(질문 확대)·B3(기록 확대)·B4(둘 다 확대)를 하단에서 비교하거나 `/?variant=B2`처럼 직접 연다. 기본값과 이전 `?variant=B` 주소는 B1이다. 준비 화면은 첫 진입에 실제 JD 목록을 조회하고 선택·상세·지원 자료를 메모리에 보관한다. 미리보기는 첫 선택 JD의 회사·직무만 반영하며 질문·페르소나·시계·평가는 합성 예시다. 실험은 실제 모델 API를 호출하며 입력·실행 상태·최신 결과를 메모리에 보관한다. [구역별 기능 매핑·검증 기록](docs/tasks/2026-11-08-web-layout-poc.md)을 참고한다.
-
-프로필 조회에는 서버의 선택적 `FDE_PROFILE_CONTENT_DIR` 설정이 필요하다. 예제의 `../../content/jd-research`는 `apps/server` 기준으로 해석하며 설정 변경 후 서버를 재시작한다. 미설정·잘못된 콘텐츠는 프로필 API만 503이다. 파일 배치·환경 설정은 [서버 README](apps/server/README.md#환경-설정), 준비 화면 사용·실기 증거는 [웹 README](apps/web/README.md#준비-화면-사용)와 [작업 기록](docs/tasks/2026-11-08-profile-preparation.md)을 따른다. 실제 `.env`는 이번 구현에서 변경하지 않았다.
+기존 practice·web 개발 서버를 종료한 뒤 위의 연습실 실행 명령을 사용한다. 실행기는 React를 빌드하고 FastAPI가 화면과 상대 경로 `/api`를 같은 주소에서 제공한다. 레이아웃 예시는 [레이아웃 실험](http://127.0.0.1:4173/?lab=layout)에서 연다.
 
 ## 검증
 
-웹 변경 시 `apps/web`에서:
+웹 변경 시 `apps/interview`에서 실행한다.
 
 ```sh
 vp check
 vp test
 vp run build
+npm run test:practice
+npm run test:runner
 ```
 
 서버 테스트는 `apps/server`에서:

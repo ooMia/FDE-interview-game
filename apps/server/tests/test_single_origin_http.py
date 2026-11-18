@@ -17,9 +17,9 @@ pytestmark = pytest.mark.integration
 
 
 def test_compiled_web_assets_and_api_share_one_http_origin() -> None:
-    dist = Path(__file__).resolve().parents[2] / "web" / "dist"
+    dist = Path(__file__).resolve().parents[2] / "interview" / "dist"
     if not (dist / "index.html").is_file():
-        pytest.skip("E1 requires a built apps/web/dist; build the client first")
+        pytest.skip("E1 requires a built apps/interview/dist; build the client first")
 
     listener = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     listener.bind(("127.0.0.1", 0))
@@ -71,6 +71,7 @@ def test_compiled_web_assets_and_api_share_one_http_origin() -> None:
                     assert "text/css" in response.headers["content-type"], path
 
             assert client.get("/api/not-a-route").status_code == 404
+            assert client.get("/.env").status_code == 404
     finally:
         server.should_exit = True
         thread.join(timeout=5)

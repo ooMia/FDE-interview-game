@@ -13,6 +13,7 @@ from .api.health import router as health_router
 from .api.interviews import router as interviews_router
 from .api.models import router as models_router
 from .api.profiles import router as profiles_router
+from .api.runtime import router as runtime_router
 from .interview_sessions import InterviewOperationError
 from .interview_storage import InterviewStorageError
 from .ollama_gateway import OllamaCallError
@@ -64,6 +65,7 @@ async def handle_profile_catalog_error(
 
 
 app.include_router(health_router, prefix="/api")
+app.include_router(runtime_router, prefix="/api")
 
 app.include_router(profiles_router, prefix="/api")
 
@@ -80,4 +82,4 @@ def mount_web(application: FastAPI, directory: Path) -> None:
         application.mount("/", StaticFiles(directory=directory, html=True), name="web")
 
 
-mount_web(app, Path(__file__).resolve().parents[3] / "web" / "dist")
+mount_web(app, Path(__file__).resolve().parents[3] / "interview" / "dist")

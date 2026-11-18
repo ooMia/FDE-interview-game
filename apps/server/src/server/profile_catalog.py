@@ -66,10 +66,13 @@ def _selected_ids(catalog: dict[str, Any]) -> list[str]:
     return selected
 
 
-def load_profiles(content_dir: Path) -> list[JobProfile]:
+def load_profiles(
+    content_dir: Path, *, include_references: bool = False
+) -> list[JobProfile]:
     """Validate the whole selection before returning profiles in catalog order.
 
-    Only selected JSON files are read. Registry has no retrieval callback, so
+    Only explicitly cataloged JSON files are read. References are opt-in.
+    Registry has no retrieval callback, so
     catalog schema references can never trigger remote or filesystem retrieval.
     """
     try:
@@ -81,7 +84,10 @@ def load_profiles(content_dir: Path) -> list[JobProfile]:
             schema, format_checker=FormatChecker(), registry=Registry()
         ).validate(catalog)
         profiles: list[JobProfile] = []
-        for profile_id in _selected_ids(catalog):
+        profile_ids = _selected_ids(catalog)
+        if include_references:
+            profile_ids.extend(catalog["reference_profile_ids"])
+        for profile_id in profile_ids:
             path = _content_path(root, f"profiles/{profile_id}.json")
             profile = JobProfile.model_validate_json(path.read_text(encoding="utf-8"))
             if profile.profile_id != profile_id:
