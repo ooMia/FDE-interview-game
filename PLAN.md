@@ -18,10 +18,10 @@
 
 ## 범위와 기본 결정
 
-| 앱 API | 실제 Ollama 호출 | 성공 응답 |
-| --- | --- | --- |
-| GET `/api/models` | GET `/api/tags` | 기존 `ModelList` |
-| POST `/api/models/show` | POST `/api/show` | 기존 `ModelDetail` |
+| 앱 API                       | 실제 Ollama 호출                 | 성공 응답               |
+| ---------------------------- | -------------------------------- | ----------------------- |
+| GET `/api/models`            | GET `/api/tags`                  | 기존 `ModelList`        |
+| POST `/api/models/show`      | POST `/api/show`                 | 기존 `ModelDetail`      |
 | POST `/api/experiments/chat` | POST `/api/chat`, `stream=false` | 기존 `ExperimentResult` |
 
 - 나머지 프로필·면접 API 7개는 기존 `501` 계약을 유지한다. 웹 수정·프록시·CORS·프로필 로딩은 이번 범위 밖이다.
@@ -75,15 +75,15 @@
 
 ### 공통 HTTP 오류 매핑
 
-| 상황 | HTTP / ApiError.code | retryable |
-| --- | --- | --- |
-| 호스트 조회 실패 | 503 / `host_resolution` | true |
-| 연결·전송 실패 | 503 / `connection` | true |
-| HTTP 또는 전체 생성 timeout | 504 / `timeout` | true |
-| show/chat에서 upstream 404 | 404 / `model_missing` | false |
-| upstream 429·503 | 503 / `overloaded` | true |
-| 그 밖의 upstream 비정상 HTTP·오류 envelope | 502 / `upstream_error` | false |
-| JSON·wire·완료 상태·출력 스키마 검증 실패 | 502 / `invalid_output` | false |
+| 상황                                       | HTTP / ApiError.code    | retryable |
+| ------------------------------------------ | ----------------------- | --------- |
+| 호스트 조회 실패                           | 503 / `host_resolution` | true      |
+| 연결·전송 실패                             | 503 / `connection`      | true      |
+| HTTP 또는 전체 생성 timeout                | 504 / `timeout`         | true      |
+| show/chat에서 upstream 404                 | 404 / `model_missing`   | false     |
+| upstream 429·503                           | 503 / `overloaded`      | true      |
+| 그 밖의 upstream 비정상 HTTP·오류 envelope | 502 / `upstream_error`  | false     |
+| JSON·wire·완료 상태·출력 스키마 검증 실패  | 502 / `invalid_output`  | false     |
 
 입력 검증·잘못된 스키마는 기본 `422` 형식을 유지한다. 모호한 HTTP 400을 `unsupported_setting`으로 추측하지 않는다. retryable은 호출자 판단용 정보이며 서버의 자동 재시도를 의미하지 않는다. 취소는 일반 오류로 삼켜 재실행하지 않으며 HTTP 클라이언트를 정리한다.
 
@@ -111,7 +111,6 @@
 
 3단계 완료 증거: 서버 테스트 193개·Pyright·전체 Ruff·git diff --check 통과. Windows Ollama 0.34.3에서 모델 목록 5개·선택 모델 상세 조회 200, gemma4:e4b-it-q4_K_M의 구조화 생성·사고 표시 on/off 성공을 확인했다. 초기 120초 요청은 504였고, 같은 모델의 프로세스 한정 300초 진단은 첫 성공 147.105초였다. 기존 120초 설정으로 돌아온 warm 요청 3회도 모두 200·스키마 검증 성공이었다. thinking.values=[false,true]를 관측해 선택했고 실제 사고 반환·숨김을 구분했다. 실제 .env·모델 설치·Windows 설정 변경·커밋·푸시는 수행하지 않았다. 관측 시간·metrics·미검증 경계는 [작업 기록](docs/tasks/2026-11-08-model-experiment-execution.md#3단계-회귀-검사와-실기-확인)을 참조한다.
 
-
 # 실험 화면 API 연결을 위한 다음 구현
 
 ## 1. API 호출과 개발 연결을 준비한다
@@ -136,7 +135,6 @@
 - [x] 실행 문서와 구조 문서에 화면 연결 완료 범위를 반영한다.
 
 3단계 인수 재검증: [검사 재실행·실행 문서 정리](docs/tasks/2026-11-08-experiment-acceptance.md). 제품 코드는 유지하고 서버 README의 120초·웹 연결 미구현 안내를 정정했다.
-
 
 # JD 프로필 조회 API와 준비 화면을 연결한다
 

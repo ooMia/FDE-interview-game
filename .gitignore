@@ -11,6 +11,9 @@ graft/
 # Graft metadata is local, including nested application directories.
 .graft/
 
+# Javascript
+node_modules/
+
 # Python build and test caches.
 __pycache__/
 *.py[cod]
