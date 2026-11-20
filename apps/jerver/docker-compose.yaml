@@ -8,7 +8,7 @@ version: "3.8"
 
 services:
   postgres:
-    image: postgres:15-alpine
+    image: postgres:19-alpine
     container_name: jerver-postgres
     environment:
       POSTGRES_DB: jerver
@@ -30,7 +30,7 @@ services:
   # Optional: pgAdmin for database management
   # Access at http://localhost:5050 (admin@jerver.local / admin)
   pgadmin:
-    image: dpage/pgadmin4:8
+    image: dpage/pgadmin4:9
     container_name: jerver-pgadmin
     environment:
       PGADMIN_DEFAULT_EMAIL: admin@jerver.local

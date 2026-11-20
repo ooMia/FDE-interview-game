@@ -1,11 +1,5 @@
 package com.fde.jerver.service;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.verify;
-
-import java.util.List;
-
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -13,10 +7,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import com.fde.jerver.dto.ModelDetailResponse;
-import com.fde.jerver.dto.ModelListResponse;
-import com.fde.jerver.dto.ModelShowRequest;
 
 /**
  * Test Story: ModelService Business Logic
@@ -32,7 +22,8 @@ import com.fde.jerver.dto.ModelShowRequest;
  * - Service → Mapper: DTO conversion
  * - Service → Controller: Response DTOs flow to API
  *
- * Risks: Gateway down returns 500, model list stale, parsing failure, model not found
+ * Risks: Gateway down returns 500, model list stale, parsing failure, model not
+ * found
  */
 @ExtendWith(MockitoExtension.class)
 class ModelServiceTest {

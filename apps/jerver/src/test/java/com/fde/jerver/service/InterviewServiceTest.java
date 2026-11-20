@@ -1,14 +1,5 @@
 package com.fde.jerver.service;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.verify;
-
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
-
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -16,18 +7,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
 
-import com.fde.jerver.domain.Interview;
-import com.fde.jerver.domain.InterviewAnswer;
-import com.fde.jerver.domain.InterviewDecision;
-import com.fde.jerver.domain.InterviewFeedback;
-import com.fde.jerver.domain.InterviewQuestion;
-import com.fde.jerver.domain.InterviewReflection;
-import com.fde.jerver.dto.InterviewSummaryResponse;
-import com.fde.jerver.dto.interview.snapshot.InterviewSnapshotResponse;
 import com.fde.jerver.mapper.InterviewMapper;
 import com.fde.jerver.repository.InterviewAnswerRepository;
 import com.fde.jerver.repository.InterviewDecisionRepository;
@@ -43,12 +23,16 @@ import com.fde.jerver.repository.InterviewRepository;
  *
  * User Journeys:
  * - As a dashboard, I want a paginated list of interview summaries.
- * - As a candidate starting practice, I want to create an interview and receive a snapshot.
+ * - As a candidate starting practice, I want to create an interview and receive
+ * a snapshot.
  * - As a client resuming, I want the full interview state with all relations.
- * - As a candidate answering, I want my answer validated, saved, and counter incremented.
- * - As a candidate resuming/retrying/interrupting, I want the interview state updated correctly.
+ * - As a candidate answering, I want my answer validated, saved, and counter
+ * incremented.
+ * - As a candidate resuming/retrying/interrupting, I want the interview state
+ * updated correctly.
  * - As a candidate completing, I want a complete result with all data.
- * - As a candidate reflecting/deleting/exporting, I want those operations to work correctly.
+ * - As a candidate reflecting/deleting/exporting, I want those operations to
+ * work correctly.
  *
  * Boundary Connections:
  * - Service → Repository: save(), findBy*() calls
@@ -56,7 +40,8 @@ import com.fde.jerver.repository.InterviewRepository;
  * - Service → ModelGateway: async delegation for generate/retry
  * - Service → Controller: Response DTOs flow to API
  *
- * Risks: N+1 queries, invalid state transitions, counter desync, duplicate answers,
+ * Risks: N+1 queries, invalid state transitions, counter desync, duplicate
+ * answers,
  * limit bypass, gateway failures, missing data, orphan records
  */
 @ExtendWith(MockitoExtension.class)
@@ -97,12 +82,16 @@ class InterviewServiceTest {
         @DisplayName("Should return paginated interview summaries")
         void shouldReturnPaginatedSummaries() {
             // Given: Page of interviews from repository
-            // Page<Interview> interviewPage = new PageImpl<>(List.of(interview1, interview2));
-            // given(interviewRepository.findByProfileIdOrderByCreatedAtDesc(any(), any())).willReturn(interviewPage);
-            // given(interviewMapper.toSummaryList(any())).willReturn(List.of(summary1, summary2));
+            // Page<Interview> interviewPage = new PageImpl<>(List.of(interview1,
+            // interview2));
+            // given(interviewRepository.findByProfileIdOrderByCreatedAtDesc(any(),
+            // any())).willReturn(interviewPage);
+            // given(interviewMapper.toSummaryList(any())).willReturn(List.of(summary1,
+            // summary2));
 
             // When: Calling listInterviews
-            // Page<InterviewSummaryResponse> result = interviewService.listInterviews(profileId, PageRequest.of(0, 10));
+            // Page<InterviewSummaryResponse> result =
+            // interviewService.listInterviews(profileId, PageRequest.of(0, 10));
 
             // Then: Returns mapped summaries
             // assertThat(result.getContent()).hasSize(2);
@@ -142,7 +131,8 @@ class InterviewServiceTest {
             // given(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(id)).willReturn(questions);
             // given(answerRepository.findByInterviewIdOrderByReceivedAtAsc(id)).willReturn(answers);
             // given(decisionRepository.findByInterviewIdOrderByDecisionIdAsc(id)).willReturn(decisions);
-            // given(interviewMapper.toSnapshot(any(), any(), any(), any())).willReturn(snapshot);
+            // given(interviewMapper.toSnapshot(any(), any(), any(),
+            // any())).willReturn(snapshot);
 
             // When: Calling getInterview
             // InterviewSnapshotResponse result = interviewService.getInterview(id);
@@ -159,7 +149,7 @@ class InterviewServiceTest {
 
             // When/Then: Should throw EntityNotFoundException
             // assertThatThrownBy(() -> interviewService.getInterview(id))
-            //     .isInstanceOf(EntityNotFoundException.class);
+            // .isInstanceOf(EntityNotFoundException.class);
         }
     }
 

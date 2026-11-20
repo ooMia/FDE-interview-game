@@ -64,7 +64,7 @@ spring:
     activate:
       on-profile: integration-test
   datasource:
-    url: jdbc:tc:postgresql:15:///testdb?TC_DAEMON=true&TC_REUSE=true
+    url: jdbc:tc:postgresql:19-alpine:///testdb?TC_DAEMON=true&TC_REUSE=true
     driver-class-name: org.postgresql.Driver
     username: test
     password: test
@@ -96,9 +96,9 @@ management:
 
 app:
   ollama:
-    probe-model: "llama3.1:8b"
+    probe-model: "hf.co/unsloth/Qwen3.5-4B-MTP-GGUF:UD-Q4_K_XL "
   groq:
-    model: "llama3-8b-8192"
+    model: "hf.co/unsloth/Qwen3.5-4B-MTP-GGUF:UD-Q4_K_XL "
     configured: false
 
 logging:

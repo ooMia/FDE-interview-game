@@ -1,13 +1,5 @@
 package com.fde.jerver.service;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.BDDMockito.given;
-import static org.mockito.Mockito.verify;
-
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
-
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -16,17 +8,14 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import com.fde.jerver.dto.ProfileDetailResponse;
-import com.fde.jerver.dto.ProfileSummaryResponse;
-import com.fde.jerver.service.ProfileService;
-
 /**
  * Test Story: ProfileService Business Logic
  *
  * Story IDs: 3.2.1 - 3.2.2
  *
  * User Journeys:
- * - As a candidate choosing practice, I want a list of available profiles with metadata.
+ * - As a candidate choosing practice, I want a list of available profiles with
+ * metadata.
  * - As a candidate viewing a profile, I want the full detail or a clear 404.
  *
  * Boundary Connections:
@@ -88,7 +77,7 @@ class ProfileServiceTest {
 
             // When/Then: Should throw NotFoundException
             // assertThatThrownBy(() -> profileServiceImpl.getProfile(id))
-            //     .isInstanceOf(NotFoundException.class);
+            // .isInstanceOf(NotFoundException.class);
         }
     }
 }

@@ -6,12 +6,13 @@ import static org.springframework.test.web.servlet.assertj.MockMvcTester.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
 
+import com.fde.jerver.test.ControllerTestApplication;
 import com.fde.jerver.dto.RuntimeProviderViewResponse;
 import com.fde.jerver.service.RuntimeService;
 
@@ -29,8 +30,11 @@ import com.fde.jerver.service.RuntimeService;
  *
  * Risks: Config not loaded, sensitive data leaked, serialization failure
  */
-@TestPropertySource(properties = "spring.sql.init.mode=never")
-@SpringBootTest
+@TestPropertySource(properties = {
+    "spring.sql.init.mode=never",
+    "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration,org.springframework.boot.autoconfigure.jdbc.DataSourceTransactionManagerAutoConfiguration,org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration"
+})
+@SpringBootTest(classes = com.fde.jerver.test.ControllerTestApplication.class)
 @AutoConfigureMockMvc
 class RuntimeControllerTest {
 

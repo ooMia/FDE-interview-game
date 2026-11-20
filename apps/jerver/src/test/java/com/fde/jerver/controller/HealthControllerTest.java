@@ -3,10 +3,12 @@ package com.fde.jerver.controller;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import com.fde.jerver.test.ControllerTestApplication;
 
 /**
  * Test Story: HealthController HTTP Endpoint
@@ -22,8 +24,11 @@ import org.springframework.test.web.servlet.assertj.MockMvcTester;
  *
  * Risks: Health endpoint missing, wrong format, 500 on config error
  */
-@TestPropertySource(properties = "spring.sql.init.mode=never")
-@SpringBootTest
+@TestPropertySource(properties = {
+    "spring.sql.init.mode=never",
+    "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration,org.springframework.boot.autoconfigure.jdbc.DataSourceTransactionManagerAutoConfiguration,org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration"
+})
+@SpringBootTest(classes = com.fde.jerver.test.ControllerTestApplication.class)
 @AutoConfigureMockMvc
 class HealthControllerTest {
 

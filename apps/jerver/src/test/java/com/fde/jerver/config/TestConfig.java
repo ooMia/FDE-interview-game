@@ -1,24 +1,25 @@
 package com.fde.jerver.config;
 
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
 /**
- * Test configuration for Testcontainers PostgreSQL.
- * Used by @SpringBootTest integration tests.
- * Gated by "spring.profiles.active=integration-test" to avoid loading in @WebMvcTest slice tests.
+ * Testcontainers PostgreSQL configuration for integration tests.
+ * Uses @ServiceConnection to auto-configure Spring DataSource from container.
+ * Follows Spring Boot official Testcontainers patterns.
+ * Only loaded when "integration-test" profile is active.
  */
-@ConditionalOnProperty(name = "spring.profiles.active", havingValue = "integration-test")
+@Profile("integration-test")
 @Configuration
 class TestConfig {
 
     @Bean
     @ServiceConnection
     PostgreSQLContainer postgreSQLContainer() {
-        return new PostgreSQLContainer("postgres:16")
+        return new PostgreSQLContainer("postgres:19-alpine")
                 .withDatabaseName("jerver_test")
                 .withUsername("test")
                 .withPassword("test");
