@@ -6,7 +6,7 @@ plugins {
     id("com.diffplug.spotless") version "8.11.0"
     id("com.autonomousapps.dependency-analysis") version "3.20.4"
     id("io.freefair.lombok") version "9.8.3"
-} 
+}
 
 group = "com.fde"
 
@@ -37,6 +37,18 @@ repositories {
     mavenCentral()
 }
 
+// Create integrationTest source set
+sourceSets {
+    create("integrationTest") {
+        java.srcDir("src/integrationTest/java")
+        resources.srcDir("src/integrationTest/resources")
+        compileClasspath += sourceSets.main.get().output
+        runtimeClasspath += sourceSets.main.get().output
+        compileClasspath += project.configurations.named("testCompileClasspath").get()
+        runtimeClasspath += project.configurations.named("testRuntimeClasspath").get()
+    }
+}
+
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
@@ -60,15 +72,30 @@ dependencies {
     annotationProcessor("org.mapstruct:mapstruct-processor:1.6.3")
     annotationProcessor("org.projectlombok:lombok-mapstruct-binding:0.2.0")
 
-    // Test dependencies
-    testImplementation("org.testcontainers:testcontainers-postgresql")
-    testImplementation("org.springframework.boot:spring-boot-testcontainers")
-    testImplementation("org.testcontainers:testcontainers-junit-jupiter")
+    // Test dependencies (no Testcontainers)
+    testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
+    testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+
+    // Integration test dependencies (Testcontainers only here)
+    "integrationTestImplementation"("org.testcontainers:testcontainers-postgresql")
+    "integrationTestImplementation"("org.springframework.boot:spring-boot-testcontainers")
+    "integrationTestImplementation"("org.testcontainers:testcontainers-junit-jupiter")
+    "integrationTestRuntimeOnly"("org.junit.platform:junit-platform-launcher")
 }
 
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
+}
+
+val integrationTest by tasks.registering(Test::class) {
+    group = "verification"
+    description = "Runs integration tests with Testcontainers"
+    testClassesDirs = sourceSets["integrationTest"].output.classesDirs
+    classpath = sourceSets["integrationTest"].runtimeClasspath
+    useJUnitPlatform()
+    shouldRunAfter(tasks.test)
 }
 
 tasks.withType<JavaCompile>().configureEach {

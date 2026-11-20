@@ -33,8 +33,10 @@ import org.springframework.dao.DataIntegrityViolationException;
  * Boundary Connections:
  * - Domain → Repository: Long id flows as primary key in save() and findById()
  * - Domain → Repository: UUID interviewUuid flows as business key in queries
- * - Repository → Service: Service receives Interview with populated ids for business logic
- * - Service → Controller: UUID interviewUuid exposed in API responses as interviewId
+ * - Repository → Service: Service receives Interview with populated ids for
+ * business logic
+ * - Service → Controller: UUID interviewUuid exposed in API responses as
+ * interviewId
  *
  * Risk: Duplicate interviews, lost concurrent updates, PK performance issues
  *
@@ -43,6 +45,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 @DataJpaTest
 class InterviewEntityTest {
 
+    // TODO: Explain how entityManager can be useful in best practice
     @PersistenceContext
     private EntityManager entityManager;
 
@@ -111,9 +114,11 @@ class InterviewEntityTest {
         @DisplayName("Should throw OptimisticLockException on concurrent modification")
         @Disabled("Optimistic locking requires multiple transactions; tested in integration tests")
         void shouldThrowOptimisticLockExceptionOnConcurrentModification() {
-            // This test requires multiple transactions to properly simulate concurrent modification.
+            // This test requires multiple transactions to properly simulate concurrent
+            // modification.
             // In a single @DataJpaTest transaction, the version is always current.
-            // Integration tests with @SpringBootTest and multiple transactions should verify this.
+            // Integration tests with @SpringBootTest and multiple transactions should
+            // verify this.
         }
 
         @Test
@@ -127,7 +132,8 @@ class InterviewEntityTest {
                     .interviewUuid(interview1.getInterviewUuid())
                     .build();
 
-            // Then: ConstraintViolationException should be thrown (wrapped by Spring as DataIntegrityViolationException)
+            // Then: ConstraintViolationException should be thrown (wrapped by Spring as
+            // DataIntegrityViolationException)
             assertThatThrownBy(() -> {
                 entityManager.persist(interview2);
                 entityManager.flush();
@@ -179,7 +185,9 @@ class InterviewEntityTest {
             // Then: createdAt and updatedAt are not null and within 1 second of each other
             assertThat(interview.getCreatedAt()).isNotNull();
             assertThat(interview.getUpdatedAt()).isNotNull();
-            assertThat(java.time.Duration.between(interview.getCreatedAt(), interview.getUpdatedAt()).abs().getSeconds()).isLessThan(1);
+            assertThat(
+                    java.time.Duration.between(interview.getCreatedAt(), interview.getUpdatedAt()).abs().getSeconds())
+                    .isLessThan(1);
         }
 
         @Test
@@ -190,7 +198,12 @@ class InterviewEntityTest {
             var createdAt = interview.getCreatedAt();
 
             // When: Updated after a delay
-            try { Thread.sleep(10); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+            // TODO: explain why we MUST use Thread.sleep here
+            try {
+                Thread.sleep(10);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
             interview.setStatus(Interview.InterviewStatus.COMPLETED);
             entityManager.flush();
 
@@ -235,6 +248,7 @@ class InterviewEntityTest {
     }
 
     // ===== Test Fixture Class =====
+    // TODO: use annotation - 기본값을 갖는 Builder
     static class InterviewFixtures {
         private final EntityManager em;
         private UUID profileId = UUID.randomUUID();
@@ -330,6 +344,7 @@ class InterviewEntityTest {
             return builder.build();
         }
 
+        // TODO: 테스트 환경에서 em을 사용하는데, 생성자로 받아서 내부적으로 사용하는 이유 설명
         Interview persist() {
             Interview interview = build();
             em.persist(interview);
