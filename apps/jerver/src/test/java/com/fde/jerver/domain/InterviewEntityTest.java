@@ -3,17 +3,25 @@ package com.fde.jerver.domain;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.util.Optional;
 import java.util.UUID;
 
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
-import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.context.annotation.Import;
+import org.springframework.data.auditing.DateTimeProvider;
+import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
+
+import com.fde.jerver.config.JpaAuditingConfig;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.Accessors;
 
 /**
  * Test Story: Interview Entity Primary Key & Business Key Persistence
@@ -45,12 +53,10 @@ import org.springframework.dao.DataIntegrityViolationException;
 @DataJpaTest
 class InterviewEntityTest {
 
-    // TODO: Explain how entityManager can be useful in best practice
     @PersistenceContext
     private EntityManager entityManager;
 
-    // ===== Test Fixtures =====
-    private InterviewFixtures fixtures() {
+    InterviewFixtures fixtures() {
         return new InterviewFixtures(entityManager);
     }
 
@@ -59,10 +65,28 @@ class InterviewEntityTest {
     class PkAndBusinessKeyTests {
 
         @Test
+        @DisplayName("Should enforce unique constraint on interviewUuid")
+        void shouldEnforceUniqueInterviewUuid() {
+            // Given: A persisted interview
+            Interview interview1 = fixtures().persist();
+
+            // When: Attempting to insert another with same interviewUuid
+            Interview interview2 = fixtures().interviewUuid(interview1.getInterviewUuid())
+                    .build();
+
+            // Then: ConstraintViolationException should be thrown (wrapped by Spring as
+            // DataIntegrityViolationException)
+            assertThatThrownBy(() -> {
+                entityManager.persist(interview2);
+                entityManager.flush();
+            }).isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
+        }
+
+        @Test
         @DisplayName("Should auto-generate Long id and UUID interviewUuid on persist")
         void shouldGenerateIdAndUuidOnPersist() {
             // Given: A new Interview entity with no IDs set
-            Interview interview = fixtures().defaultInterview().build();
+            Interview interview = fixtures().build();
 
             // When: The entity is persisted
             entityManager.persist(interview);
@@ -79,10 +103,25 @@ class InterviewEntityTest {
         }
 
         @Test
+        @DisplayName("Should increment version on update")
+        void shouldIncrementVersionOnUpdate() {
+            // Given: A persisted interview with version 0
+            Interview interview = fixtures().persist();
+            Long originalVersion = interview.getVersion();
+
+            // When: The entity is updated
+            interview.setStatus(Interview.InterviewStatus.COMPLETED);
+            entityManager.flush();
+
+            // Then: Version is incremented
+            assertThat(interview.getVersion()).isEqualTo(originalVersion + 1);
+        }
+
+        @Test
         @DisplayName("Should keep Long id and UUID interviewUuid immutable after update")
         void shouldKeepIdsImmutableAfterUpdate() {
             // Given: A persisted interview
-            Interview interview = fixtures().defaultInterview().persist();
+            Interview interview = fixtures().persist();
             Long originalId = interview.getId();
             UUID originalUuid = interview.getInterviewUuid();
 
@@ -96,21 +135,6 @@ class InterviewEntityTest {
         }
 
         @Test
-        @DisplayName("Should increment version on update")
-        void shouldIncrementVersionOnUpdate() {
-            // Given: A persisted interview with version 0
-            Interview interview = fixtures().defaultInterview().persist();
-            Long originalVersion = interview.getVersion();
-
-            // When: The entity is updated
-            interview.setStatus(Interview.InterviewStatus.COMPLETED);
-            entityManager.flush();
-
-            // Then: Version is incremented
-            assertThat(interview.getVersion()).isEqualTo(originalVersion + 1);
-        }
-
-        @Test
         @DisplayName("Should throw OptimisticLockException on concurrent modification")
         @Disabled("Optimistic locking requires multiple transactions; tested in integration tests")
         void shouldThrowOptimisticLockExceptionOnConcurrentModification() {
@@ -119,25 +143,6 @@ class InterviewEntityTest {
             // In a single @DataJpaTest transaction, the version is always current.
             // Integration tests with @SpringBootTest and multiple transactions should
             // verify this.
-        }
-
-        @Test
-        @DisplayName("Should enforce unique constraint on interviewUuid")
-        void shouldEnforceUniqueInterviewUuid() {
-            // Given: A persisted interview
-            Interview interview1 = fixtures().defaultInterview().persist();
-
-            // When: Attempting to insert another with same interviewUuid
-            Interview interview2 = fixtures().defaultInterview()
-                    .interviewUuid(interview1.getInterviewUuid())
-                    .build();
-
-            // Then: ConstraintViolationException should be thrown (wrapped by Spring as
-            // DataIntegrityViolationException)
-            assertThatThrownBy(() -> {
-                entityManager.persist(interview2);
-                entityManager.flush();
-            }).isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
         }
     }
 
@@ -149,8 +154,7 @@ class InterviewEntityTest {
         @DisplayName("Should persist status as STRING")
         void shouldPersistStatusAsString() {
             // Given: Interview with each status value
-            Interview interview = fixtures().defaultInterview()
-                    .status(Interview.InterviewStatus.READY)
+            Interview interview = fixtures().status(Interview.InterviewStatus.READY)
                     .persist();
 
             // When: Loaded from database
@@ -161,7 +165,7 @@ class InterviewEntityTest {
 
             // Test all status values
             for (Interview.InterviewStatus status : Interview.InterviewStatus.values()) {
-                Interview i = fixtures().defaultInterview().status(status).persist();
+                Interview i = fixtures().status(status).persist();
                 Interview loaded2 = entityManager.find(Interview.class, i.getId());
                 assertThat(loaded2.getStatus()).isEqualTo(status);
             }
@@ -170,13 +174,17 @@ class InterviewEntityTest {
 
     @Nested
     @DisplayName("1.1.3 Timestamp Auto-Population")
+    @Import(JpaAuditingConfig.class)
     class TimestampTests {
+
+        @MockitoSpyBean
+        private DateTimeProvider offsetDateTimeProvider;
 
         @Test
         @DisplayName("Should auto-populate createdAt on persist")
         void shouldAutoPopulateCreatedAtOnPersist() {
             // Given: New interview without timestamps
-            Interview interview = fixtures().defaultInterview().build();
+            Interview interview = fixtures().build();
 
             // When: Persisted
             entityManager.persist(interview);
@@ -194,21 +202,21 @@ class InterviewEntityTest {
         @DisplayName("Should auto-update updatedAt on modification")
         void shouldAutoUpdateUpdatedAtOnModification() {
             // Given: Persisted interview
-            Interview interview = fixtures().defaultInterview().persist();
+            Interview interview = fixtures().persist();
             var createdAt = interview.getCreatedAt();
+            var futureTime = createdAt.plusMinutes(1);
 
-            // When: Updated after a delay
-            // TODO: explain why we MUST use Thread.sleep here
-            try {
-                Thread.sleep(10);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
+            // When: Update after 1m delay
+            org.mockito.BDDMockito.given(offsetDateTimeProvider.getNow())
+                    .willReturn(Optional.of(futureTime));
+
             interview.setStatus(Interview.InterviewStatus.COMPLETED);
             entityManager.flush();
 
-            // Then: updatedAt > createdAt
-            assertThat(interview.getUpdatedAt()).isAfter(createdAt);
+            // Then: (updatedAt == futureTime) > createdAt
+            assertThat(interview.getUpdatedAt())
+                    .isEqualTo(futureTime)
+                    .isAfter(createdAt);
         }
     }
 
@@ -217,9 +225,22 @@ class InterviewEntityTest {
     class FieldMappingTests {
 
         @Test
+        @DisplayName("Should enforce nullable constraints")
+        void shouldEnforceNullableConstraints() {
+            // Given: Interview with required fields null
+            Interview interview = fixtures().profileId(null).build();
+
+            // When/Then: ConstraintViolationException (Hibernate) wrapped by Spring
+            assertThatThrownBy(() -> {
+                entityManager.persist(interview);
+                entityManager.flush();
+            }).isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
+        }
+
+        @Test
         @DisplayName("Should map all fields to correct columns")
         void shouldMapAllFieldsToCorrectColumns() {
-            Interview interview = fixtures().defaultInterview().persist();
+            Interview interview = fixtures().persist();
 
             Interview loaded = entityManager.find(Interview.class, interview.getId());
             assertThat(loaded.getProfileId()).isEqualTo(interview.getProfileId());
@@ -232,25 +253,15 @@ class InterviewEntityTest {
             assertThat(loaded.getSupervisorStyle()).isEqualTo("STRICT");
             assertThat(loaded.getRegularQuestionCount()).isEqualTo(0);
         }
-
-        @Test
-        @DisplayName("Should enforce nullable constraints")
-        void shouldEnforceNullableConstraints() {
-            // Given: Interview with required fields null
-            Interview interview = fixtures().defaultInterview().profileId(null).build();
-
-            // When/Then: ConstraintViolationException (Hibernate) wrapped by Spring
-            assertThatThrownBy(() -> {
-                entityManager.persist(interview);
-                entityManager.flush();
-            }).isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
-        }
     }
 
-    // ===== Test Fixture Class =====
-    // TODO: use annotation - 기본값을 갖는 Builder
+    @RequiredArgsConstructor
+    @Accessors(fluent = true)
+    @Setter
     static class InterviewFixtures {
+
         private final EntityManager em;
+
         private UUID profileId = UUID.randomUUID();
         private String profileVersion = "1.0";
         private Interview.InterviewStatus status = Interview.InterviewStatus.READY;
@@ -262,69 +273,6 @@ class InterviewEntityTest {
         private String supervisorStyle = "STRICT";
         private Integer regularQuestionCount = 0;
         private UUID interviewUuid;
-
-        InterviewFixtures(EntityManager em) {
-            this.em = em;
-        }
-
-        InterviewFixtures profileId(UUID profileId) {
-            this.profileId = profileId;
-            return this;
-        }
-
-        InterviewFixtures profileVersion(String profileVersion) {
-            this.profileVersion = profileVersion;
-            return this;
-        }
-
-        InterviewFixtures status(Interview.InterviewStatus status) {
-            this.status = status;
-            return this;
-        }
-
-        InterviewFixtures materialsText(String materialsText) {
-            this.materialsText = materialsText;
-            return this;
-        }
-
-        InterviewFixtures maxRegular(Integer maxRegular) {
-            this.maxRegular = maxRegular;
-            return this;
-        }
-
-        InterviewFixtures maxFollowups(Integer maxFollowups) {
-            this.maxFollowups = maxFollowups;
-            return this;
-        }
-
-        InterviewFixtures durationSeconds(Integer durationSeconds) {
-            this.durationSeconds = durationSeconds;
-            return this;
-        }
-
-        InterviewFixtures contextPolicy(String contextPolicy) {
-            this.contextPolicy = contextPolicy;
-            return this;
-        }
-
-        InterviewFixtures supervisorStyle(String supervisorStyle) {
-            this.supervisorStyle = supervisorStyle;
-            return this;
-        }
-
-        InterviewFixtures regularQuestionCount(Integer regularQuestionCount) {
-            this.regularQuestionCount = regularQuestionCount;
-            return this;
-        }
-
-        InterviewFixtures interviewUuid(UUID interviewUuid) {
-            this.interviewUuid = interviewUuid;
-            return this;
-        }
-
-        InterviewFixtures defaultInterview() {
-            return this;
-        }
 
         Interview build() {
             Interview.InterviewBuilder builder = Interview.builder()
@@ -344,9 +292,8 @@ class InterviewEntityTest {
             return builder.build();
         }
 
-        // TODO: 테스트 환경에서 em을 사용하는데, 생성자로 받아서 내부적으로 사용하는 이유 설명
         Interview persist() {
-            Interview interview = build();
+            Interview interview = this.build();
             em.persist(interview);
             em.flush();
             return interview;
