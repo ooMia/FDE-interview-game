@@ -4,6 +4,7 @@ This is the **FDE 면접 연습 게임** backend: a Spring Boot 4.1.2 (Java 25) 
 
 ## Build, Test, Run
 
+<!--prettier-ignore-->
 | Action              | Command                                                         |
 | ------------------- | --------------------------------------------------------------- |
 | Build               | `./gradlew build`                                               |
@@ -51,9 +52,12 @@ Java version is declared in `build.gradle.kts` (`toolchain.languageVersion = 25`
 
 **Configuration**
 
-- `application.yaml` in `src/main/resources` (prod defaults) and `src/test/resources` (test overrides)
-- Profiles: default (H2), `prod` (PostgreSQL via env vars)
+- `application.yaml` in `src/main/resources` — profile-based: `default` (H2), `prod` (PostgreSQL), `integration-test` (Testcontainers PostgreSQL)
+- `src/test/resources/application.yaml` — test profile (H2 with parallel execution)
+- Profiles: `default` (H2 for dev/test), `prod` (PostgreSQL via env vars), `integration-test` (Testcontainers)
 - Ollama/Groq config under `app.ollama` / `app.groq` — feature flags via `configured: false`
+- **PostgreSQL Compatibility**: See [docs/postgresql-compatibility.md](docs/postgresql-compatibility.md) — features NOT supported in H2 are prohibited without architecture review
+- **Local Infrastructure**: `docker-compose.yml` provides PostgreSQL + pgAdmin for manual testing
 
 ## Adding a New Endpoint
 
@@ -69,15 +73,16 @@ Java version is declared in `build.gradle.kts` (`toolchain.languageVersion = 25`
 
 ## When You Change This, Also Change That
 
-| Change                          | Also Update                                                        |
-| ------------------------------- | ------------------------------------------------------------------ |
-| `domain/*.java` (entity)        | Corresponding repository, mapper, service, controller, DTOs, tests |
-| `dto/*.java` (request/response) | Mapper, controller, OpenAPI examples (if any), integration tests   |
-| `mapper/*.java`                 | MapStruct processor regenerates impl — run `./gradlew compileJava` |
-| `service/*.java`                | Controller, unit tests (`@MockBean` service), integration tests    |
-| `controller/*.java`             | Integration tests (`@SpringBootTest` + `MockMvc`), OpenAPI docs    |
-| `exception/*.java`              | `GlobalExceptionHandler`, integration tests for error responses    |
-| `build.gradle.kts` (deps)       | `dependencyAnalysis`, `spotlessCheck`, version catalog if added    |
+<!--prettier-ignore-->
+|Change|Also Update|
+|---|---|
+|`domain/*.java` (entity)|Corresponding repository, mapper, service, controller, DTOs, tests|
+|`dto/*.java` (request/response)|Mapper, controller, OpenAPI examples (if any), integration tests|
+|`mapper/*.java`|MapStruct processor regenerates impl — run `./gradlew compileJava`|
+|`service/*.java`|Controller, unit tests (`@MockBean` service), integration tests|
+|`controller/*.java`|Integration tests (`@SpringBootTest` + `MockMvc`), OpenAPI docs|
+|`exception/*.java`|`GlobalExceptionHandler`, integration tests for error responses|
+|`build.gradle.kts` (deps)|`dependencyAnalysis`, `spotlessCheck`, version catalog if added|
 
 ## Common Pitfalls
 
@@ -102,15 +107,16 @@ Java version is declared in `build.gradle.kts` (`toolchain.languageVersion = 25`
 
 **Definition**: A change requires human review if it modifies any of the following paths or meets any condition:
 
-| Path / Condition                            | Reason                                                                                |
-| ------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `build.gradle.kts`                          | Dependency changes affect supply chain, version resolution, build reproducibility     |
-| `src/main/resources/application.yaml`       | Runtime config (datasource, ports, feature flags) — env-specific values must not leak |
-| `src/main/java/com/fde/jerver/exception/`   | Error contract changes — consumers (frontend, mobile) may break                       |
-| `src/main/java/com/fde/jerver/dto/`         | API contract — request/response shape changes are breaking for clients                |
-| `src/main/java/com/fde/jerver/domain/`      | Schema changes — require DB migration strategy (Flyway not yet configured)            |
-| New `@RestController` or `@RequestMapping`  | New public API surface — needs design review                                          |
-| `./gradlew dependencyAnalysis` new warnings | Unused/declared-but-unused deps indicate architectural drift                          |
-| Any `*.yaml` in `src/main/resources/`       | Configuration drift across environments                                               |
+<!--prettier-ignore-->
+|Path / Condition|Reason|
+|---|---|
+|`build.gradle.kts`|Dependency changes affect supply chain, version resolution, build reproducibility|
+|`src/main/resources/application.yaml`|Runtime config (datasource, ports, feature flags) — env-specific values must not leak|
+|`src/main/java/com/fde/jerver/exception/`|Error contract changes — consumers (frontend, mobile) may break|
+|`src/main/java/com/fde/jerver/dto/`|API contract — request/response shape changes are breaking for clients|
+|`src/main/java/com/fde/jerver/domain/`|Schema changes — require DB migration strategy (Flyway not yet configured)|
+|New `@RestController` or `@RequestMapping`|New public API surface — needs design review|
+|`./gradlew dependencyAnalysis` new warnings|Unused/declared-but-unused deps indicate architectural drift|
+|Any `*.yaml` in `src/main/resources/`|Configuration drift across environments|
 
 Automated merges (dependabot, Renovate) allowed **only** for patch-version bumps of test-scoped dependencies (`testImplementation`, `testRuntimeOnly`) where `./gradlew test` passes.

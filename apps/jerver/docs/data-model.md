@@ -78,6 +78,7 @@
 
 **Table**: `interviews`
 
+<!--prettier-ignore-->
 | Column                   | Type                     | Constraints             | Description                               |
 | ------------------------ | ------------------------ | ----------------------- | ----------------------------------------- |
 | `id`                     | BIGINT                   | PK, Auto-increment      | Internal primary key                      |
@@ -122,6 +123,7 @@ public void setLastError(String error) { ... }
 
 **Table**: `interview_questions`
 
+<!--prettier-ignore-->
 | Column           | Type                     | Constraints    | Description                 |
 | ---------------- | ------------------------ | -------------- | --------------------------- |
 | `question_id`    | UUID                     | PK             | Question identifier         |
@@ -142,6 +144,7 @@ public void setLastError(String error) { ... }
 
 **Table**: `interview_answers`
 
+<!--prettier-ignore-->
 | Column          | Type                     | Constraints    | Description            |
 | --------------- | ------------------------ | -------------- | ---------------------- |
 | `answer_id`     | UUID                     | PK             | Answer identifier      |
@@ -165,6 +168,7 @@ public void setLastError(String error) { ... }
 
 **Table**: `interview_reflections`
 
+<!--prettier-ignore-->
 | Column          | Type                     | Constraints    | Description                  |
 | --------------- | ------------------------ | -------------- | ---------------------------- |
 | `reflection_id` | UUID                     | PK             | Reflection identifier        |
@@ -186,6 +190,7 @@ public void setLastError(String error) { ... }
 
 **Table**: `interview_decisions`
 
+<!--prettier-ignore-->
 | Column          | Type                     | Constraints        | Description                 |
 | --------------- | ------------------------ | ------------------ | --------------------------- |
 | `decision_id`   | BIGINT                   | PK, Auto-increment | Decision identifier         |
@@ -205,6 +210,7 @@ public void setLastError(String error) { ... }
 
 **Table**: `interview_feedback`
 
+<!--prettier-ignore-->
 | Column         | Type                     | Constraints      | Description                            |
 | -------------- | ------------------------ | ---------------- | -------------------------------------- |
 | `feedback_id`  | UUID                     | PK               | Feedback identifier                    |
@@ -296,6 +302,7 @@ Interview (delete)
 
 ### Common Repository Queries
 
+<!--prettier-ignore-->
 | Query       | Method                                                | Use Case                          |
 | ----------- | ----------------------------------------------------- | --------------------------------- |
 | By UUID     | `findByInterviewUuid(UUID)`                           | Controller lookup by business key |

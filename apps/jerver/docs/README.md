@@ -93,6 +93,7 @@
 | [api-reference.md](api-reference.md) | REST endpoints, request/response schemas |
 | [data-model.md](data-model.md) | Domain entities, relationships, constraints |
 | [troubleshooting.md](troubleshooting.md) | Common pitfalls, known issues, debugging tips |
+| [postgresql-compatibility.md](postgresql-compatibility.md) | PostgreSQL features NOT supported in H2 — enforcement policy |
 
 ## Configuration
 

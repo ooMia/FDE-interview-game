@@ -1,0 +1,56 @@
+# Local Development Infrastructure
+# Run: docker-compose up -d
+# Stops: docker-compose down
+# View logs: docker-compose logs -f
+# With pgAdmin: docker-compose --profile tools up -d
+
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: jerver-postgres
+    environment:
+      POSTGRES_DB: jerver
+      POSTGRES_USER: jerver
+      POSTGRES_PASSWORD: jerver
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jerver -d jerver"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - jerver-network
+
+  # Optional: pgAdmin for database management
+  # Access at http://localhost:5050 (admin@jerver.local / admin)
+  pgadmin:
+    image: dpage/pgadmin4:8
+    container_name: jerver-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@jerver.local
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+    networks:
+      - jerver-network
+    profiles:
+      - tools
+
+volumes:
+  postgres_data:
+  pgadmin_data:
+
+networks:
+  jerver-network:
+    driver: bridge

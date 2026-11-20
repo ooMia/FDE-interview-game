@@ -35,6 +35,7 @@
 
 ## Review Focus
 
+<!--prettier-ignore-->
 | Input / Condition                              | Expected Behavior                                  | Owning Task |
 | ---------------------------------------------- | -------------------------------------------------- | ----------- |
 | Concurrent interview updates (optimistic lock) | `OptimisticLockException` thrown, no lost updates  | Task 1.4    |
@@ -801,6 +802,7 @@ Expected: Clean working tree
 
 ## Execution Order Summary
 
+<!--prettier-ignore-->
 | Phase          | Tasks             | Estimated Commits |
 | -------------- | ----------------- | ----------------- |
 | 1. Domain      | Task 1 (verify)   | 1                 |

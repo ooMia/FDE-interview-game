@@ -25,16 +25,17 @@ On every PR that modifies any path listed in AGENTS.md `## Never Merges Without 
 
 Flag if PR modifies any of these without human review:
 
-| Path / Condition                            | Blast Radius                                                  |
-| ------------------------------------------- | ------------------------------------------------------------- |
-| `build.gradle.kts`                          | Supply chain, version resolution, build reproducibility       |
-| `src/main/resources/application.yaml`       | Runtime config — env-specific values must not leak            |
-| `src/main/java/com/fde/jerver/exception/`   | Error contract — consumers (frontend) may break               |
-| `src/main/java/com/fde/jerver/dto/`         | API contract — request/response shape changes are breaking    |
-| `src/main/java/com/fde/jerver/domain/`      | Schema changes — require DB migration (Flyway not configured) |
-| New `@RestController` or `@RequestMapping`  | New public API surface — needs design review                  |
-| `./gradlew dependencyAnalysis` new warnings | Architectural drift — unused/declared-but-unused deps         |
-| Any `*.yaml` in `src/main/resources/`       | Configuration drift across environments                       |
+<!--prettier-ignore-->
+| Path / Condition | Blast Radius |
+| --- | --- |
+| `build.gradle.kts` | Supply chain, version resolution, build reproducibility |
+| `src/main/resources/application.yaml` | Runtime config — env-specific values must not leak |
+| `src/main/java/com/fde/jerver/exception/` | Error contract — consumers (frontend) may break |
+| `src/main/java/com/fde/jerver/dto/` | API contract — request/response shape changes are breaking |
+| `src/main/java/com/fde/jerver/domain/` | Schema changes — require DB migration (Flyway not configured)|
+| New `@RestController` or `@RequestMapping` | New public API surface — needs design review|
+| `./gradlew dependencyAnalysis` new warnings | Architectural drift — unused/declared-but-unused deps|
+| Any `*.yaml` in `src/main/resources/` | Configuration drift across environments |
 
 ### 2. Database Schema Changes
 

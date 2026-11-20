@@ -29,6 +29,7 @@ description: What to update when you change something in this repo, and what "do
 
 ## When You Change This, Also Change That
 
+<!--prettier-ignore-->
 | Change                          | Also Update                                                        |
 | ------------------------------- | ------------------------------------------------------------------ |
 | `domain/*.java` (entity)        | Corresponding repository, mapper, service, controller, DTOs, tests |

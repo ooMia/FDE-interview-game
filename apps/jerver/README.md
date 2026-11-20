@@ -4,6 +4,7 @@
 
 ## Documentation
 
+<!--prettier-ignore-->
 | Document                                                     | Description                                                                  |
 | ------------------------------------------------------------ | ---------------------------------------------------------------------------- |
 | [AGENTS.md](AGENTS.md)                                       | Project conventions, build/test commands, architecture, code style           |

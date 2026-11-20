@@ -228,6 +228,7 @@ rm -rf ~/.gradle/caches
 
 ### Not Yet Implemented
 
+<!--prettier-ignore-->
 | Feature                           | Status                                      | Tracking                           |
 | --------------------------------- | ------------------------------------------- | ---------------------------------- |
 | ProfileService                    | Throws `ProfileCatalogUnavailableException` | Need ProfileCatalog implementation |
@@ -243,6 +244,7 @@ rm -rf ~/.gradle/caches
 
 ### Test Coverage Gaps
 
+<!--prettier-ignore-->
 | Layer       | Implemented               | Total Planned       | Coverage |
 | ----------- | ------------------------- | ------------------- | -------- |
 | Domain      | 1/6 (InterviewEntityTest) | 6 entities          | ~17%     |
@@ -255,6 +257,7 @@ rm -rf ~/.gradle/caches
 
 ## Quick Reference: Error Codes
 
+<!--prettier-ignore-->
 | Code                  | HTTP | Cause               | Resolution                           |
 | --------------------- | ---- | ------------------- | ------------------------------------ |
 | `VALIDATION_ERROR`    | 400  | @Valid failed       | Check request body fields            |

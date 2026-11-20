@@ -45,7 +45,8 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
 
-    // H2 for embedded database in tests
+    runtimeOnly("org.postgresql:postgresql")
+    runtimeOnly("com.h2database:h2")
     testRuntimeOnly("com.h2database:h2")
 
     implementation("org.springframework.boot:spring-boot-starter-validation")
@@ -59,8 +60,6 @@ dependencies {
     annotationProcessor("org.mapstruct:mapstruct-processor:1.6.3")
     annotationProcessor("org.projectlombok:lombok-mapstruct-binding:0.2.0")
 
-    // Database: 런타임용 PostgreSQL 드라이버
-    runtimeOnly("org.postgresql:postgresql")
     // Test dependencies
     testImplementation("org.testcontainers:testcontainers-postgresql")
     testImplementation("org.springframework.boot:spring-boot-testcontainers")
