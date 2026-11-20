@@ -1,0 +1,4 @@
+junit.jupiter.execution:
+  parallel.enabled: "true"
+  parallel.mode.default: concurrent
+  parallel.mode.classes.default: concurrent
