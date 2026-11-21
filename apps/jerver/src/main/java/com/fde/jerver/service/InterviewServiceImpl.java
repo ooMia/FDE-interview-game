@@ -1,6 +1,7 @@
 package com.fde.jerver.service;
 
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -22,6 +23,10 @@ import com.fde.jerver.dto.ReflectionSubmitRequest;
 import com.fde.jerver.dto.ResumeRequest;
 import com.fde.jerver.dto.interview.snapshot.InterviewSnapshotResponse;
 import com.fde.jerver.exception.InterviewOperationException;
+import com.fde.jerver.gateway.ChatMessage;
+import com.fde.jerver.gateway.ModelExecutionRequest;
+import com.fde.jerver.gateway.ModelExecutionResult;
+import com.fde.jerver.gateway.OllamaGateway;
 import com.fde.jerver.mapper.InterviewMapper;
 import com.fde.jerver.repository.InterviewAnswerRepository;
 import com.fde.jerver.repository.InterviewDecisionRepository;
@@ -32,6 +37,7 @@ import com.fde.jerver.repository.InterviewRepository;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import reactor.core.publisher.Mono;
 
 @Slf4j
 @Service
@@ -47,6 +53,7 @@ public class InterviewServiceImpl implements InterviewService {
     private final InterviewFeedbackRepository feedbackRepository;
     private final InterviewMapper interviewMapper;
     private final InterviewResponseAssembler responseAssembler;
+    private final OllamaGateway ollamaGateway;
 
     @Override
     public List<InterviewSummaryResponse> listInterviews() {
@@ -106,6 +113,13 @@ public class InterviewServiceImpl implements InterviewService {
             throw InterviewOperationException.conflict("Answer already submitted: " + request.getSubmissionId());
         }
 
+        // Validate question exists and belongs to this interview
+        InterviewQuestion question = questionRepository.findByQuestionId(request.getQuestionId())
+                .orElseThrow(() -> InterviewOperationException.notFound("Question not found: " + request.getQuestionId()));
+        if (!question.getInterviewId().equals(interview.getId())) {
+            throw InterviewOperationException.conflict("Question does not belong to this interview");
+        }
+
         InterviewAnswer answer = InterviewAnswer.builder()
                 .submissionId(request.getSubmissionId())
                 .interviewId(interview.getId())
@@ -126,8 +140,28 @@ public class InterviewServiceImpl implements InterviewService {
         Interview interview = interviewRepository.findByInterviewUuid(interviewUuid)
                 .orElseThrow(() -> InterviewOperationException.notFound("Interview not found: " + interviewUuid));
 
-        // TODO: Implement resume logic with model gateway
-        log.info("Resuming interview: {} with request: {}", interviewUuid, request.getRequestId());
+        if (interview.getStatus() != Interview.InterviewStatus.INTERRUPTED) {
+            throw InterviewOperationException.conflict("Can only resume INTERRUPTED interview, current: " + interview.getStatus());
+        }
+
+        // Load interview context for model
+        List<InterviewQuestion> questions = questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interview.getId());
+        List<InterviewAnswer> answers = answerRepository.findByInterviewIdOrderByReceivedAtAsc(interview.getId());
+        List<InterviewReflection> reflections = reflectionRepository.findByInterviewId(interview.getId());
+
+        // Build model execution request
+        ModelExecutionRequest modelRequest = buildModelRequest(interview, request.getRequestId(), questions, answers, reflections);
+
+        // Call model gateway
+        ModelExecutionResult result = ollamaGateway.executeChat(modelRequest).block();
+
+        // Save generated question
+        if (result != null && result.getValue() != null) {
+            saveGeneratedQuestion(interview, result.getValue());
+            interview.setStatus(Interview.InterviewStatus.GENERATING);
+            interviewRepository.save(interview);
+        }
+
         return getInterview(interviewUuid);
     }
 
@@ -137,8 +171,28 @@ public class InterviewServiceImpl implements InterviewService {
         Interview interview = interviewRepository.findByInterviewUuid(interviewUuid)
                 .orElseThrow(() -> InterviewOperationException.notFound("Interview not found: " + interviewUuid));
 
-        // TODO: Implement retry logic
-        log.info("Retrying interview: {}", interviewUuid);
+        if (interview.getStatus() != Interview.InterviewStatus.GENERATING) {
+            throw InterviewOperationException.conflict("Can only retry GENERATING interview, current: " + interview.getStatus());
+        }
+
+        // Load interview context for model
+        List<InterviewQuestion> questions = questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interview.getId());
+        List<InterviewAnswer> answers = answerRepository.findByInterviewIdOrderByReceivedAtAsc(interview.getId());
+        List<InterviewReflection> reflections = reflectionRepository.findByInterviewId(interview.getId());
+
+        // Build model execution request (reuse last question context)
+        UUID requestId = UUID.randomUUID();
+        ModelExecutionRequest modelRequest = buildModelRequest(interview, requestId, questions, answers, reflections);
+
+        // Call model gateway
+        ModelExecutionResult result = ollamaGateway.executeChat(modelRequest).block();
+
+        // Save generated question
+        if (result != null && result.getValue() != null) {
+            saveGeneratedQuestion(interview, result.getValue());
+            interviewRepository.save(interview);
+        }
+
         return getInterview(interviewUuid);
     }
 
@@ -195,8 +249,27 @@ public class InterviewServiceImpl implements InterviewService {
         Interview interview = interviewRepository.findByInterviewUuid(interviewUuid)
                 .orElseThrow(() -> InterviewOperationException.notFound("Interview not found: " + interviewUuid));
 
-        // TODO: Implement feedback generation with model gateway
-        log.info("Generating feedback for interview: {}", interviewUuid);
+        if (interview.getStatus() != Interview.InterviewStatus.COMPLETED) {
+            throw InterviewOperationException.conflict("Can only generate feedback for COMPLETED interview, current: " + interview.getStatus());
+        }
+
+        // Load all interview data
+        List<InterviewQuestion> questions = questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interview.getId());
+        List<InterviewAnswer> answers = answerRepository.findByInterviewIdOrderByReceivedAtAsc(interview.getId());
+        List<InterviewReflection> reflections = reflectionRepository.findByInterviewId(interview.getId());
+
+        // Build model execution request for feedback
+        UUID requestId = UUID.randomUUID();
+        ModelExecutionRequest modelRequest = buildFeedbackRequest(interview, requestId, questions, answers, reflections);
+
+        // Call model gateway
+        ModelExecutionResult result = ollamaGateway.executeChat(modelRequest).block();
+
+        // Save feedback
+        if (result != null && result.getValue() != null) {
+            saveFeedback(interview, result.getValue());
+        }
+
         return getResult(interviewUuid);
     }
 
@@ -212,7 +285,196 @@ public class InterviewServiceImpl implements InterviewService {
 
     @Override
     public InterviewSnapshotResponse exportInterview(UUID interviewUuid) {
-        // TODO: Implement export logic
-        return getInterview(interviewUuid);
+        Interview interview = interviewRepository.findByInterviewUuid(interviewUuid)
+                .orElseThrow(() -> InterviewOperationException.notFound("Interview not found: " + interviewUuid));
+
+        List<InterviewQuestion> questions = questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interview.getId());
+        List<InterviewAnswer> answers = answerRepository.findByInterviewIdOrderByReceivedAtAsc(interview.getId());
+        List<InterviewReflection> reflections = reflectionRepository.findByInterviewId(interview.getId());
+        List<InterviewDecision> decisions = decisionRepository.findByInterviewIdOrderByDecisionIdAsc(interview.getId());
+        List<InterviewFeedback> feedback = feedbackRepository.findByInterviewId(interview.getId()).stream().toList();
+
+        // Return full snapshot as export format
+        return responseAssembler.assembleSnapshot(interview, questions, answers, reflections, decisions, feedback);
+    }
+
+    // ===== Helper methods for model gateway integration =====
+
+    private ModelExecutionRequest buildModelRequest(Interview interview, UUID requestId,
+            List<InterviewQuestion> questions, List<InterviewAnswer> answers,
+            List<InterviewReflection> reflections) {
+
+        // Build messages from interview context
+        List<ChatMessage> messages = new java.util.ArrayList<>();
+
+        // System message with interview context
+        String systemPrompt = buildSystemPrompt(interview);
+        messages.add(new ChatMessage("system", systemPrompt, null));
+
+        // Add previous Q&A pairs
+        for (int i = 0; i < questions.size(); i++) {
+            InterviewQuestion q = questions.get(i);
+            messages.add(new ChatMessage("assistant", q.getText(), null));
+
+            // Find corresponding answer
+            InterviewAnswer answer = answers.stream()
+                    .filter(a -> a.getQuestionId().equals(q.getQuestionId()))
+                    .findFirst()
+                    .orElse(null);
+            if (answer != null) {
+                messages.add(new ChatMessage("user", answer.getText(), null));
+            }
+        }
+
+        // Add reflections context if any
+        if (!reflections.isEmpty()) {
+            StringBuilder reflectionContext = new StringBuilder("Candidate reflections:\n");
+            for (InterviewReflection r : reflections) {
+                reflectionContext.append("- ").append(r.getText())
+                        .append(" (known: ").append(r.getWasKnown())
+                        .append(", useful: ").append(r.getUseful()).append(")\n");
+            }
+            messages.add(new ChatMessage("user", reflectionContext.toString(), null));
+        }
+
+        // JSON Schema for structured question output
+        Map<String, Object> format = Map.of(
+                "type", "object",
+                "properties", Map.of(
+                        "question", Map.of("type", "string"),
+                        "intent", Map.of("type", "string"),
+                        "kind", Map.of("type", "string", "enum", List.of("REGULAR", "CLARIFICATION"))
+                ),
+                "required", List.of("question", "intent", "kind"),
+                "additionalProperties", false
+        );
+
+        return ModelExecutionRequest.builder()
+                .requestId(requestId)
+                .model(interview.getProfileId().toString()) // TODO: map to actual model name
+                .messages(messages)
+                .options(interview.getMaterialsText() != null ? null : null) // Will be set from interview config
+                .format(format)
+                .think(true)
+                .exposeThinking(false)
+                .keepAlive("5m")
+                .build();
+    }
+
+    private ModelExecutionRequest buildFeedbackRequest(Interview interview, UUID requestId,
+            List<InterviewQuestion> questions, List<InterviewAnswer> answers,
+            List<InterviewReflection> reflections) {
+
+        List<ChatMessage> messages = new java.util.ArrayList<>();
+
+        String systemPrompt = "You are an expert interview evaluator. Generate comprehensive feedback "
+                + "based on the interview questions, answers, and candidate reflections. "
+                + "Output structured JSON with strengths, weaknesses, improved_answer, next_action.";
+        messages.add(new ChatMessage("system", systemPrompt, null));
+
+        // Build interview transcript
+        StringBuilder transcript = new StringBuilder("Interview Transcript:\n");
+        for (int i = 0; i < questions.size(); i++) {
+            InterviewQuestion q = questions.get(i);
+            transcript.append("Q").append(i + 1).append(" (").append(q.getKind()).append("): ")
+                    .append(q.getText()).append("\n");
+
+            InterviewAnswer answer = answers.stream()
+                    .filter(a -> a.getQuestionId().equals(q.getQuestionId()))
+                    .findFirst()
+                    .orElse(null);
+            if (answer != null) {
+                transcript.append("A").append(i + 1).append(": ").append(answer.getText()).append("\n");
+            }
+        }
+
+        if (!reflections.isEmpty()) {
+            transcript.append("\nCandidate Reflections:\n");
+            for (InterviewReflection r : reflections) {
+                transcript.append("- ").append(r.getText()).append("\n");
+            }
+        }
+
+        messages.add(new ChatMessage("user", transcript.toString(), null));
+
+        Map<String, Object> format = Map.of(
+                "type", "object",
+                "properties", Map.of(
+                        "strengths", Map.of("type", "array", "items", Map.of("type", "string")),
+                        "weaknesses", Map.of("type", "array", "items", Map.of("type", "string")),
+                        "improved_answer", Map.of("type", "string"),
+                        "next_action", Map.of("type", "string")
+                ),
+                "required", List.of("strengths", "weaknesses", "improved_answer", "next_action"),
+                "additionalProperties", false
+        );
+
+        return ModelExecutionRequest.builder()
+                .requestId(requestId)
+                .model(interview.getProfileId().toString())
+                .messages(messages)
+                .format(format)
+                .think(true)
+                .exposeThinking(false)
+                .keepAlive("5m")
+                .build();
+    }
+
+    private String buildSystemPrompt(Interview interview) {
+        return "You are an AI interviewer conducting a structured interview. "
+                + "Profile: " + interview.getProfileId() + "\n"
+                + "Context: " + interview.getMaterialsText() + "\n"
+                + "Max regular questions: " + interview.getMaxRegular() + "\n"
+                + "Max follow-ups: " + interview.getMaxFollowups() + "\n"
+                + "Duration: " + interview.getDurationSeconds() + " seconds\n"
+                + "Generate the next interview question as structured JSON.";
+    }
+
+    private void saveGeneratedQuestion(Interview interview, Map<String, Object> value) {
+        String questionText = (String) value.get("question");
+        String intent = (String) value.get("intent");
+        String kindStr = (String) value.get("kind");
+
+        InterviewQuestion.QuestionKind kind = "CLARIFICATION".equals(kindStr)
+                ? InterviewQuestion.QuestionKind.CLARIFICATION
+                : InterviewQuestion.QuestionKind.REGULAR;
+
+        InterviewQuestion question = InterviewQuestion.builder()
+                .questionId(UUID.randomUUID())
+                .interviewId(interview.getId())
+                .bundleId(UUID.randomUUID())
+                .kind(kind)
+                .text(questionText)
+                .intent(intent)
+                .questionOrder(interview.getRegularQuestionCount() + 1)
+                .build();
+
+        questionRepository.save(question);
+        interview.setCurrentQuestionId(question.getQuestionId());
+    }
+
+    private void saveFeedback(Interview interview, Map<String, Object> value) {
+        @SuppressWarnings("unchecked")
+        List<String> strengths = (List<String>) value.get("strengths");
+        @SuppressWarnings("unchecked")
+        List<String> weaknesses = (List<String>) value.get("weaknesses");
+        String improvedAnswer = (String) value.get("improved_answer");
+        String nextAction = (String) value.get("next_action");
+
+        InterviewFeedback feedback = InterviewFeedback.builder()
+                .feedbackId(UUID.randomUUID())
+                .interviewId(interview.getId())
+                .status(InterviewFeedback.FeedbackStatus.READY)
+                .summary("AI-generated feedback")
+                .strengths(strengths != null ? String.join(",", strengths) : "")
+                .weaknesses(weaknesses != null ? String.join(",", weaknesses) : "")
+                .improvedAnswer(improvedAnswer)
+                .nextAction(nextAction)
+                .requestId(UUID.randomUUID())
+                .build();
+
+        feedbackRepository.save(feedback);
+        interview.setStatus(Interview.InterviewStatus.COMPLETED);
+        interviewRepository.save(interview);
     }
 }
