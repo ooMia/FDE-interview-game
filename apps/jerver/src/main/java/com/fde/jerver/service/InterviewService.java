@@ -1,8 +1,5 @@
 package com.fde.jerver.service;
 
-import java.util.List;
-import java.util.UUID;
-
 import com.fde.jerver.dto.AnswerSubmitRequest;
 import com.fde.jerver.dto.InterviewCreateRequest;
 import com.fde.jerver.dto.InterviewResultResponse;
@@ -10,6 +7,8 @@ import com.fde.jerver.dto.InterviewSummaryResponse;
 import com.fde.jerver.dto.ReflectionSubmitRequest;
 import com.fde.jerver.dto.ResumeRequest;
 import com.fde.jerver.dto.interview.snapshot.InterviewSnapshotResponse;
+import java.util.List;
+import java.util.UUID;
 
 public interface InterviewService {
 

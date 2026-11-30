@@ -3,43 +3,49 @@ package com.fde.jerver.domain;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.util.UUID;
-
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.Accessors;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
-import lombok.experimental.Accessors;
-
 /**
- * Test Story: InterviewQuestion Entity Primary Key, Kind Enum, Unique Constraints & Field Mapping
+ * Test Story: InterviewQuestion Entity Primary Key, Kind Enum, Unique
+ * Constraints & Field Mapping
  *
  * Story ID: 1.2.1, 1.2.2
  *
- * User Journey: As an interview engine, I want question kind stored as readable strings,
- * so that question type logic (regular vs clarification) is explicit in data and queries
+ * User Journey: As an interview engine, I want question kind stored as readable
+ * strings,
+ * so that question type logic (regular vs clarification) is explicit in data
+ * and queries
  * without magic numbers.
  *
- * User Journey: As an interview orchestrator, I want exactly one question per order per
- * interview, so that question sequencing is deterministic and no duplicate orders exist.
+ * User Journey: As an interview orchestrator, I want exactly one question per
+ * order per
+ * interview, so that question sequencing is deterministic and no duplicate
+ * orders exist.
  *
  * What This Test Verifies:
  * - @Id UUID questionId is generated on persist
  * - @Enumerated(STRING) kind persists as REGULAR/CLARIFICATION strings
- * - Composite unique constraint on (interview_id, question_order) prevents duplicates
+ * - Composite unique constraint on (interview_id, question_order) prevents
+ * duplicates
  * - All fields map to correct columns including TEXT columns
  *
  * Boundary Connections:
  * - Domain → Repository: kind flows in countByInterviewIdAndKind()
- * - Repository → Service: Service uses kind to enforce maxRegular/maxFollowups limits
+ * - Repository → Service: Service uses kind to enforce maxRegular/maxFollowups
+ * limits
  * - Domain → Repository: unique constraint prevents duplicate question orders
  *
- * Risk: Question type confusion, incorrect follow-up logic, duplicate question orders
+ * Risk: Question type confusion, incorrect follow-up logic, duplicate question
+ * orders
  *
  * Test Type: UNIT (DataJpaTest with H2 in-memory DB)
  */
@@ -63,7 +69,8 @@ class InterviewQuestionEntityTest {
             int order = 1;
             for (InterviewQuestion.QuestionKind kind : InterviewQuestion.QuestionKind.values()) {
                 // Given: Question with each kind and unique order
-                InterviewQuestion question = fixtures().kind(kind).questionOrder(order++).persist();
+                InterviewQuestion question =
+                        fixtures().kind(kind).questionOrder(order++).persist();
 
                 // When: Loaded from database
                 InterviewQuestion loaded = entityManager.find(InterviewQuestion.class, question.getQuestionId());
@@ -82,37 +89,31 @@ class InterviewQuestionEntityTest {
         @DisplayName("Should enforce unique question_order per interview")
         void shouldEnforceUniqueQuestionOrderPerInterview() {
             // Given: An interview with a question at order 1
-            InterviewQuestion question1 = fixtures()
-                    .interviewId(1L)
-                    .questionOrder(1)
-                    .persist();
+            InterviewQuestion question1 =
+                    fixtures().interviewId(1L).questionOrder(1).persist();
 
-            // When: Attempting to insert another question with same interview_id and question_order
-            InterviewQuestion question2 = fixtures()
-                    .interviewId(1L)
-                    .questionOrder(1)
-                    .build();
+            // When: Attempting to insert another question with same interview_id and
+            // question_order
+            InterviewQuestion question2 =
+                    fixtures().interviewId(1L).questionOrder(1).build();
 
             // Then: ConstraintViolationException should be thrown
             assertThatThrownBy(() -> {
-                entityManager.persist(question2);
-                entityManager.flush();
-            }).isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
+                        entityManager.persist(question2);
+                        entityManager.flush();
+                    })
+                    .isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
         }
 
         @Test
         @DisplayName("Should allow same question_order for different interviews")
         void shouldAllowSameOrderForDifferentInterviews() {
             // Given: Two different interviews
-            InterviewQuestion question1 = fixtures()
-                    .interviewId(1L)
-                    .questionOrder(1)
-                    .persist();
+            InterviewQuestion question1 =
+                    fixtures().interviewId(1L).questionOrder(1).persist();
 
-            InterviewQuestion question2 = fixtures()
-                    .interviewId(2L)
-                    .questionOrder(1)
-                    .persist();
+            InterviewQuestion question2 =
+                    fixtures().interviewId(2L).questionOrder(1).persist();
 
             // Then: Both should persist successfully with different questionIds
             assertThat(question1.getQuestionId()).isNotEqualTo(question2.getQuestionId());
@@ -189,10 +190,8 @@ class InterviewQuestionEntityTest {
             // Given: Question with specific interviewId and bundleId
             Long interviewId = 100L;
             UUID bundleId = UUID.randomUUID();
-            InterviewQuestion question = fixtures()
-                    .interviewId(interviewId)
-                    .bundleId(bundleId)
-                    .persist();
+            InterviewQuestion question =
+                    fixtures().interviewId(interviewId).bundleId(bundleId).persist();
 
             // When: Loaded from database
             InterviewQuestion loaded = entityManager.find(InterviewQuestion.class, question.getQuestionId());
@@ -215,9 +214,10 @@ class InterviewQuestionEntityTest {
 
             // When/Then: ConstraintViolationException should be thrown
             assertThatThrownBy(() -> {
-                entityManager.persist(question);
-                entityManager.flush();
-            }).isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
+                        entityManager.persist(question);
+                        entityManager.flush();
+                    })
+                    .isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
         }
 
         @Test
@@ -258,10 +258,8 @@ class InterviewQuestionEntityTest {
             // Given: Question with large text and intent
             String largeText = "Q: ".repeat(5000);
             String largeIntent = "Intent: ".repeat(2000);
-            InterviewQuestion question = fixtures()
-                    .text(largeText)
-                    .intent(largeIntent)
-                    .persist();
+            InterviewQuestion question =
+                    fixtures().text(largeText).intent(largeIntent).persist();
 
             // When: Loaded from database
             InterviewQuestion loaded = entityManager.find(InterviewQuestion.class, question.getQuestionId());

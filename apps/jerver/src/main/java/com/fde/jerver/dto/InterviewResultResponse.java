@@ -1,12 +1,10 @@
 package com.fde.jerver.dto;
 
-import java.util.List;
-import java.util.UUID;
-
 import com.fde.jerver.dto.interview.snapshot.DecisionTraceResponse;
 import com.fde.jerver.dto.interview.snapshot.QuestionResponse;
 import com.fde.jerver.dto.interview.snapshot.SubmittedAnswerResponse;
-
+import java.util.List;
+import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

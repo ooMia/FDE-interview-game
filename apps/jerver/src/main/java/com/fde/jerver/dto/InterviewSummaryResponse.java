@@ -2,7 +2,6 @@ package com.fde.jerver.dto;
 
 import java.time.OffsetDateTime;
 import java.util.UUID;
-
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

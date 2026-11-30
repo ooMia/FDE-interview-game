@@ -1,10 +1,8 @@
 package com.fde.jerver.dto.interview.snapshot;
 
-import java.util.UUID;
-
 import com.fde.jerver.dto.GenerationMetricsResponse;
 import com.fde.jerver.dto.ProviderExecutionResponse;
-
+import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

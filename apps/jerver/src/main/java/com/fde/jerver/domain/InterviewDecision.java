@@ -1,9 +1,5 @@
 package com.fde.jerver.domain;
 
-import java.util.UUID;
-
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
-
 import jakarta.persistence.Access;
 import jakarta.persistence.AccessType;
 import jakarta.persistence.Column;
@@ -13,10 +9,12 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 @Entity
 @EntityListeners(AuditingEntityListener.class)
@@ -61,6 +59,8 @@ public class InterviewDecision {
     private UUID requestId;
 
     public enum Action {
-        CONFIRM, DEEPEN, TRANSITION
+        CONFIRM,
+        DEEPEN,
+        TRANSITION
     }
 }

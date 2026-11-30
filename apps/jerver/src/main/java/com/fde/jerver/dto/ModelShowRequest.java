@@ -7,8 +7,7 @@ public class ModelShowRequest {
     @NotBlank(message = "Model name is required")
     private String name;
 
-    public ModelShowRequest() {
-    }
+    public ModelShowRequest() {}
 
     public ModelShowRequest(String name) {
         this.name = name;

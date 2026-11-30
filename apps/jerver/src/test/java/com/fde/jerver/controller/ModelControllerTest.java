@@ -1,23 +1,15 @@
 package com.fde.jerver.controller;
 
-import static org.mockito.BDDMockito.given;
-import static org.springframework.test.web.servlet.assertj.MockMvcTester.*;
-
+import com.fde.jerver.service.ModelService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.boot.test.context.SpringBootTest;
-
-import com.fde.jerver.test.ControllerTestApplication;
-import com.fde.jerver.dto.ModelDetailResponse;
-import com.fde.jerver.dto.ModelListResponse;
-import com.fde.jerver.dto.ModelShowRequest;
-import com.fde.jerver.service.ModelService;
 
 /**
  * Test Story: ModelController HTTP Endpoints
@@ -32,12 +24,14 @@ import com.fde.jerver.service.ModelService;
  * - Controller → Service (mock): MockMvc drives requests
  * - Controller → JSON: Serialization tested
  *
- * Risks: Gateway down not handled, 500 instead of 503, request body validation missing
+ * Risks: Gateway down not handled, 500 instead of 503, request body validation
+ * missing
  */
-@TestPropertySource(properties = {
-    "spring.sql.init.mode=never",
-    "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration,org.springframework.boot.autoconfigure.jdbc.DataSourceTransactionManagerAutoConfiguration,org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration"
-})
+@TestPropertySource(
+        properties = {
+            "spring.sql.init.mode=never",
+            "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration,org.springframework.boot.autoconfigure.jdbc.DataSourceTransactionManagerAutoConfiguration,org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration"
+        })
 @SpringBootTest(classes = com.fde.jerver.test.ControllerTestApplication.class)
 @AutoConfigureMockMvc
 class ModelControllerTest {

@@ -3,18 +3,16 @@ package com.fde.jerver.domain;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.util.UUID;
-
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.Accessors;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
-
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
-import lombok.experimental.Accessors;
 
 /**
  * Test Story: InterviewDecision Entity Primary Key, Action Enum, Sequence Ordering & Field Mapping
@@ -226,9 +224,10 @@ class InterviewDecisionEntityTest {
 
             // When/Then: ConstraintViolationException should be thrown
             assertThatThrownBy(() -> {
-                entityManager.persist(decision);
-                entityManager.flush();
-            }).isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
+                        entityManager.persist(decision);
+                        entityManager.flush();
+                    })
+                    .isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
         }
 
         @Test

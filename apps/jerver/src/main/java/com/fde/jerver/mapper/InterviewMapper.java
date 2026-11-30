@@ -1,11 +1,5 @@
 package com.fde.jerver.mapper;
 
-import java.util.List;
-
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.Named;
-
 import com.fde.jerver.domain.Interview;
 import com.fde.jerver.domain.InterviewAnswer;
 import com.fde.jerver.domain.InterviewDecision;
@@ -17,6 +11,10 @@ import com.fde.jerver.dto.interview.snapshot.ApiErrorResponse;
 import com.fde.jerver.dto.interview.snapshot.DecisionTraceResponse;
 import com.fde.jerver.dto.interview.snapshot.QuestionResponse;
 import com.fde.jerver.dto.interview.snapshot.SubmittedAnswerResponse;
+import java.util.List;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.Named;
 
 @Mapper(componentModel = "spring")
 public interface InterviewMapper {

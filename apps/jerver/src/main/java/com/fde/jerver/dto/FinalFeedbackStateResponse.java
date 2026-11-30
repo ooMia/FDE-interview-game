@@ -1,8 +1,7 @@
 package com.fde.jerver.dto;
 
-import java.util.UUID;
-
 import com.fde.jerver.dto.interview.snapshot.ApiErrorResponse;
+import java.util.UUID;
 
 public class FinalFeedbackStateResponse {
 
@@ -11,11 +10,10 @@ public class FinalFeedbackStateResponse {
     private ApiErrorResponse error;
     private UUID requestId;
 
-    public FinalFeedbackStateResponse() {
-    }
+    public FinalFeedbackStateResponse() {}
 
-    public FinalFeedbackStateResponse(String status, FinalFeedbackContentResponse content, ApiErrorResponse error,
-            UUID requestId) {
+    public FinalFeedbackStateResponse(
+            String status, FinalFeedbackContentResponse content, ApiErrorResponse error, UUID requestId) {
         this.status = status;
         this.content = content;
         this.error = error;

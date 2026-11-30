@@ -1,16 +1,13 @@
 package com.fde.jerver.service;
 
-import java.util.List;
-import java.util.UUID;
-
-import org.springframework.stereotype.Service;
-
 import com.fde.jerver.dto.ProfileDetailResponse;
 import com.fde.jerver.dto.ProfileSummaryResponse;
 import com.fde.jerver.exception.ProfileCatalogUnavailableException;
-
+import java.util.List;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
 
 @Slf4j
 @Service

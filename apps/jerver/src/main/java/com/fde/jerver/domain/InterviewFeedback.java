@@ -1,9 +1,5 @@
 package com.fde.jerver.domain;
 
-import java.util.UUID;
-
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
-
 import jakarta.persistence.Access;
 import jakarta.persistence.AccessType;
 import jakarta.persistence.Column;
@@ -14,14 +10,18 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 @Entity
 @EntityListeners(AuditingEntityListener.class)
-@Table(name = "interview_feedback", uniqueConstraints = @UniqueConstraint(name = "uk_feedback_interview", columnNames = "interview_id"))
+@Table(
+        name = "interview_feedback",
+        uniqueConstraints = @UniqueConstraint(name = "uk_feedback_interview", columnNames = "interview_id"))
 @Getter
 @NoArgsConstructor(access = lombok.AccessLevel.PROTECTED)
 @AllArgsConstructor(access = lombok.AccessLevel.PRIVATE)
@@ -62,6 +62,9 @@ public class InterviewFeedback {
     private UUID requestId;
 
     public enum FeedbackStatus {
-        NOT_REQUESTED, GENERATING, READY, ERROR
+        NOT_REQUESTED,
+        GENERATING,
+        READY,
+        ERROR
     }
 }

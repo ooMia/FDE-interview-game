@@ -1,11 +1,5 @@
 package com.fde.jerver.domain;
 
-import java.time.OffsetDateTime;
-import java.util.UUID;
-
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
-
 import jakarta.persistence.Access;
 import jakarta.persistence.AccessType;
 import jakarta.persistence.Column;
@@ -15,10 +9,14 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import java.time.OffsetDateTime;
+import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 @Entity
 @EntityListeners(AuditingEntityListener.class)
@@ -52,6 +50,7 @@ public class InterviewAnswer {
     private OffsetDateTime receivedAt;
 
     public enum InputMode {
-        MANUAL, EXTERNAL_TRANSCRIPTION
+        MANUAL,
+        EXTERNAL_TRANSCRIPTION
     }
 }

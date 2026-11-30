@@ -1,12 +1,5 @@
 package com.fde.jerver.domain;
 
-import java.time.OffsetDateTime;
-import java.util.UUID;
-
-import org.springframework.data.annotation.CreatedDate;
-import org.springframework.data.annotation.LastModifiedDate;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
-
 import jakarta.persistence.Access;
 import jakarta.persistence.AccessType;
 import jakarta.persistence.Column;
@@ -21,14 +14,21 @@ import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import jakarta.persistence.Version;
+import java.time.OffsetDateTime;
+import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 @Entity
 @EntityListeners(AuditingEntityListener.class)
-@Table(name = "interviews", uniqueConstraints = @UniqueConstraint(name = "uk_interview_uuid", columnNames = "interview_uuid"))
+@Table(
+        name = "interviews",
+        uniqueConstraints = @UniqueConstraint(name = "uk_interview_uuid", columnNames = "interview_uuid"))
 @Getter
 @NoArgsConstructor(access = lombok.AccessLevel.PROTECTED)
 @AllArgsConstructor(access = lombok.AccessLevel.PRIVATE)
@@ -100,7 +100,10 @@ public class Interview {
     private Long version;
 
     public enum InterviewStatus {
-        READY, GENERATING, COMPLETED, INTERRUPTED
+        READY,
+        GENERATING,
+        COMPLETED,
+        INTERRUPTED
     }
 
     // Controlled mutation methods - public for service layer (different package)

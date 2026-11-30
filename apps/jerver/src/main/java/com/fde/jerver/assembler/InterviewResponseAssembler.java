@@ -1,10 +1,5 @@
 package com.fde.jerver.assembler;
 
-import java.util.List;
-import java.util.UUID;
-
-import org.springframework.stereotype.Component;
-
 import com.fde.jerver.domain.Interview;
 import com.fde.jerver.domain.InterviewAnswer;
 import com.fde.jerver.domain.InterviewDecision;
@@ -21,8 +16,10 @@ import com.fde.jerver.dto.interview.snapshot.PersonaViewResponse;
 import com.fde.jerver.dto.interview.snapshot.QuestionResponse;
 import com.fde.jerver.dto.interview.snapshot.SessionConfigViewResponse;
 import com.fde.jerver.mapper.InterviewMapper;
-
+import java.util.List;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
@@ -138,8 +135,6 @@ public class InterviewResponseAssembler {
     }
 
     private FinalFeedbackStateResponse buildFinalFeedback(List<InterviewFeedback> feedback) {
-        return FinalFeedbackStateResponse.builder()
-                .status("NOT_REQUESTED")
-                .build();
+        return FinalFeedbackStateResponse.builder().status("NOT_REQUESTED").build();
     }
 }
