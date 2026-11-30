@@ -2,106 +2,67 @@ package com.fde.jerver.repository;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.fde.jerver.domain.InterviewAnswer;
+import java.time.OffsetDateTime;
+import java.util.Comparator;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
-
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 
-import com.fde.jerver.domain.InterviewAnswer;
-
-/**
- * Test Story: InterviewAnswerRepository Query Methods
- *
- * Story IDs: 2.3.1 - 2.3.3
- *
- * User Journeys:
- * - As a result assembler, I want answers in chronological order, so that the
- * answer
- * review timeline shows the actual conversation flow.
- * - As a retry mechanism, I want to find the answer by its client-generated
- * submissionId,
- * so that retries are idempotent and don't create duplicate answers.
- * - As a fast-path validator, I want a boolean existence check for
- * submissionId, so that
- * I can reject duplicates before any entity loading.
- *
- * Boundary Connections:
- * - Repository → Service: List<Answer> flows to getResult assembly
- * - Repository → Service: Optional<Answer> flows to submitAnswer idempotency
- * check
- * - Repository → Service: boolean flows to early validation
- *
- * Risks: Answers displayed out of order, duplicate answers on retry, race
- * conditions
- */
 @DataJpaTest
 class InterviewAnswerRepositoryTest {
 
     @Autowired
     private InterviewAnswerRepository answerRepository;
 
-    @Nested
-    @DisplayName("2.3.1 findByInterviewIdOrderByReceivedAtAsc()")
-    class FindByInterviewIdOrderByReceivedAtTests {
+    @Test
+    @DisplayName("Returns answers in received-time order")
+    void shouldReturnAnswersInChronologicalOrder() {
+        long interviewId = 41L;
+        saveAnswer(interviewId, OffsetDateTime.now().plusSeconds(30));
+        saveAnswer(interviewId, OffsetDateTime.now().minusSeconds(30));
 
-        @Test
-        @DisplayName("Should return answers in chronological order")
-        void shouldReturnAnswersInChronologicalOrder() {
-            // Given: Interview with multiple answers at different times
-            // When: Finding by interviewId
-            // List<InterviewAnswer> answers =
-            // answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId);
+        List<InterviewAnswer> answers = answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId);
 
-            // Then: Answers sorted by receivedAt ascending
-            // assertThat(answers).isSortedAccordingTo((a, b) ->
-            // a.getReceivedAt().compareTo(b.getReceivedAt()));
-        }
+        assertThat(answers).hasSize(2).isSortedAccordingTo(Comparator.comparing(answer -> answer.getReceivedAt()));
     }
 
-    @Nested
-    @DisplayName("2.3.2 findBySubmissionId()")
-    class FindBySubmissionIdTests {
+    @Test
+    @DisplayName("Finds an answer by submission UUID")
+    void shouldFindBySubmissionId() {
+        InterviewAnswer answer = saveAnswer(41L, OffsetDateTime.now());
 
-        @Test
-        @DisplayName("Should return Optional with answer when found")
-        void shouldReturnOptionalWhenFound() {
-            // Given: Persisted answer with submissionId
-            // When: Finding by submissionId
-            // Then: Optional is present with correct answer
-        }
-
-        @Test
-        @DisplayName("Should return empty Optional when not found")
-        void shouldReturnEmptyWhenNotFound() {
-            // Given: Non-existent submissionId
-            // When: Finding
-            // Then: Optional is empty
-        }
+        assertThat(answerRepository.findBySubmissionId(answer.getSubmissionId()))
+                .contains(answer);
     }
 
-    @Nested
-    @DisplayName("2.3.3 existsBySubmissionId()")
-    class ExistsBySubmissionIdTests {
+    @Test
+    @DisplayName("Returns no answer for an unknown submission UUID")
+    void shouldReturnEmptyWhenSubmissionIdIsMissing() {
+        assertThat(answerRepository.findBySubmissionId(UUID.randomUUID())).isEmpty();
+    }
 
-        @Test
-        @DisplayName("Should return true when submissionId exists")
-        void shouldReturnTrueWhenExists() {
-            // Given: Persisted answer
-            // When: Calling existsBySubmissionId
-            // Then: Returns true
-        }
+    @Test
+    @DisplayName("Checks whether a submission UUID already exists")
+    void shouldCheckSubmissionIdExistence() {
+        InterviewAnswer answer = saveAnswer(41L, OffsetDateTime.now());
 
-        @Test
-        @DisplayName("Should return false when submissionId does not exist")
-        void shouldReturnFalseWhenNotExists() {
-            // Given: Non-existent submissionId
-            // When: Calling existsBySubmissionId
-            // Then: Returns false
-        }
+        assertThat(answerRepository.existsBySubmissionId(answer.getSubmissionId()))
+                .isTrue();
+        assertThat(answerRepository.existsBySubmissionId(UUID.randomUUID())).isFalse();
+    }
+
+    private InterviewAnswer saveAnswer(Long interviewId, OffsetDateTime receivedAt) {
+        return answerRepository.saveAndFlush(InterviewAnswer.builder()
+                .submissionId(UUID.randomUUID())
+                .interviewId(interviewId)
+                .questionId(UUID.randomUUID())
+                .text("Synthetic answer")
+                .inputMode(InterviewAnswer.InputMode.MANUAL)
+                .receivedAt(receivedAt)
+                .build());
     }
 }

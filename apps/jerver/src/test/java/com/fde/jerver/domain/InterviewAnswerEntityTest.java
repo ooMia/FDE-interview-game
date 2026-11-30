@@ -3,53 +3,61 @@ package com.fde.jerver.domain;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import java.time.OffsetDateTime;
+import com.fde.jerver.config.JpaAuditingConfig;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.util.UUID;
-
-import org.junit.jupiter.api.DisplayName;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.Accessors;
 import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.context.annotation.Import;
 
-import com.fde.jerver.config.JpaAuditingConfig;
-
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
-import lombok.experimental.Accessors;
-
 /**
- * Test Story: InterviewAnswer Entity Primary Key, Timestamp & Input Mode Persistence
+ * Test Story: InterviewAnswer Entity Primary Key, Timestamp & Input Mode
+ * Persistence
  *
  * Story ID: 1.3.1, 1.3.2
  *
- * User Journey: As an evaluator, I want answer receipt time captured automatically at
- * DB insert, so that response timing analysis (latency, timeouts) is accurate and
+ * User Journey: As an evaluator, I want answer receipt time captured
+ * automatically at
+ * DB insert, so that response timing analysis (latency, timeouts) is accurate
+ * and
  * cannot be manipulated by clients.
  *
- * User Journey: As an analytics engine, I want input mode (MANUAL, EXTERNAL_TRANSCRIPTION)
- * stored as strings, so that modality-based analysis works without enum mapping tables.
+ * User Journey: As an analytics engine, I want input mode (MANUAL,
+ * EXTERNAL_TRANSCRIPTION)
+ * stored as strings, so that modality-based analysis works without enum mapping
+ * tables.
  *
  * What This Test Verifies:
- * - @Id UUID submissionId is generated on persist (@PrePersist or application logic)
+ * - @Id UUID submissionId is generated on persist (@PrePersist or application
+ * logic)
  * - @CreatedDate receivedAt auto-population on persist
- * - @Enumerated(STRING) inputMode persists as MANUAL/EXTERNAL_TRANSCRIPTION strings
+ * - @Enumerated(STRING) inputMode persists as MANUAL/EXTERNAL_TRANSCRIPTION
+ * strings
  * - Foreign key columns (interviewId, questionId) are mapped correctly
  * - Text column handles large content
  *
  * Boundary Connections:
- * - Domain → Repository: receivedAt flows in findByInterviewIdOrderByReceivedAtAsc()
+ * - Domain → Repository: receivedAt flows in
+ * findByInterviewIdOrderByReceivedAtAsc()
  * - Repository → Service: Service uses receivedAt for conversation timeline
  * - Domain → Repository: inputMode flows in analytics queries
  *
- * Risk: Unreliable timing data, cannot detect stalled interviews, modality analytics broken
+ * Risk: Unreliable timing data, cannot detect stalled interviews, modality
+ * analytics broken
  *
  * Test Type: UNIT (DataJpaTest with H2 in-memory DB)
  */
 @DataJpaTest
+// Nested tests run independently, so auditing must be active in every test
+// context.
+@Import(JpaAuditingConfig.class)
 class InterviewAnswerEntityTest {
 
     @PersistenceContext
@@ -61,7 +69,6 @@ class InterviewAnswerEntityTest {
 
     @Nested
     @DisplayName("1.3.1 Received At Timestamp Auto-Population")
-    @Import(JpaAuditingConfig.class)
     class ReceivedAtTests {
 
         @Test
@@ -83,7 +90,8 @@ class InterviewAnswerEntityTest {
         @Disabled("JPA auditing @CreatedDate reload behavior varies; tested in integration tests")
         void shouldKeepReceivedAtImmutableAfterReload() {
             // This test requires stable @CreatedDate reload behavior.
-            // In a single @DataJpaTest transaction, the value may not be consistently reloaded.
+            // In a single @DataJpaTest transaction, the value may not be consistently
+            // reloaded.
             // Integration tests with @SpringBootTest should verify this.
         }
     }
@@ -162,10 +170,8 @@ class InterviewAnswerEntityTest {
             // Given: Answer with specific interviewId and questionId
             Long interviewId = 42L;
             UUID questionId = UUID.randomUUID();
-            InterviewAnswer answer = fixtures()
-                    .interviewId(interviewId)
-                    .questionId(questionId)
-                    .persist();
+            InterviewAnswer answer =
+                    fixtures().interviewId(interviewId).questionId(questionId).persist();
 
             // When: Loaded from database
             InterviewAnswer loaded = entityManager.find(InterviewAnswer.class, answer.getSubmissionId());
@@ -188,9 +194,10 @@ class InterviewAnswerEntityTest {
 
             // When/Then: ConstraintViolationException should be thrown
             assertThatThrownBy(() -> {
-                entityManager.persist(answer);
-                entityManager.flush();
-            }).isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
+                        entityManager.persist(answer);
+                        entityManager.flush();
+                    })
+                    .isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
         }
 
         @Test

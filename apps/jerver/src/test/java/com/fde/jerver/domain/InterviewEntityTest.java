@@ -3,9 +3,14 @@ package com.fde.jerver.domain;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.fde.jerver.config.JpaAuditingConfig;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.util.Optional;
 import java.util.UUID;
-
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.Accessors;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -14,14 +19,6 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.data.auditing.DateTimeProvider;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
-
-import com.fde.jerver.config.JpaAuditingConfig;
-
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
-import lombok.experimental.Accessors;
 
 /**
  * Test Story: Interview Entity Primary Key & Business Key Persistence
@@ -51,6 +48,8 @@ import lombok.experimental.Accessors;
  * Test Type: UNIT (DataJpaTest with H2 in-memory DB)
  */
 @DataJpaTest
+// Nested tests run independently, so auditing must be active in every test context.
+@Import(JpaAuditingConfig.class)
 class InterviewEntityTest {
 
     @PersistenceContext
@@ -71,15 +70,16 @@ class InterviewEntityTest {
             Interview interview1 = fixtures().persist();
 
             // When: Attempting to insert another with same interviewUuid
-            Interview interview2 = fixtures().interviewUuid(interview1.getInterviewUuid())
-                    .build();
+            Interview interview2 =
+                    fixtures().interviewUuid(interview1.getInterviewUuid()).build();
 
             // Then: ConstraintViolationException should be thrown (wrapped by Spring as
             // DataIntegrityViolationException)
             assertThatThrownBy(() -> {
-                entityManager.persist(interview2);
-                entityManager.flush();
-            }).isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
+                        entityManager.persist(interview2);
+                        entityManager.flush();
+                    })
+                    .isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
         }
 
         @Test
@@ -154,8 +154,8 @@ class InterviewEntityTest {
         @DisplayName("Should persist status as STRING")
         void shouldPersistStatusAsString() {
             // Given: Interview with each status value
-            Interview interview = fixtures().status(Interview.InterviewStatus.READY)
-                    .persist();
+            Interview interview =
+                    fixtures().status(Interview.InterviewStatus.READY).persist();
 
             // When: Loaded from database
             Interview loaded = entityManager.find(Interview.class, interview.getId());
@@ -174,7 +174,6 @@ class InterviewEntityTest {
 
     @Nested
     @DisplayName("1.1.3 Timestamp Auto-Population")
-    @Import(JpaAuditingConfig.class)
     class TimestampTests {
 
         @MockitoSpyBean
@@ -193,8 +192,9 @@ class InterviewEntityTest {
             // Then: createdAt and updatedAt are not null and within 1 second of each other
             assertThat(interview.getCreatedAt()).isNotNull();
             assertThat(interview.getUpdatedAt()).isNotNull();
-            assertThat(
-                    java.time.Duration.between(interview.getCreatedAt(), interview.getUpdatedAt()).abs().getSeconds())
+            assertThat(java.time.Duration.between(interview.getCreatedAt(), interview.getUpdatedAt())
+                            .abs()
+                            .getSeconds())
                     .isLessThan(1);
         }
 
@@ -207,16 +207,13 @@ class InterviewEntityTest {
             var futureTime = createdAt.plusMinutes(1);
 
             // When: Update after 1m delay
-            org.mockito.BDDMockito.given(offsetDateTimeProvider.getNow())
-                    .willReturn(Optional.of(futureTime));
+            org.mockito.BDDMockito.given(offsetDateTimeProvider.getNow()).willReturn(Optional.of(futureTime));
 
             interview.setStatus(Interview.InterviewStatus.COMPLETED);
             entityManager.flush();
 
             // Then: (updatedAt == futureTime) > createdAt
-            assertThat(interview.getUpdatedAt())
-                    .isEqualTo(futureTime)
-                    .isAfter(createdAt);
+            assertThat(interview.getUpdatedAt()).isEqualTo(futureTime).isAfter(createdAt);
         }
     }
 
@@ -232,9 +229,10 @@ class InterviewEntityTest {
 
             // When/Then: ConstraintViolationException (Hibernate) wrapped by Spring
             assertThatThrownBy(() -> {
-                entityManager.persist(interview);
-                entityManager.flush();
-            }).isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
+                        entityManager.persist(interview);
+                        entityManager.flush();
+                    })
+                    .isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
         }
 
         @Test

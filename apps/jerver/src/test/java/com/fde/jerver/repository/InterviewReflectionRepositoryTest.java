@@ -1,72 +1,55 @@
 package com.fde.jerver.repository;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.fde.jerver.domain.InterviewReflection;
+import java.util.UUID;
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 
-/**
- * Test Story: InterviewReflectionRepository Query Methods
- *
- * Story IDs: 2.4.1 - 2.4.2
- *
- * User Journeys:
- * - As a feedback generator, I want all reflections for an interview, so that
- * the model
- * can analyze self-assessment patterns across the entire session.
- * - As a reflection validator, I want to find reflections by submissionId, so
- * that I can
- * verify reflections match the correct answer before saving.
- *
- * Boundary Connections:
- * - Repository → Service: List<Reflection> flows to generateFeedback prompt
- * - Repository → Service: Optional<Reflection> flows to submitReflections
- * validation
- *
- * Risks: Incomplete reflection data, reflections attached to wrong answers
- */
 @DataJpaTest
 class InterviewReflectionRepositoryTest {
 
     @Autowired
     private InterviewReflectionRepository reflectionRepository;
 
-    @Nested
-    @DisplayName("2.4.1 findByInterviewId()")
-    class FindByInterviewIdTests {
+    @Test
+    @DisplayName("Returns all reflections for an interview")
+    void shouldReturnAllReflectionsForInterview() {
+        InterviewReflection first = saveReflection(41L, UUID.randomUUID());
+        InterviewReflection second = saveReflection(41L, UUID.randomUUID());
+        saveReflection(42L, UUID.randomUUID());
 
-        @Test
-        @DisplayName("Should return all reflections for interview")
-        void shouldReturnAllReflectionsForInterview() {
-            // Given: Interview with multiple reflections
-            // When: Finding by interviewId
-            // List<InterviewReflection> reflections =
-            // reflectionRepository.findByInterviewId(interviewId);
-
-            // Then: All reflections returned
-            // assertThat(reflections).hasSize(expectedCount);
-        }
+        assertThat(reflectionRepository.findByInterviewId(41L))
+                .extracting(InterviewReflection::getReflectionId)
+                .containsExactlyInAnyOrder(first.getReflectionId(), second.getReflectionId());
     }
 
-    @Nested
-    @DisplayName("2.4.2 findBySubmissionId()")
-    class FindBySubmissionIdTests {
+    @Test
+    @DisplayName("Finds a reflection by submission UUID")
+    void shouldFindBySubmissionId() {
+        UUID submissionId = UUID.randomUUID();
+        InterviewReflection reflection = saveReflection(41L, submissionId);
 
-        @Test
-        @DisplayName("Should return Optional with reflection when found")
-        void shouldReturnOptionalWhenFound() {
-            // Given: Persisted reflection with submissionId
-            // When: Finding by submissionId
-            // Then: Optional is present
-        }
+        assertThat(reflectionRepository.findBySubmissionId(submissionId)).contains(reflection);
+    }
 
-        @Test
-        @DisplayName("Should return empty Optional when not found")
-        void shouldReturnEmptyWhenNotFound() {
-            // Given: Non-existent submissionId
-            // When: Finding
-            // Then: Optional is empty
-        }
+    @Test
+    @DisplayName("Returns no reflection for an unknown submission UUID")
+    void shouldReturnEmptyWhenSubmissionIdIsMissing() {
+        assertThat(reflectionRepository.findBySubmissionId(UUID.randomUUID())).isEmpty();
+    }
+
+    private InterviewReflection saveReflection(Long interviewId, UUID submissionId) {
+        return reflectionRepository.saveAndFlush(InterviewReflection.builder()
+                .reflectionId(UUID.randomUUID())
+                .interviewId(interviewId)
+                .submissionId(submissionId)
+                .text("Synthetic reflection")
+                .wasKnown(true)
+                .useful(true)
+                .build());
     }
 }

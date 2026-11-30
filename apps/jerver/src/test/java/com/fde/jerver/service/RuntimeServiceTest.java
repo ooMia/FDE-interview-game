@@ -1,53 +1,31 @@
 package com.fde.jerver.service;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.util.ReflectionTestUtils.setField;
 
-/**
- * Test Story: RuntimeService Business Logic
- *
- * Story ID: 3.4.1
- *
- * User Journey: As a health check consumer,
- * I want runtime configuration (version, build info, feature flags),
- * so that monitoring and debugging have context.
- *
- * Boundary Connections:
- * - Service → ConfigProperties: read config
- * - Service → Mapper: DTO conversion
- * - Service → Controller: Response DTO flows to API
- *
- * Risks: Config not loaded, missing properties, serialization failure
- */
-@ExtendWith(MockitoExtension.class)
+import com.fde.jerver.dto.RuntimeProviderViewResponse;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
 class RuntimeServiceTest {
 
-    @Mock
-    private RuntimeService runtimeService;
+    private final RuntimeServiceImpl runtimeService = new RuntimeServiceImpl();
 
-    @InjectMocks
-    private RuntimeServiceImpl runtimeServiceImpl;
+    @Test
+    @DisplayName("Returns configured primary and fallback model settings")
+    void shouldReturnRuntimeConfig() {
+        setField(runtimeService, "ollamaProbeModel", "probe-model");
+        setField(runtimeService, "groqModel", "fallback-model");
+        setField(runtimeService, "groqConfigured", true);
 
-    @Nested
-    @DisplayName("3.4.1 getRuntime() → reads from config properties")
-    class GetRuntimeTests {
+        RuntimeProviderViewResponse result = runtimeService.getRuntime();
 
-        @Test
-        @DisplayName("Should return runtime config with version and features")
-        void shouldReturnRuntimeConfig() {
-            // Given: Config properties loaded
-            // given(runtimeService.getRuntime()).willReturn(runtimeResponse);
-
-            // When: Calling getRuntime
-            // RuntimeProviderViewResponse result = runtimeServiceImpl.getRuntime();
-
-            // Then: Returns config with version, build info, feature flags
-            // assertThat(result).isNotNull();
-        }
+        assertThat(result.getPrimaryProvider()).isEqualTo("ollama");
+        assertThat(result.getPrimaryModel()).isEqualTo("probe-model");
+        assertThat(result.getFallbackProvider()).isEqualTo("groq");
+        assertThat(result.getFallbackModel()).isEqualTo("fallback-model");
+        assertThat(result.getFallbackConfigured()).isTrue();
+        assertThat(result.getPolicy()).isEqualTo("ollama-first-groq-fallback");
+        assertThat(result.getMaxDurationSeconds()).isEqualTo(900);
     }
 }

@@ -2,80 +2,57 @@ package com.fde.jerver.repository;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.util.List;
-import java.util.Optional;
+import com.fde.jerver.domain.InterviewDecision;
 import java.util.UUID;
-
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 
-import com.fde.jerver.domain.InterviewDecision;
-
-/**
- * Test Story: InterviewDecisionRepository Query Methods
- *
- * Story IDs: 2.5.1 - 2.5.2
- *
- * User Journeys:
- * - As a result assembler, I want decisions in creation order, so that the
- * decision
- * trail (confirm → deepen → transition) reconstructs the supervisor's reasoning
- * flow.
- * - As a decision tracker, I want to find the decision triggered by a specific
- * submission,
- * so that I can link each answer to its supervisor action for audit purposes.
- *
- * Boundary Connections:
- * - Repository → Service: List<Decision> flows to getResult assembly
- * - Repository → Service: Optional<Decision> flows to audit logging
- *
- * Risks: Decision trail scrambled, broken audit trail
- */
 @DataJpaTest
 class InterviewDecisionRepositoryTest {
 
     @Autowired
     private InterviewDecisionRepository decisionRepository;
 
-    @Nested
-    @DisplayName("2.5.1 findByInterviewIdOrderByDecisionIdAsc()")
-    class FindByInterviewIdOrderByDecisionIdTests {
+    @Test
+    @DisplayName("Returns decisions ordered by decision UUID")
+    void shouldReturnDecisionsInCreationOrder() {
+        UUID firstId = new UUID(0, 1);
+        UUID secondId = new UUID(0, 2);
+        saveDecision(41L, secondId, UUID.randomUUID());
+        saveDecision(41L, firstId, UUID.randomUUID());
 
-        @Test
-        @DisplayName("Should return decisions in creation order")
-        void shouldReturnDecisionsInCreationOrder() {
-            // Given: Interview with multiple decisions
-            // When: Finding by interviewId
-            // List<InterviewDecision> decisions =
-            // decisionRepository.findByInterviewIdOrderByDecisionIdAsc(interviewId);
-
-            // Then: Decisions sorted by decisionId ascending (creation order)
-            // assertThat(decisions).isSortedAccordingTo((a, b) ->
-            // a.getDecisionId().compareTo(b.getDecisionId()));
-        }
+        assertThat(decisionRepository.findByInterviewIdOrderByDecisionIdAsc(41L))
+                .extracting(InterviewDecision::getDecisionId)
+                .containsExactly(firstId, secondId);
     }
 
-    @Nested
-    @DisplayName("2.5.2 findBySubmissionId()")
-    class FindBySubmissionIdTests {
+    @Test
+    @DisplayName("Finds a decision by submission UUID")
+    void shouldFindBySubmissionId() {
+        UUID submissionId = UUID.randomUUID();
+        InterviewDecision decision = saveDecision(41L, UUID.randomUUID(), submissionId);
 
-        @Test
-        @DisplayName("Should return Optional with decision when found")
-        void shouldReturnOptionalWhenFound() {
-            // Given: Persisted decision with submissionId
-            // When: Finding by submissionId
-            // Then: Optional is present
-        }
+        assertThat(decisionRepository.findBySubmissionId(submissionId)).contains(decision);
+    }
 
-        @Test
-        @DisplayName("Should return empty Optional when not found")
-        void shouldReturnEmptyWhenNotFound() {
-            // Given: Non-existent submissionId
-            // When: Finding
-            // Then: Optional is empty
-        }
+    @Test
+    @DisplayName("Returns no decision for an unknown submission UUID")
+    void shouldReturnEmptyWhenSubmissionIdIsMissing() {
+        assertThat(decisionRepository.findBySubmissionId(UUID.randomUUID())).isEmpty();
+    }
+
+    private InterviewDecision saveDecision(Long interviewId, UUID decisionId, UUID submissionId) {
+        return decisionRepository.saveAndFlush(InterviewDecision.builder()
+                .decisionId(decisionId)
+                .interviewId(interviewId)
+                .questionId(UUID.randomUUID())
+                .submissionId(submissionId)
+                .action(InterviewDecision.Action.CONFIRM)
+                .observedQuote("Synthetic quote")
+                .observation("Synthetic observation")
+                .requestId(UUID.randomUUID())
+                .build());
     }
 }

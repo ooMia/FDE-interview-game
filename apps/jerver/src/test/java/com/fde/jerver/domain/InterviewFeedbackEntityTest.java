@@ -3,37 +3,41 @@ package com.fde.jerver.domain;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import java.util.UUID;
-
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.Accessors;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
-import lombok.experimental.Accessors;
-
 /**
- * Test Story: InterviewFeedback Entity Primary Key, Status Enum, Unique Constraint & Field Mapping
+ * Test Story: InterviewFeedback Entity Primary Key, Status Enum, Unique
+ * Constraint & Field Mapping
  *
  * Story ID: 1.6.1
  *
- * User Journey: As a feedback orchestrator, I want exactly one feedback record per
- * interview with status (NOT_REQUESTED, GENERATING, READY, ERROR), so that feedback
+ * User Journey: As a feedback orchestrator, I want exactly one feedback record
+ * per
+ * interview with status (NOT_REQUESTED, GENERATING, READY, ERROR), so that
+ * feedback
  * generation is idempotent and clients can poll reliably.
  *
  * What This Test Verifies:
  * - @Id UUID feedbackId is generated on persist
- * - @Enumerated(STRING) status persists as NOT_REQUESTED/GENERATING/READY/ERROR strings
+ * - @Enumerated(STRING) status persists as NOT_REQUESTED/GENERATING/READY/ERROR
+ * strings
  * - Unique constraint on interview_id prevents duplicate feedback records
- * - All TEXT columns (summary, strengths, weaknesses, improved_answer, next_action, error_message) map correctly
+ * - All TEXT columns (summary, strengths, weaknesses, improved_answer,
+ * next_action, error_message) map correctly
  * - requestId is optional and maps correctly
  *
  * Boundary Connections:
- * - Domain → Repository → Service: unique constraint prevents duplicate feedback jobs
+ * - Domain → Repository → Service: unique constraint prevents duplicate
+ * feedback jobs
  * - Repository → Service: Service checks existence before triggering generation
  * - Domain → Repository: status flows in polling queries
  *
@@ -61,7 +65,8 @@ class InterviewFeedbackEntityTest {
             long interviewId = 1L;
             for (InterviewFeedback.FeedbackStatus status : InterviewFeedback.FeedbackStatus.values()) {
                 // Given: Feedback with each status and unique interviewId
-                InterviewFeedback feedback = fixtures().status(status).interviewId(interviewId++).persist();
+                InterviewFeedback feedback =
+                        fixtures().status(status).interviewId(interviewId++).persist();
 
                 // When: Loaded from database
                 InterviewFeedback loaded = entityManager.find(InterviewFeedback.class, feedback.getFeedbackId());
@@ -88,9 +93,10 @@ class InterviewFeedbackEntityTest {
 
             // Then: ConstraintViolationException should be thrown
             assertThatThrownBy(() -> {
-                entityManager.persist(feedback2);
-                entityManager.flush();
-            }).isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
+                        entityManager.persist(feedback2);
+                        entityManager.flush();
+                    })
+                    .isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
         }
 
         @Test
@@ -182,9 +188,10 @@ class InterviewFeedbackEntityTest {
 
             // When/Then: ConstraintViolationException should be thrown
             assertThatThrownBy(() -> {
-                entityManager.persist(feedback);
-                entityManager.flush();
-            }).isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
+                        entityManager.persist(feedback);
+                        entityManager.flush();
+                    })
+                    .isInstanceOf(org.hibernate.exception.ConstraintViolationException.class);
         }
 
         @Test
