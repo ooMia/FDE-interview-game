@@ -1,13 +1,5 @@
 package com.fde.jerver.service;
 
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
-import java.util.stream.Collectors;
-
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import com.fde.jerver.assembler.InterviewResponseAssembler;
 import com.fde.jerver.domain.Interview;
 import com.fde.jerver.domain.InterviewAnswer;
@@ -34,10 +26,14 @@ import com.fde.jerver.repository.InterviewFeedbackRepository;
 import com.fde.jerver.repository.InterviewQuestionRepository;
 import com.fde.jerver.repository.InterviewReflectionRepository;
 import com.fde.jerver.repository.InterviewRepository;
-
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import reactor.core.publisher.Mono;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Slf4j
 @Service
@@ -85,14 +81,17 @@ public class InterviewServiceImpl implements InterviewService {
 
     @Override
     public InterviewSnapshotResponse getInterview(UUID interviewUuid) {
-        Interview interview = interviewRepository.findByInterviewUuid(interviewUuid)
+        Interview interview = interviewRepository
+                .findByInterviewUuid(interviewUuid)
                 .orElseThrow(() -> InterviewOperationException.notFound("Interview not found: " + interviewUuid));
 
-        List<InterviewQuestion> questions = questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interview.getId());
+        List<InterviewQuestion> questions =
+                questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interview.getId());
         List<InterviewAnswer> answers = answerRepository.findByInterviewIdOrderByReceivedAtAsc(interview.getId());
         List<InterviewReflection> reflections = reflectionRepository.findByInterviewId(interview.getId());
         List<InterviewDecision> decisions = decisionRepository.findByInterviewIdOrderByDecisionIdAsc(interview.getId());
-        List<InterviewFeedback> feedback = feedbackRepository.findByInterviewId(interview.getId()).stream().toList();
+        List<InterviewFeedback> feedback =
+                feedbackRepository.findByInterviewId(interview.getId()).stream().toList();
 
         return responseAssembler.assembleSnapshot(interview, questions, answers, reflections, decisions, feedback);
     }
@@ -100,13 +99,14 @@ public class InterviewServiceImpl implements InterviewService {
     @Override
     @Transactional
     public InterviewSnapshotResponse submitAnswer(UUID interviewUuid, AnswerSubmitRequest request) {
-        Interview interview = interviewRepository.findByInterviewUuid(interviewUuid)
+        Interview interview = interviewRepository
+                .findByInterviewUuid(interviewUuid)
                 .orElseThrow(() -> InterviewOperationException.notFound("Interview not found: " + interviewUuid));
 
         if (interview.getStatus() != Interview.InterviewStatus.READY
                 && interview.getStatus() != Interview.InterviewStatus.GENERATING) {
-            throw InterviewOperationException
-                    .conflict("Cannot submit answer to interview in status: " + interview.getStatus());
+            throw InterviewOperationException.conflict(
+                    "Cannot submit answer to interview in status: " + interview.getStatus());
         }
 
         if (answerRepository.existsBySubmissionId(request.getSubmissionId())) {
@@ -114,10 +114,30 @@ public class InterviewServiceImpl implements InterviewService {
         }
 
         // Validate question exists and belongs to this interview
-        InterviewQuestion question = questionRepository.findByQuestionId(request.getQuestionId())
-                .orElseThrow(() -> InterviewOperationException.notFound("Question not found: " + request.getQuestionId()));
+        InterviewQuestion question = questionRepository
+                .findByQuestionId(request.getQuestionId())
+                .orElseThrow(
+                        () -> InterviewOperationException.notFound("Question not found: " + request.getQuestionId()));
         if (!question.getInterviewId().equals(interview.getId())) {
             throw InterviewOperationException.conflict("Question does not belong to this interview");
+        }
+
+        // Enforce question count limits based on question kind
+        long regularCount =
+                questionRepository.countByInterviewIdAndKind(interview.getId(), InterviewQuestion.QuestionKind.REGULAR);
+        long followupCount = questionRepository.countByInterviewIdAndKind(
+                interview.getId(), InterviewQuestion.QuestionKind.CLARIFICATION);
+
+        if (question.getKind() == InterviewQuestion.QuestionKind.REGULAR) {
+            if (regularCount >= interview.getMaxRegular()) {
+                throw InterviewOperationException.conflict(
+                        "Maximum regular questions (" + interview.getMaxRegular() + ") exceeded");
+            }
+        } else if (question.getKind() == InterviewQuestion.QuestionKind.CLARIFICATION) {
+            if (followupCount >= interview.getMaxFollowups()) {
+                throw InterviewOperationException.conflict(
+                        "Maximum follow-up questions (" + interview.getMaxFollowups() + ") exceeded");
+            }
         }
 
         InterviewAnswer answer = InterviewAnswer.builder()
@@ -125,7 +145,8 @@ public class InterviewServiceImpl implements InterviewService {
                 .interviewId(interview.getId())
                 .questionId(request.getQuestionId())
                 .text(request.getText())
-                .inputMode(InterviewAnswer.InputMode.valueOf(request.getInputMode().toUpperCase()))
+                .inputMode(
+                        InterviewAnswer.InputMode.valueOf(request.getInputMode().toUpperCase()))
                 .build();
 
         answerRepository.save(answer);
@@ -137,20 +158,24 @@ public class InterviewServiceImpl implements InterviewService {
     @Override
     @Transactional
     public InterviewSnapshotResponse resumeInterview(UUID interviewUuid, ResumeRequest request) {
-        Interview interview = interviewRepository.findByInterviewUuid(interviewUuid)
+        Interview interview = interviewRepository
+                .findByInterviewUuid(interviewUuid)
                 .orElseThrow(() -> InterviewOperationException.notFound("Interview not found: " + interviewUuid));
 
         if (interview.getStatus() != Interview.InterviewStatus.INTERRUPTED) {
-            throw InterviewOperationException.conflict("Can only resume INTERRUPTED interview, current: " + interview.getStatus());
+            throw InterviewOperationException.conflict(
+                    "Can only resume INTERRUPTED interview, current: " + interview.getStatus());
         }
 
         // Load interview context for model
-        List<InterviewQuestion> questions = questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interview.getId());
+        List<InterviewQuestion> questions =
+                questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interview.getId());
         List<InterviewAnswer> answers = answerRepository.findByInterviewIdOrderByReceivedAtAsc(interview.getId());
         List<InterviewReflection> reflections = reflectionRepository.findByInterviewId(interview.getId());
 
         // Build model execution request
-        ModelExecutionRequest modelRequest = buildModelRequest(interview, request.getRequestId(), questions, answers, reflections);
+        ModelExecutionRequest modelRequest =
+                buildModelRequest(interview, request.getRequestId(), questions, answers, reflections);
 
         // Call model gateway
         ModelExecutionResult result = ollamaGateway.executeChat(modelRequest).block();
@@ -168,15 +193,18 @@ public class InterviewServiceImpl implements InterviewService {
     @Override
     @Transactional
     public InterviewSnapshotResponse retryInterview(UUID interviewUuid) {
-        Interview interview = interviewRepository.findByInterviewUuid(interviewUuid)
+        Interview interview = interviewRepository
+                .findByInterviewUuid(interviewUuid)
                 .orElseThrow(() -> InterviewOperationException.notFound("Interview not found: " + interviewUuid));
 
         if (interview.getStatus() != Interview.InterviewStatus.GENERATING) {
-            throw InterviewOperationException.conflict("Can only retry GENERATING interview, current: " + interview.getStatus());
+            throw InterviewOperationException.conflict(
+                    "Can only retry GENERATING interview, current: " + interview.getStatus());
         }
 
         // Load interview context for model
-        List<InterviewQuestion> questions = questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interview.getId());
+        List<InterviewQuestion> questions =
+                questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interview.getId());
         List<InterviewAnswer> answers = answerRepository.findByInterviewIdOrderByReceivedAtAsc(interview.getId());
         List<InterviewReflection> reflections = reflectionRepository.findByInterviewId(interview.getId());
 
@@ -199,7 +227,8 @@ public class InterviewServiceImpl implements InterviewService {
     @Override
     @Transactional
     public InterviewSnapshotResponse interruptInterview(UUID interviewUuid) {
-        Interview interview = interviewRepository.findByInterviewUuid(interviewUuid)
+        Interview interview = interviewRepository
+                .findByInterviewUuid(interviewUuid)
                 .orElseThrow(() -> InterviewOperationException.notFound("Interview not found: " + interviewUuid));
 
         interview.setStatus(Interview.InterviewStatus.INTERRUPTED);
@@ -210,14 +239,17 @@ public class InterviewServiceImpl implements InterviewService {
 
     @Override
     public InterviewResultResponse getResult(UUID interviewUuid) {
-        Interview interview = interviewRepository.findByInterviewUuid(interviewUuid)
+        Interview interview = interviewRepository
+                .findByInterviewUuid(interviewUuid)
                 .orElseThrow(() -> InterviewOperationException.notFound("Interview not found: " + interviewUuid));
 
-        List<InterviewQuestion> questions = questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interview.getId());
+        List<InterviewQuestion> questions =
+                questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interview.getId());
         List<InterviewAnswer> answers = answerRepository.findByInterviewIdOrderByReceivedAtAsc(interview.getId());
         List<InterviewReflection> reflections = reflectionRepository.findByInterviewId(interview.getId());
         List<InterviewDecision> decisions = decisionRepository.findByInterviewIdOrderByDecisionIdAsc(interview.getId());
-        List<InterviewFeedback> feedback = feedbackRepository.findByInterviewId(interview.getId()).stream().toList();
+        List<InterviewFeedback> feedback =
+                feedbackRepository.findByInterviewId(interview.getId()).stream().toList();
 
         return responseAssembler.assembleResult(interview, questions, answers, reflections, decisions, feedback);
     }
@@ -225,7 +257,8 @@ public class InterviewServiceImpl implements InterviewService {
     @Override
     @Transactional
     public InterviewResultResponse submitReflections(UUID interviewUuid, ReflectionSubmitRequest request) {
-        Interview interview = interviewRepository.findByInterviewUuid(interviewUuid)
+        Interview interview = interviewRepository
+                .findByInterviewUuid(interviewUuid)
                 .orElseThrow(() -> InterviewOperationException.notFound("Interview not found: " + interviewUuid));
 
         for (ReflectionSubmitRequest.ReflectionItemRequest item : request.getItems()) {
@@ -246,21 +279,25 @@ public class InterviewServiceImpl implements InterviewService {
     @Override
     @Transactional
     public InterviewResultResponse generateFeedback(UUID interviewUuid) {
-        Interview interview = interviewRepository.findByInterviewUuid(interviewUuid)
+        Interview interview = interviewRepository
+                .findByInterviewUuid(interviewUuid)
                 .orElseThrow(() -> InterviewOperationException.notFound("Interview not found: " + interviewUuid));
 
         if (interview.getStatus() != Interview.InterviewStatus.COMPLETED) {
-            throw InterviewOperationException.conflict("Can only generate feedback for COMPLETED interview, current: " + interview.getStatus());
+            throw InterviewOperationException.conflict(
+                    "Can only generate feedback for COMPLETED interview, current: " + interview.getStatus());
         }
 
         // Load all interview data
-        List<InterviewQuestion> questions = questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interview.getId());
+        List<InterviewQuestion> questions =
+                questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interview.getId());
         List<InterviewAnswer> answers = answerRepository.findByInterviewIdOrderByReceivedAtAsc(interview.getId());
         List<InterviewReflection> reflections = reflectionRepository.findByInterviewId(interview.getId());
 
         // Build model execution request for feedback
         UUID requestId = UUID.randomUUID();
-        ModelExecutionRequest modelRequest = buildFeedbackRequest(interview, requestId, questions, answers, reflections);
+        ModelExecutionRequest modelRequest =
+                buildFeedbackRequest(interview, requestId, questions, answers, reflections);
 
         // Call model gateway
         ModelExecutionResult result = ollamaGateway.executeChat(modelRequest).block();
@@ -276,23 +313,34 @@ public class InterviewServiceImpl implements InterviewService {
     @Override
     @Transactional
     public void deleteInterview(UUID interviewUuid) {
-        if (!interviewRepository.existsByInterviewUuid(interviewUuid)) {
-            throw InterviewOperationException.notFound("Interview not found: " + interviewUuid);
-        }
-        interviewRepository.deleteByInterviewUuid(interviewUuid);
-        log.info("Deleted interview: {}", interviewUuid);
+        Interview interview = interviewRepository
+                .findByInterviewUuid(interviewUuid)
+                .orElseThrow(() -> InterviewOperationException.notFound("Interview not found: " + interviewUuid));
+
+        // Cascade delete all child entities
+        feedbackRepository.deleteByInterviewId(interview.getId());
+        decisionRepository.deleteByInterviewId(interview.getId());
+        reflectionRepository.deleteByInterviewId(interview.getId());
+        answerRepository.deleteByInterviewId(interview.getId());
+        questionRepository.deleteByInterviewId(interview.getId());
+        interviewRepository.delete(interview);
+
+        log.info("Deleted interview and all children: {}", interviewUuid);
     }
 
     @Override
     public InterviewSnapshotResponse exportInterview(UUID interviewUuid) {
-        Interview interview = interviewRepository.findByInterviewUuid(interviewUuid)
+        Interview interview = interviewRepository
+                .findByInterviewUuid(interviewUuid)
                 .orElseThrow(() -> InterviewOperationException.notFound("Interview not found: " + interviewUuid));
 
-        List<InterviewQuestion> questions = questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interview.getId());
+        List<InterviewQuestion> questions =
+                questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interview.getId());
         List<InterviewAnswer> answers = answerRepository.findByInterviewIdOrderByReceivedAtAsc(interview.getId());
         List<InterviewReflection> reflections = reflectionRepository.findByInterviewId(interview.getId());
         List<InterviewDecision> decisions = decisionRepository.findByInterviewIdOrderByDecisionIdAsc(interview.getId());
-        List<InterviewFeedback> feedback = feedbackRepository.findByInterviewId(interview.getId()).stream().toList();
+        List<InterviewFeedback> feedback =
+                feedbackRepository.findByInterviewId(interview.getId()).stream().toList();
 
         // Return full snapshot as export format
         return responseAssembler.assembleSnapshot(interview, questions, answers, reflections, decisions, feedback);
@@ -300,8 +348,11 @@ public class InterviewServiceImpl implements InterviewService {
 
     // ===== Helper methods for model gateway integration =====
 
-    private ModelExecutionRequest buildModelRequest(Interview interview, UUID requestId,
-            List<InterviewQuestion> questions, List<InterviewAnswer> answers,
+    private ModelExecutionRequest buildModelRequest(
+            Interview interview,
+            UUID requestId,
+            List<InterviewQuestion> questions,
+            List<InterviewAnswer> answers,
             List<InterviewReflection> reflections) {
 
         // Build messages from interview context
@@ -330,24 +381,31 @@ public class InterviewServiceImpl implements InterviewService {
         if (!reflections.isEmpty()) {
             StringBuilder reflectionContext = new StringBuilder("Candidate reflections:\n");
             for (InterviewReflection r : reflections) {
-                reflectionContext.append("- ").append(r.getText())
-                        .append(" (known: ").append(r.getWasKnown())
-                        .append(", useful: ").append(r.getUseful()).append(")\n");
+                reflectionContext
+                        .append("- ")
+                        .append(r.getText())
+                        .append(" (known: ")
+                        .append(r.getWasKnown())
+                        .append(", useful: ")
+                        .append(r.getUseful())
+                        .append(")\n");
             }
             messages.add(new ChatMessage("user", reflectionContext.toString(), null));
         }
 
         // JSON Schema for structured question output
         Map<String, Object> format = Map.of(
-                "type", "object",
-                "properties", Map.of(
+                "type",
+                "object",
+                "properties",
+                Map.of(
                         "question", Map.of("type", "string"),
                         "intent", Map.of("type", "string"),
-                        "kind", Map.of("type", "string", "enum", List.of("REGULAR", "CLARIFICATION"))
-                ),
-                "required", List.of("question", "intent", "kind"),
-                "additionalProperties", false
-        );
+                        "kind", Map.of("type", "string", "enum", List.of("REGULAR", "CLARIFICATION"))),
+                "required",
+                List.of("question", "intent", "kind"),
+                "additionalProperties",
+                false);
 
         return ModelExecutionRequest.builder()
                 .requestId(requestId)
@@ -361,8 +419,11 @@ public class InterviewServiceImpl implements InterviewService {
                 .build();
     }
 
-    private ModelExecutionRequest buildFeedbackRequest(Interview interview, UUID requestId,
-            List<InterviewQuestion> questions, List<InterviewAnswer> answers,
+    private ModelExecutionRequest buildFeedbackRequest(
+            Interview interview,
+            UUID requestId,
+            List<InterviewQuestion> questions,
+            List<InterviewAnswer> answers,
             List<InterviewReflection> reflections) {
 
         List<ChatMessage> messages = new java.util.ArrayList<>();
@@ -376,15 +437,26 @@ public class InterviewServiceImpl implements InterviewService {
         StringBuilder transcript = new StringBuilder("Interview Transcript:\n");
         for (int i = 0; i < questions.size(); i++) {
             InterviewQuestion q = questions.get(i);
-            transcript.append("Q").append(i + 1).append(" (").append(q.getKind()).append("): ")
-                    .append(q.getText()).append("\n");
+            transcript
+                    .append("Q")
+                    .append(i + 1)
+                    .append(" (")
+                    .append(q.getKind())
+                    .append("): ")
+                    .append(q.getText())
+                    .append("\n");
 
             InterviewAnswer answer = answers.stream()
                     .filter(a -> a.getQuestionId().equals(q.getQuestionId()))
                     .findFirst()
                     .orElse(null);
             if (answer != null) {
-                transcript.append("A").append(i + 1).append(": ").append(answer.getText()).append("\n");
+                transcript
+                        .append("A")
+                        .append(i + 1)
+                        .append(": ")
+                        .append(answer.getText())
+                        .append("\n");
             }
         }
 
@@ -398,16 +470,18 @@ public class InterviewServiceImpl implements InterviewService {
         messages.add(new ChatMessage("user", transcript.toString(), null));
 
         Map<String, Object> format = Map.of(
-                "type", "object",
-                "properties", Map.of(
+                "type",
+                "object",
+                "properties",
+                Map.of(
                         "strengths", Map.of("type", "array", "items", Map.of("type", "string")),
                         "weaknesses", Map.of("type", "array", "items", Map.of("type", "string")),
                         "improved_answer", Map.of("type", "string"),
-                        "next_action", Map.of("type", "string")
-                ),
-                "required", List.of("strengths", "weaknesses", "improved_answer", "next_action"),
-                "additionalProperties", false
-        );
+                        "next_action", Map.of("type", "string")),
+                "required",
+                List.of("strengths", "weaknesses", "improved_answer", "next_action"),
+                "additionalProperties",
+                false);
 
         return ModelExecutionRequest.builder()
                 .requestId(requestId)

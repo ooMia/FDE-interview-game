@@ -1,19 +1,10 @@
 package com.fde.jerver.service;
 
-import java.time.OffsetDateTime;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.UUID;
-
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
-import reactor.core.publisher.Mono;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 import com.fde.jerver.assembler.InterviewResponseAssembler;
 import com.fde.jerver.domain.Interview;
@@ -31,11 +22,8 @@ import com.fde.jerver.dto.ReflectionSubmitRequest;
 import com.fde.jerver.dto.ResumeRequest;
 import com.fde.jerver.dto.interview.snapshot.InterviewSnapshotResponse;
 import com.fde.jerver.dto.interview.snapshot.PersonaViewResponse;
-import com.fde.jerver.dto.interview.snapshot.QuestionResponse;
 import com.fde.jerver.dto.interview.snapshot.SessionConfigViewResponse;
-import com.fde.jerver.dto.interview.snapshot.SubmittedAnswerResponse;
 import com.fde.jerver.exception.InterviewOperationException;
-import com.fde.jerver.gateway.ChatMessage;
 import com.fde.jerver.gateway.ModelExecutionRequest;
 import com.fde.jerver.gateway.ModelExecutionResult;
 import com.fde.jerver.gateway.OllamaGateway;
@@ -46,17 +34,19 @@ import com.fde.jerver.repository.InterviewFeedbackRepository;
 import com.fde.jerver.repository.InterviewQuestionRepository;
 import com.fde.jerver.repository.InterviewReflectionRepository;
 import com.fde.jerver.repository.InterviewRepository;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyLong;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.doReturn;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import java.time.OffsetDateTime;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import reactor.core.publisher.Mono;
 
 @ExtendWith(MockitoExtension.class)
 class InterviewServiceTest {
@@ -199,20 +189,17 @@ class InterviewServiceTest {
     }
 
     private ResumeRequest buildResumeRequest(UUID requestId) {
-        return ResumeRequest.builder()
-                .requestId(requestId)
-                .build();
+        return ResumeRequest.builder().requestId(requestId).build();
     }
 
     private ReflectionSubmitRequest buildReflectionRequest(UUID submissionId) {
         return ReflectionSubmitRequest.builder()
-                .items(List.of(
-                        ReflectionSubmitRequest.ReflectionItemRequest.builder()
-                                .text("Test reflection")
-                                .submissionId(submissionId)
-                                .wasKnown(true)
-                                .useful(true)
-                                .build()))
+                .items(List.of(ReflectionSubmitRequest.ReflectionItemRequest.builder()
+                        .text("Test reflection")
+                        .submissionId(submissionId)
+                        .wasKnown(true)
+                        .useful(true)
+                        .build()))
                 .build();
     }
 
@@ -350,17 +337,23 @@ class InterviewServiceTest {
             Long interviewId = 1L;
             Interview interview = buildInterview(interviewUuid, Interview.InterviewStatus.READY);
             List<InterviewQuestion> questions = List.of(buildQuestion(UUID.randomUUID(), interviewId, 1));
-            List<InterviewAnswer> answers = List.of(buildAnswer(UUID.randomUUID(), interviewId, questions.get(0).getQuestionId()));
-            List<InterviewReflection> reflections = List.of(buildReflection(UUID.randomUUID(), interviewId, UUID.randomUUID()));
-            List<InterviewDecision> decisions = List.of(buildDecision(UUID.randomUUID(), interviewId, questions.get(0).getQuestionId(), UUID.randomUUID()));
+            List<InterviewAnswer> answers = List.of(
+                    buildAnswer(UUID.randomUUID(), interviewId, questions.get(0).getQuestionId()));
+            List<InterviewReflection> reflections =
+                    List.of(buildReflection(UUID.randomUUID(), interviewId, UUID.randomUUID()));
+            List<InterviewDecision> decisions = List.of(buildDecision(
+                    UUID.randomUUID(), interviewId, questions.get(0).getQuestionId(), UUID.randomUUID()));
             List<InterviewFeedback> feedback = List.of(buildFeedback(UUID.randomUUID(), interviewId));
             InterviewSnapshotResponse snapshot = buildSnapshotResponse(interviewUuid);
 
             when(interviewRepository.findByInterviewUuid(interviewUuid)).thenReturn(Optional.of(interview));
-            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId)).thenReturn(questions);
-            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId)).thenReturn(answers);
+            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId))
+                    .thenReturn(questions);
+            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId))
+                    .thenReturn(answers);
             when(reflectionRepository.findByInterviewId(interviewId)).thenReturn(reflections);
-            when(decisionRepository.findByInterviewIdOrderByDecisionIdAsc(interviewId)).thenReturn(decisions);
+            when(decisionRepository.findByInterviewIdOrderByDecisionIdAsc(interviewId))
+                    .thenReturn(decisions);
             when(feedbackRepository.findByInterviewId(interviewId)).thenReturn(Optional.of(feedback.get(0)));
             when(responseAssembler.assembleSnapshot(interview, questions, answers, reflections, decisions, feedback))
                     .thenReturn(snapshot);
@@ -424,7 +417,8 @@ class InterviewServiceTest {
             // Then
             assertThat(result).isNotNull();
             verify(answerRepository).save(any(InterviewAnswer.class));
-            // Interview entity is managed; counter increment is auto-flushed, no explicit save call
+            // Interview entity is managed; counter increment is auto-flushed, no explicit
+            // save call
             assertThat(interview.getRegularQuestionCount()).isEqualTo(1);
         }
 
@@ -503,19 +497,21 @@ class InterviewServiceTest {
 
             Interview interview = buildInterview(interviewUuid, Interview.InterviewStatus.INTERRUPTED);
             List<InterviewQuestion> questions = List.of(buildQuestion(UUID.randomUUID(), interviewId, 1));
-            List<InterviewAnswer> answers = List.of(buildAnswer(UUID.randomUUID(), interviewId, questions.get(0).getQuestionId()));
+            List<InterviewAnswer> answers = List.of(
+                    buildAnswer(UUID.randomUUID(), interviewId, questions.get(0).getQuestionId()));
             List<InterviewReflection> reflections = List.of();
             ResumeRequest request = buildResumeRequest(requestId);
 
             Map<String, Object> modelOutput = Map.of(
                     "question", "What is your experience with Java?",
                     "intent", "Assess Java proficiency",
-                    "kind", "REGULAR"
-            );
+                    "kind", "REGULAR");
 
             when(interviewRepository.findByInterviewUuid(interviewUuid)).thenReturn(Optional.of(interview));
-            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId)).thenReturn(questions);
-            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId)).thenReturn(answers);
+            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId))
+                    .thenReturn(questions);
+            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId))
+                    .thenReturn(answers);
             when(reflectionRepository.findByInterviewId(interviewId)).thenReturn(reflections);
             when(ollamaGateway.executeChat(any(ModelExecutionRequest.class)))
                     .thenReturn(Mono.just(buildModelExecutionResult(modelOutput)));
@@ -563,17 +559,21 @@ class InterviewServiceTest {
             InterviewSnapshotResponse snapshot = buildSnapshotResponse(interviewUuid);
 
             when(interviewRepository.findByInterviewUuid(interviewUuid)).thenReturn(Optional.of(interview));
-            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId)).thenReturn(List.of());
-            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId)).thenReturn(List.of());
+            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId))
+                    .thenReturn(List.of());
+            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId))
+                    .thenReturn(List.of());
             when(reflectionRepository.findByInterviewId(interviewId)).thenReturn(List.of());
-            when(ollamaGateway.executeChat(any(ModelExecutionRequest.class)))
-                    .thenReturn(Mono.empty());
+            when(ollamaGateway.executeChat(any(ModelExecutionRequest.class))).thenReturn(Mono.empty());
             // Mock for final getInterview call
             when(interviewRepository.findByInterviewUuid(interviewUuid)).thenReturn(Optional.of(interview));
-            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId)).thenReturn(List.of());
-            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId)).thenReturn(List.of());
+            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId))
+                    .thenReturn(List.of());
+            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId))
+                    .thenReturn(List.of());
             when(reflectionRepository.findByInterviewId(interviewId)).thenReturn(List.of());
-            when(decisionRepository.findByInterviewIdOrderByDecisionIdAsc(interviewId)).thenReturn(List.of());
+            when(decisionRepository.findByInterviewIdOrderByDecisionIdAsc(interviewId))
+                    .thenReturn(List.of());
             when(feedbackRepository.findByInterviewId(interviewId)).thenReturn(Optional.empty());
             when(responseAssembler.assembleSnapshot(any(), any(), any(), any(), any(), any()))
                     .thenReturn(snapshot);
@@ -603,18 +603,20 @@ class InterviewServiceTest {
 
             Interview interview = buildInterview(interviewUuid, Interview.InterviewStatus.GENERATING);
             List<InterviewQuestion> questions = List.of(buildQuestion(UUID.randomUUID(), interviewId, 1));
-            List<InterviewAnswer> answers = List.of(buildAnswer(UUID.randomUUID(), interviewId, questions.get(0).getQuestionId()));
+            List<InterviewAnswer> answers = List.of(
+                    buildAnswer(UUID.randomUUID(), interviewId, questions.get(0).getQuestionId()));
             List<InterviewReflection> reflections = List.of();
 
             Map<String, Object> modelOutput = Map.of(
                     "question", "Can you explain dependency injection?",
                     "intent", "Assess Spring knowledge",
-                    "kind", "REGULAR"
-            );
+                    "kind", "REGULAR");
 
             when(interviewRepository.findByInterviewUuid(interviewUuid)).thenReturn(Optional.of(interview));
-            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId)).thenReturn(questions);
-            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId)).thenReturn(answers);
+            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId))
+                    .thenReturn(questions);
+            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId))
+                    .thenReturn(answers);
             when(reflectionRepository.findByInterviewId(interviewId)).thenReturn(reflections);
             when(ollamaGateway.executeChat(any(ModelExecutionRequest.class)))
                     .thenReturn(Mono.just(buildModelExecutionResult(modelOutput)));
@@ -702,17 +704,23 @@ class InterviewServiceTest {
             Long interviewId = 1L;
             Interview interview = buildInterview(interviewUuid, Interview.InterviewStatus.COMPLETED);
             List<InterviewQuestion> questions = List.of(buildQuestion(UUID.randomUUID(), interviewId, 1));
-            List<InterviewAnswer> answers = List.of(buildAnswer(UUID.randomUUID(), interviewId, questions.get(0).getQuestionId()));
-            List<InterviewReflection> reflections = List.of(buildReflection(UUID.randomUUID(), interviewId, UUID.randomUUID()));
-            List<InterviewDecision> decisions = List.of(buildDecision(UUID.randomUUID(), interviewId, questions.get(0).getQuestionId(), UUID.randomUUID()));
+            List<InterviewAnswer> answers = List.of(
+                    buildAnswer(UUID.randomUUID(), interviewId, questions.get(0).getQuestionId()));
+            List<InterviewReflection> reflections =
+                    List.of(buildReflection(UUID.randomUUID(), interviewId, UUID.randomUUID()));
+            List<InterviewDecision> decisions = List.of(buildDecision(
+                    UUID.randomUUID(), interviewId, questions.get(0).getQuestionId(), UUID.randomUUID()));
             List<InterviewFeedback> feedback = List.of(buildFeedback(UUID.randomUUID(), interviewId));
             InterviewResultResponse resultResponse = buildResultResponse(interviewUuid);
 
             when(interviewRepository.findByInterviewUuid(interviewUuid)).thenReturn(Optional.of(interview));
-            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId)).thenReturn(questions);
-            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId)).thenReturn(answers);
+            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId))
+                    .thenReturn(questions);
+            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId))
+                    .thenReturn(answers);
             when(reflectionRepository.findByInterviewId(interviewId)).thenReturn(reflections);
-            when(decisionRepository.findByInterviewIdOrderByDecisionIdAsc(interviewId)).thenReturn(decisions);
+            when(decisionRepository.findByInterviewIdOrderByDecisionIdAsc(interviewId))
+                    .thenReturn(decisions);
             when(feedbackRepository.findByInterviewId(interviewId)).thenReturn(Optional.of(feedback.get(0)));
             when(responseAssembler.assembleResult(interview, questions, answers, reflections, decisions, feedback))
                     .thenReturn(resultResponse);
@@ -764,10 +772,13 @@ class InterviewServiceTest {
             when(responseAssembler.assembleResult(any(), any(), any(), any(), any(), any()))
                     .thenReturn(resultResponse);
             // For getResult called internally
-            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId)).thenReturn(List.of());
-            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId)).thenReturn(List.of());
+            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId))
+                    .thenReturn(List.of());
+            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId))
+                    .thenReturn(List.of());
             when(reflectionRepository.findByInterviewId(interviewId)).thenReturn(List.of());
-            when(decisionRepository.findByInterviewIdOrderByDecisionIdAsc(interviewId)).thenReturn(List.of());
+            when(decisionRepository.findByInterviewIdOrderByDecisionIdAsc(interviewId))
+                    .thenReturn(List.of());
             when(feedbackRepository.findByInterviewId(interviewId)).thenReturn(Optional.empty());
 
             // When
@@ -808,19 +819,26 @@ class InterviewServiceTest {
 
             Interview interview = buildInterview(interviewUuid, Interview.InterviewStatus.COMPLETED);
             List<InterviewQuestion> questions = List.of(buildQuestion(UUID.randomUUID(), interviewId, 1));
-            List<InterviewAnswer> answers = List.of(buildAnswer(UUID.randomUUID(), interviewId, questions.get(0).getQuestionId()));
-            List<InterviewReflection> reflections = List.of(buildReflection(UUID.randomUUID(), interviewId, UUID.randomUUID()));
+            List<InterviewAnswer> answers = List.of(
+                    buildAnswer(UUID.randomUUID(), interviewId, questions.get(0).getQuestionId()));
+            List<InterviewReflection> reflections =
+                    List.of(buildReflection(UUID.randomUUID(), interviewId, UUID.randomUUID()));
 
             Map<String, Object> feedbackOutput = Map.of(
-                    "strengths", List.of("Strong communication", "Good technical knowledge"),
-                    "weaknesses", List.of("Could improve on system design"),
-                    "improved_answer", "Better answer example",
-                    "next_action", "Practice system design"
-            );
+                    "strengths",
+                    List.of("Strong communication", "Good technical knowledge"),
+                    "weaknesses",
+                    List.of("Could improve on system design"),
+                    "improved_answer",
+                    "Better answer example",
+                    "next_action",
+                    "Practice system design");
 
             when(interviewRepository.findByInterviewUuid(interviewUuid)).thenReturn(Optional.of(interview));
-            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId)).thenReturn(questions);
-            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId)).thenReturn(answers);
+            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId))
+                    .thenReturn(questions);
+            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId))
+                    .thenReturn(answers);
             when(reflectionRepository.findByInterviewId(interviewId)).thenReturn(reflections);
             when(ollamaGateway.executeChat(any(ModelExecutionRequest.class)))
                     .thenReturn(Mono.just(buildModelExecutionResult(feedbackOutput)));
@@ -862,15 +880,18 @@ class InterviewServiceTest {
 
             Interview interview = buildInterview(interviewUuid, Interview.InterviewStatus.COMPLETED);
             List<InterviewQuestion> questions = List.of(buildQuestion(UUID.randomUUID(), interviewId, 1));
-            List<InterviewAnswer> answers = List.of(buildAnswer(UUID.randomUUID(), interviewId, questions.get(0).getQuestionId()));
-            List<InterviewReflection> reflections = List.of(buildReflection(UUID.randomUUID(), interviewId, UUID.randomUUID()));
+            List<InterviewAnswer> answers = List.of(
+                    buildAnswer(UUID.randomUUID(), interviewId, questions.get(0).getQuestionId()));
+            List<InterviewReflection> reflections =
+                    List.of(buildReflection(UUID.randomUUID(), interviewId, UUID.randomUUID()));
 
             when(interviewRepository.findByInterviewUuid(interviewUuid)).thenReturn(Optional.of(interview));
-            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId)).thenReturn(questions);
-            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId)).thenReturn(answers);
+            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId))
+                    .thenReturn(questions);
+            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId))
+                    .thenReturn(answers);
             when(reflectionRepository.findByInterviewId(interviewId)).thenReturn(reflections);
-            when(ollamaGateway.executeChat(any(ModelExecutionRequest.class)))
-                    .thenReturn(Mono.empty());
+            when(ollamaGateway.executeChat(any(ModelExecutionRequest.class))).thenReturn(Mono.empty());
             when(responseAssembler.assembleResult(any(), any(), any(), any(), any(), any()))
                     .thenReturn(buildResultResponse(interviewUuid));
 
@@ -894,14 +915,20 @@ class InterviewServiceTest {
         void shouldCascadeDelete() {
             // Given
             UUID interviewUuid = UUID.randomUUID();
+            Interview interview = buildInterview(interviewUuid, Interview.InterviewStatus.READY);
 
-            when(interviewRepository.existsByInterviewUuid(interviewUuid)).thenReturn(true);
+            when(interviewRepository.findByInterviewUuid(interviewUuid)).thenReturn(Optional.of(interview));
 
             // When
             interviewService.deleteInterview(interviewUuid);
 
-            // Then
-            verify(interviewRepository).deleteByInterviewUuid(interviewUuid);
+            // Then - verify cascade delete order
+            verify(feedbackRepository).deleteByInterviewId(interview.getId());
+            verify(decisionRepository).deleteByInterviewId(interview.getId());
+            verify(reflectionRepository).deleteByInterviewId(interview.getId());
+            verify(answerRepository).deleteByInterviewId(interview.getId());
+            verify(questionRepository).deleteByInterviewId(interview.getId());
+            verify(interviewRepository).delete(interview);
         }
 
         @Test
@@ -909,7 +936,7 @@ class InterviewServiceTest {
         void shouldThrowWhenNotFound() {
             // Given
             UUID interviewUuid = UUID.randomUUID();
-            when(interviewRepository.existsByInterviewUuid(interviewUuid)).thenReturn(false);
+            when(interviewRepository.findByInterviewUuid(interviewUuid)).thenReturn(Optional.empty());
 
             // When/Then
             assertThatThrownBy(() -> interviewService.deleteInterview(interviewUuid))
@@ -933,17 +960,23 @@ class InterviewServiceTest {
 
             Interview interview = buildInterview(interviewUuid, Interview.InterviewStatus.COMPLETED);
             List<InterviewQuestion> questions = List.of(buildQuestion(UUID.randomUUID(), interviewId, 1));
-            List<InterviewAnswer> answers = List.of(buildAnswer(UUID.randomUUID(), interviewId, questions.get(0).getQuestionId()));
-            List<InterviewReflection> reflections = List.of(buildReflection(UUID.randomUUID(), interviewId, UUID.randomUUID()));
-            List<InterviewDecision> decisions = List.of(buildDecision(UUID.randomUUID(), interviewId, questions.get(0).getQuestionId(), UUID.randomUUID()));
+            List<InterviewAnswer> answers = List.of(
+                    buildAnswer(UUID.randomUUID(), interviewId, questions.get(0).getQuestionId()));
+            List<InterviewReflection> reflections =
+                    List.of(buildReflection(UUID.randomUUID(), interviewId, UUID.randomUUID()));
+            List<InterviewDecision> decisions = List.of(buildDecision(
+                    UUID.randomUUID(), interviewId, questions.get(0).getQuestionId(), UUID.randomUUID()));
             List<InterviewFeedback> feedback = List.of(buildFeedback(UUID.randomUUID(), interviewId));
             InterviewSnapshotResponse snapshot = buildSnapshotResponse(interviewUuid);
 
             when(interviewRepository.findByInterviewUuid(interviewUuid)).thenReturn(Optional.of(interview));
-            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId)).thenReturn(questions);
-            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId)).thenReturn(answers);
+            when(questionRepository.findByInterviewIdOrderByQuestionOrderAsc(interviewId))
+                    .thenReturn(questions);
+            when(answerRepository.findByInterviewIdOrderByReceivedAtAsc(interviewId))
+                    .thenReturn(answers);
             when(reflectionRepository.findByInterviewId(interviewId)).thenReturn(reflections);
-            when(decisionRepository.findByInterviewIdOrderByDecisionIdAsc(interviewId)).thenReturn(decisions);
+            when(decisionRepository.findByInterviewIdOrderByDecisionIdAsc(interviewId))
+                    .thenReturn(decisions);
             when(feedbackRepository.findByInterviewId(interviewId)).thenReturn(Optional.of(feedback.get(0)));
             when(responseAssembler.assembleSnapshot(interview, questions, answers, reflections, decisions, feedback))
                     .thenReturn(snapshot);
