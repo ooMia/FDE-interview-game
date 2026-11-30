@@ -1,11 +1,11 @@
 package com.fde.jerver.dto;
 
-import java.util.List;
-import java.util.UUID;
-
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import java.util.List;
+import java.util.UUID;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -19,6 +19,7 @@ public class ReflectionSubmitRequest {
 
     @NotNull(message = "Items list is required")
     @Size(max = 20, message = "Maximum 20 reflection items allowed")
+    @Valid
     @Builder.Default
     private List<ReflectionItemRequest> items = List.of();
 

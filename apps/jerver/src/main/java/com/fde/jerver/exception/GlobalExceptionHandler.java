@@ -2,16 +2,13 @@ package com.fde.jerver.exception;
 
 import java.util.UUID;
 import java.util.stream.Collectors;
-
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
-
-import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @RestControllerAdvice
@@ -20,10 +17,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(InterviewOperationException.class)
     public ResponseEntity<ApiError> handleInterviewOperation(InterviewOperationException ex, WebRequest request) {
         UUID requestId = extractRequestId(request);
-        log.warn("Interview operation error: code={}, message={}, requestId={}",
-                ex.getCode(), ex.getMessage(), requestId);
-        return ResponseEntity.status(ex.getStatusCode())
-                .body(ApiError.of(ex.getCode(), ex.getMessage(), requestId));
+        log.warn(
+                "Interview operation error: code={}, message={}, requestId={}",
+                ex.getCode(),
+                ex.getMessage(),
+                requestId);
+        return ResponseEntity.status(ex.getStatusCode()).body(ApiError.of(ex.getCode(), ex.getMessage(), requestId));
     }
 
     @ExceptionHandler(StorageUnavailableException.class)
@@ -35,8 +34,8 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(ProfileCatalogUnavailableException.class)
-    public ResponseEntity<ApiError> handleProfileCatalogUnavailable(ProfileCatalogUnavailableException ex,
-            WebRequest request) {
+    public ResponseEntity<ApiError> handleProfileCatalogUnavailable(
+            ProfileCatalogUnavailableException ex, WebRequest request) {
         UUID requestId = extractRequestId(request);
         log.error("Profile catalog unavailable: {}", ex.getMessage(), ex);
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
@@ -46,8 +45,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ModelGatewayException.class)
     public ResponseEntity<ApiError> handleModelGateway(ModelGatewayException ex, WebRequest request) {
         UUID requestId = extractRequestId(request);
-        log.error("Model gateway error: status={}, message={}, requestId={}",
-                ex.getStatusCode(), ex.getMessage(), requestId);
+        log.error(
+                "Model gateway error: status={}, message={}, requestId={}",
+                ex.getStatusCode(),
+                ex.getMessage(),
+                requestId);
         return ResponseEntity.status(ex.getStatusCode())
                 .body(ApiError.of("model_gateway_error", ex.getMessage(), requestId, ex.isRetryable()));
     }
@@ -56,11 +58,10 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> handleValidation(MethodArgumentNotValidException ex, WebRequest request) {
         UUID requestId = extractRequestId(request);
         String message = ex.getBindingResult().getFieldErrors().stream()
-                .map(FieldError::getDefaultMessage)
+                .map(fieldError -> fieldError.getDefaultMessage())
                 .collect(Collectors.joining("; "));
         log.warn("Validation error: {}, requestId={}", message, requestId);
-        return ResponseEntity.badRequest()
-                .body(ApiError.of("validation_error", message, requestId));
+        return ResponseEntity.badRequest().body(ApiError.of("validation_error", message, requestId));
     }
 
     @ExceptionHandler(Exception.class)

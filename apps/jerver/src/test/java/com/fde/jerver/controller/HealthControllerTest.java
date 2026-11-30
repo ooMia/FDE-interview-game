@@ -1,14 +1,12 @@
 package com.fde.jerver.controller;
 
+import com.fde.jerver.test.ControllerTestApplication;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.TestPropertySource;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.boot.test.context.SpringBootTest;
-
-import com.fde.jerver.test.ControllerTestApplication;
 
 /**
  * Test Story: HealthController HTTP Endpoint
@@ -24,12 +22,8 @@ import com.fde.jerver.test.ControllerTestApplication;
  *
  * Risks: Health endpoint missing, wrong format, 500 on config error
  */
-@TestPropertySource(properties = {
-    "spring.sql.init.mode=never",
-    "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration,org.springframework.boot.autoconfigure.jdbc.DataSourceTransactionManagerAutoConfiguration,org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration"
-})
-@SpringBootTest(classes = com.fde.jerver.test.ControllerTestApplication.class)
-@AutoConfigureMockMvc
+@WebMvcTest(HealthController.class)
+@Import(ControllerTestApplication.class)
 class HealthControllerTest {
 
     @Autowired
@@ -38,12 +32,13 @@ class HealthControllerTest {
     @Test
     @DisplayName("4.4.1 GET /api/health → 200 + {\"status\":\"ok\"}")
     void shouldReturn200WithStatusOk() {
-        // When: GET /api/health
-        // mvc.get().uri("/api/health")
-        // .exchange()
-        // .assertThat()
-        // .hasStatusOk()
-        // .bodyJson()
-        // .hasField("status", "ok");
+        mvc.get()
+                .uri("/api/health")
+                .exchange()
+                .assertThat()
+                .hasStatusOk()
+                .bodyJson()
+                .extractingPath("$.status")
+                .isEqualTo("ok");
     }
 }

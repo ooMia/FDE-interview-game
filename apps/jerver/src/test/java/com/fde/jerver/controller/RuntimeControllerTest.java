@@ -1,20 +1,17 @@
 package com.fde.jerver.controller;
 
 import static org.mockito.BDDMockito.given;
-import static org.springframework.test.web.servlet.assertj.MockMvcTester.*;
 
+import com.fde.jerver.dto.RuntimeProviderViewResponse;
+import com.fde.jerver.service.RuntimeService;
+import com.fde.jerver.test.ControllerTestApplication;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.TestPropertySource;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
-import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.boot.test.context.SpringBootTest;
-
-import com.fde.jerver.test.ControllerTestApplication;
-import com.fde.jerver.dto.RuntimeProviderViewResponse;
-import com.fde.jerver.service.RuntimeService;
 
 /**
  * Test Story: RuntimeController HTTP Endpoint
@@ -30,12 +27,8 @@ import com.fde.jerver.service.RuntimeService;
  *
  * Risks: Config not loaded, sensitive data leaked, serialization failure
  */
-@TestPropertySource(properties = {
-    "spring.sql.init.mode=never",
-    "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration,org.springframework.boot.autoconfigure.jdbc.DataSourceTransactionManagerAutoConfiguration,org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration"
-})
-@SpringBootTest(classes = com.fde.jerver.test.ControllerTestApplication.class)
-@AutoConfigureMockMvc
+@WebMvcTest(RuntimeController.class)
+@Import(ControllerTestApplication.class)
 class RuntimeControllerTest {
 
     @Autowired
@@ -47,10 +40,20 @@ class RuntimeControllerTest {
     @Test
     @DisplayName("4.5.1 GET /api/runtime → 200 + config")
     void shouldReturn200WithConfig() {
-        // Given: Service returns runtime config
-        // given(runtimeService.getRuntime()).willReturn(runtimeResponse);
+        given(runtimeService.getRuntime())
+                .willReturn(RuntimeProviderViewResponse.builder()
+                        .primaryModel("probe-model")
+                        .fallbackModel("fallback-model")
+                        .fallbackConfigured(true)
+                        .build());
 
-        // When: GET /api/runtime
-        // Then: 200 with RuntimeProviderViewResponse
+        mvc.get()
+                .uri("/api/runtime")
+                .exchange()
+                .assertThat()
+                .hasStatusOk()
+                .bodyJson()
+                .extractingPath("$.primaryModel")
+                .isEqualTo("probe-model");
     }
 }
