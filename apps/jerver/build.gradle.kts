@@ -12,13 +12,13 @@ group = "com.fde"
 
 // https://github.com/palantir/gradle-git-version
 // ./gradlew printVersion
-val gitVersion: groovy.lang.Closure<String> by extra
-val versionDetails: groovy.lang.Closure<com.palantir.gradle.gitversion.VersionDetails> by extra
+val gitVersion = extra["gitVersion"] as groovy.lang.Closure<String>
+val versionDetails = extra["versionDetails"] as groovy.lang.Closure<com.palantir.gradle.gitversion.VersionDetails>
 
-val rawGitVersion = gitVersion()
-val isDirty = rawGitVersion.endsWith(".dirty")
-val dirtySuffix = if (isDirty) ".dirty" else ""
-val details = versionDetails()
+val rawGitVersion: String = gitVersion()
+val isDirty: Boolean = rawGitVersion.endsWith(".dirty")
+val dirtySuffix: String = if (isDirty) ".dirty" else ""
+val details: com.palantir.gradle.gitversion.VersionDetails = versionDetails()
 
 version = when {
     details.isCleanTag && !isDirty -> details.lastTag
@@ -39,6 +39,7 @@ repositories {
 
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
+    implementation("org.springframework.boot:spring-boot-starter-webflux")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 
     implementation("org.springframework.boot:spring-boot-starter-validation")
@@ -56,8 +57,10 @@ dependencies {
     annotationProcessor("org.projectlombok:lombok-mapstruct-binding:0.2.0")
 
     // ./gradlew dependencies --configuration testCompileClasspath
+    testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
     testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
+    testImplementation("org.springframework.boot:spring-boot-starter-restclient-test")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 
     testImplementation("org.springframework.boot:spring-boot-testcontainers")
@@ -70,6 +73,31 @@ tasks.withType<Test>().configureEach {
     useJUnitPlatform()
 }
 
+tasks.named<Test>("test") {
+    exclude("**/*IntegrationTest.class")
+}
+
+tasks.register<Test>("integrationTest") {
+    description = "Runs integration tests against the configured integration database."
+    group = "verification"
+    dependsOn(tasks.testClasses)
+    testClassesDirs = sourceSets["test"].output.classesDirs
+    classpath = sourceSets["test"].runtimeClasspath
+    include("**/*IntegrationTest.class")
+    shouldRunAfter(tasks.test)
+}
+
+tasks.named("check") {
+    dependsOn("integrationTest")
+}
+
 tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.addAll(listOf("-Xlint:unchecked", "-Xlint:deprecation", "-parameters"))
+}
+
+spotless {
+    java {
+        target("src/**/*.java")
+        palantirJavaFormat()
+    }
 }

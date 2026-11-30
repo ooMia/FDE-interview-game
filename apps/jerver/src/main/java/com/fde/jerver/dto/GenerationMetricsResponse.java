@@ -11,7 +11,10 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class GenerationMetricsResponse {
 
-    private Long latencyMs;
-    private Long promptTokens;
-    private Long completionTokens;
+    private Long totalDuration;
+    private Long loadDuration;
+    private Long promptEvalCount;
+    private Long promptEvalDuration;
+    private Long evalCount;
+    private Long evalDuration;
 }

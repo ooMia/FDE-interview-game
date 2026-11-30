@@ -42,7 +42,7 @@ jobs:
           gradle-version: wrapper
 
       - name: Build and Test
-        run: ./gradlew build spotlessCheck palantirJavaFormatCheck dependencyAnalysis
+        run: ./gradlew build spotlessCheck buildHealth
 
       - name: Upload Test Reports
         if: always()
