@@ -9,12 +9,12 @@ This is the **FDE 면접 연습 게임** backend: a Spring Boot 4.1.2 (Java 25) 
 | ------------------- | --------------------------------------------------------------- |
 | Build               | `./gradlew build`                                               |
 | Run (dev)           | `./gradlew bootRun`                                             |
-| Test (all)          | `./gradlew test`                                                |
-| Test (unit only)    | `./gradlew test --tests "*Test" --exclude-task integrationTest` |
+| Test (all)          | `./gradlew test integrationTest`                                |
+| Test (unit/slice)   | `./gradlew test`                                                |
 | Test (integration)  | `./gradlew integrationTest`                                     |
 | Format check        | `./gradlew spotlessCheck`                                       |
 | Format apply        | `./gradlew spotlessApply`                                       |
-| Dependency analysis | `./gradlew dependencyAnalysis`                                  |
+| Dependency analysis | `./gradlew buildHealth`                                        |
 
 Java version is declared in `build.gradle.kts` (`toolchain.languageVersion = 25`). Do not hardcode versions in commands — the wrapper resolves them.
 
@@ -25,7 +25,7 @@ Java version is declared in `build.gradle.kts` (`toolchain.languageVersion = 25`
 - Java 25, Spring Boot 4.1.x, Spring Data JPA, Spring WebMVC
 - Lombok for boilerplate (`@Value`, `@Builder`, `@RequiredArgsConstructor`)
 - MapStruct for DTO↔Entity mapping (processors in `annotationProcessor`)
-- Palantir Java Format (Google style) via `com.palantir.java-format`
+- Palantir Java Format (Google style) via Spotless
 - Gradle Kotlin DSL (`build.gradle.kts`), Palantir git-version for versioning
 
 **Testing**
@@ -46,9 +46,8 @@ Java version is declared in `build.gradle.kts` (`toolchain.languageVersion = 25`
 
 **Code Style (enforced by tooling)**
 
-- Palantir Java Format (Google style) — `./gradlew spotlessApply` to fix
-- `./gradlew palantirJavaFormatCheck` fails CI on violations
-- Dependency Analysis plugin (`com.autonomousapps.dependency-analysis`) — fails on unused/declared-but-unused deps
+- `./gradlew spotlessApply` formats Java; `./gradlew spotlessCheck` validates it
+- Dependency Analysis plugin (`com.autonomousapps.dependency-analysis`) — reports dependency advice; review non-fatal violations as well
 
 **Configuration**
 
@@ -69,7 +68,7 @@ Java version is declared in `build.gradle.kts` (`toolchain.languageVersion = 25`
 6. **Controller** — `src/main/java/com/fde/jerver/controller/<Feature>Controller.java` (`@RestController`, `@RequestMapping`)
 7. **Exception** (if new error) — `src/main/java/com/fde/jerver/exception/<Custom>Exception.java` + register in `GlobalExceptionHandler`
 8. **Tests** — unit in same package under `src/test`, integration in `integration/`
-9. **Verify** — `./gradlew test` and `./gradlew spotlessCheck`
+9. **Verify** — `./gradlew test integrationTest` and `./gradlew spotlessCheck`
 
 ## When You Change This, Also Change That
 
@@ -82,7 +81,7 @@ Java version is declared in `build.gradle.kts` (`toolchain.languageVersion = 25`
 |`service/*.java`|Controller, unit tests (`@MockBean` service), integration tests|
 |`controller/*.java`|Integration tests (`@SpringBootTest` + `MockMvc`), OpenAPI docs|
 |`exception/*.java`|`GlobalExceptionHandler`, integration tests for error responses|
-|`build.gradle.kts` (deps)|`dependencyAnalysis`, `spotlessCheck`, version catalog if added|
+|`build.gradle.kts` (deps)|`buildHealth`, `spotlessCheck`, version catalog if added|
 
 ## Common Pitfalls
 
@@ -95,10 +94,9 @@ Java version is declared in `build.gradle.kts` (`toolchain.languageVersion = 25`
 
 ## Done Means
 
-- `./gradlew test` passes (all unit + integration)
+- `./gradlew test integrationTest` passes (unit/slice and integration; check for skips)
 - `./gradlew spotlessCheck` passes (Palantir format)
-- `./gradlew palantirJavaFormatCheck` passes
-- `./gradlew dependencyAnalysis` passes
+- `./gradlew buildHealth` runs; review dependency advice in its report
 - No new `TODO`/`FIXME` without tracking issue
 - Integration test added for new controller endpoints
 - OpenAPI docs accessible at `/api/swagger-ui.html` reflect new endpoints
@@ -116,7 +114,7 @@ Java version is declared in `build.gradle.kts` (`toolchain.languageVersion = 25`
 |`src/main/java/com/fde/jerver/dto/`|API contract — request/response shape changes are breaking for clients|
 |`src/main/java/com/fde/jerver/domain/`|Schema changes — require DB migration strategy (Flyway not yet configured)|
 |New `@RestController` or `@RequestMapping`|New public API surface — needs design review|
-|`./gradlew dependencyAnalysis` new warnings|Unused/declared-but-unused deps indicate architectural drift|
+|`./gradlew buildHealth` new advice|Unused/declared-but-unused deps indicate architectural drift|
 |Any `*.yaml` in `src/main/resources/`|Configuration drift across environments|
 
 Automated merges (dependabot, Renovate) allowed **only** for patch-version bumps of test-scoped dependencies (`testImplementation`, `testRuntimeOnly`) where `./gradlew test` passes.

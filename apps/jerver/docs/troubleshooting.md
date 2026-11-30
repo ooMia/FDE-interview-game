@@ -38,7 +38,7 @@ annotationProcessor("org.projectlombok:lombok-mapstruct-binding:0.2.0")  // MUST
 **Solution**:
 
 ```bash
-./gradlew dependencyAnalysis
+./gradlew buildHealth
 ```
 
 - Move test-only deps to `testImplementation` / `testRuntimeOnly`
@@ -284,11 +284,11 @@ rm -rf ~/.gradle/caches
 ./gradlew spotlessCheck
 
 # Dependency analysis
-./gradlew dependencyAnalysis
+./gradlew buildHealth
 
-# Generate test report
-./gradlew jacocoTestReport
-# Open build/reports/jacoco/test/html/index.html
+# Generate test reports
+./gradlew test integrationTest
+# Open build/reports/tests/test/index.html and build/reports/tests/integrationTest/index.html
 
 # Print version
 ./gradlew printVersion

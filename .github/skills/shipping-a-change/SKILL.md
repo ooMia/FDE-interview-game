@@ -38,14 +38,13 @@ description: What to update when you change something in this repo, and what "do
 | `service/*.java`                | Controller, unit tests (`@MockBean` service), integration tests    |
 | `controller/*.java`             | Integration tests (`@SpringBootTest` + `MockMvc`), OpenAPI docs    |
 | `exception/*.java`              | `GlobalExceptionHandler`, integration tests for error responses    |
-| `build.gradle.kts` (deps)       | `dependencyAnalysis`, `spotlessCheck`, version catalog if added    |
+| `build.gradle.kts` (deps)       | `buildHealth`, `spotlessCheck`, version catalog if added           |
 
 ## Done
 
 - `./gradlew test` passes (all unit + integration)
 - `./gradlew spotlessCheck` passes (Palantir format)
-- `./gradlew palantirJavaFormatCheck` passes
-- `./gradlew dependencyAnalysis` passes
+- `./gradlew buildHealth` runs; review dependency advice in its report
 - No new `TODO`/`FIXME` without tracking issue
 - Integration test added for new controller endpoints
 - OpenAPI docs accessible at `/api/swagger-ui.html` reflect new endpoints

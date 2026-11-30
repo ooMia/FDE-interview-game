@@ -215,8 +215,14 @@ static class InterviewFixtures {
 ## Running Tests
 
 ```bash
-# All tests
+# Unit and slice tests
 ./gradlew test
+
+# Integration tests (Testcontainers PostgreSQL; skipped when Docker is unavailable)
+./gradlew integrationTest
+
+# All tests
+./gradlew test integrationTest
 
 # Domain entity tests only
 ./gradlew test --tests "*EntityTest"
@@ -230,14 +236,12 @@ static class InterviewFixtures {
 # Controller tests only
 ./gradlew test --tests "*ControllerTest"
 
-# Integration tests only
-./gradlew integrationTest
-
 # Single test method
 ./gradlew test --tests "InterviewEntityTest.shouldGenerateIdAndUuidOnPersist"
 
-# With coverage
-./gradlew jacocoTestReport
+# Test reports (Gradle HTML reports)
+# build/reports/tests/test/index.html
+# build/reports/tests/integrationTest/index.html
 ```
 
 ---

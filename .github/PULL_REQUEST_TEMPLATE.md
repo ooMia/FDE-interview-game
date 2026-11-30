@@ -27,8 +27,7 @@ cd apps/jerver
 ### Code Quality
 
 - [ ] `./gradlew spotlessCheck` passes (Palantir Java Format)
-- [ ] `./gradlew palantirJavaFormatCheck` passes
-- [ ] `./gradlew dependencyAnalysis` passes
+- [ ] `./gradlew buildHealth` runs and dependency advice is reviewed
 - [ ] No new `TODO`/`FIXME` without tracking issue
 
 ### Testing

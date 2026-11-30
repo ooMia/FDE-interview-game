@@ -26,7 +26,7 @@
 ./gradlew bootRun
 
 # Test (all)
-./gradlew test
+./gradlew test integrationTest
 
 # Format check
 ./gradlew spotlessCheck

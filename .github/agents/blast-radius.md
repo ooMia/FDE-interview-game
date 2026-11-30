@@ -34,7 +34,7 @@ Flag if PR modifies any of these without human review:
 | `src/main/java/com/fde/jerver/dto/` | API contract — request/response shape changes are breaking |
 | `src/main/java/com/fde/jerver/domain/` | Schema changes — require DB migration (Flyway not configured)|
 | New `@RestController` or `@RequestMapping` | New public API surface — needs design review|
-| `./gradlew dependencyAnalysis` new warnings | Architectural drift — unused/declared-but-unused deps|
+| `./gradlew buildHealth` new advice | Architectural drift — unused/declared-but-unused deps|
 | Any `*.yaml` in `src/main/resources/` | Configuration drift across environments |
 
 ### 2. Database Schema Changes
@@ -61,7 +61,7 @@ Flag if PR modifies any of these without human review:
 
 ### 5. Dependency Changes
 
-- [ ] `build.gradle.kts` changes: run `./gradlew dependencyAnalysis` — fail on new warnings
+- [ ] `build.gradle.kts` changes: run `./gradlew buildHealth` and review new advice
 - [ ] Version bumps: patch only for test deps; minor/major require justification
 - [ ] New dependencies: check license, maintenance status, transitive deps
 

@@ -124,7 +124,7 @@ All must pass before commit:
 ./gradlew spotlessCheck
 
 # Dependency analysis (no unused/declared-but-unused)
-./gradlew dependencyAnalysis
+./gradlew buildHealth
 
 # Compile (catches MapStruct processor issues)
 ./gradlew compileJava
@@ -229,7 +229,7 @@ testcontainers.reuse.enable=true
    - `implementation` — production
    - `testImplementation` — test only
    - `annotationProcessor` — annotation processors (MapStruct, Lombok)
-2. Run `./gradlew dependencyAnalysis` — must pass
+2. Run `./gradlew buildHealth` and review the dependency advice report
 3. Run `./gradlew spotlessCheck` — must pass
 4. Commit with `chore:` prefix
 
@@ -300,7 +300,7 @@ ls build/generated/sources/annotationProcessor/java/main/com/fde/jerver/mapper/
 
 - **IntelliJ**: Enable "Annotation Processors" for MapStruct/Lombok
 - **VS Code**: Install "Extension Pack for Java" + "Spring Boot Extension Pack"
-- **Palantir Java Format**: Auto-format on save via `spotlessApply`
+- **Palantir Java Format**: Format with `./gradlew spotlessApply`; verify with `./gradlew spotlessCheck`
 
 ---
 
