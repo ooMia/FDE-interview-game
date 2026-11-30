@@ -27,7 +27,14 @@ allowed_commands = [
   "uv.run.ruff.format",
   "uv.run.pyright",
   "uv.run.pytest.unit",
-  "uv.run.pytest.integration"
+  "uv.run.pytest.integration",
+  "gradle.spotless.check",
+  "gradle.spotless.apply",
+  "gradle.compile",
+  "gradle.test.unit",
+  "gradle.test.integration",
+  "gradle.dependency.check",
+  "gradle.build"
 ]
 
 # 이 목록은 외부 프로그램의 모든 간접 실행이나 파일 접근을 제한하지 않는다.
@@ -204,3 +211,55 @@ kind = "lint"
 permission = "uv.run.pyright"
 cwd = "apps/server"
 argv = ["uv", "run", "--locked", "pyright"]
+
+# Jerver (Java/Gradle): workspace root에서 wrapper 경로를 해석하고 apps/jerver에서 실행한다.
+# 현재 MCP test target 계약은 Gradle --tests selector를 지원하지 않으므로
+# 단위/통합 테스트 전체 실행은 고정 lint recipe로 등록한다.
+[jobs.jerver_format_check]
+kind = "lint"
+permission = "gradle.spotless.check"
+cwd = "apps/jerver"
+argv = ["./apps/jerver/gradlew", "spotlessCheck", "--console=plain"]
+timeout_seconds = 300
+
+[jobs.jerver_format]
+kind = "format"
+permission = "gradle.spotless.apply"
+cwd = "apps/jerver"
+argv = ["./apps/jerver/gradlew", "spotlessApply", "--console=plain"]
+timeout_seconds = 300
+
+[jobs.jerver_compile]
+kind = "lint"
+permission = "gradle.compile"
+cwd = "apps/jerver"
+argv = ["./apps/jerver/gradlew", "compileJava", "--console=plain"]
+timeout_seconds = 600
+
+[jobs.jerver_unit_check]
+kind = "lint"
+permission = "gradle.test.unit"
+cwd = "apps/jerver"
+argv = ["./apps/jerver/gradlew", "test", "--console=plain"]
+timeout_seconds = 600
+
+[jobs.jerver_integration_check]
+kind = "lint"
+permission = "gradle.test.integration"
+cwd = "apps/jerver"
+argv = ["./apps/jerver/gradlew", "integrationTest", "--console=plain"]
+timeout_seconds = 900
+
+[jobs.jerver_dependency_check]
+kind = "lint"
+permission = "gradle.dependency.check"
+cwd = "apps/jerver"
+argv = ["./apps/jerver/gradlew", "buildHealth", "--console=plain"]
+timeout_seconds = 600
+
+[jobs.jerver_build]
+kind = "lint"
+permission = "gradle.build"
+cwd = "apps/jerver"
+argv = ["./apps/jerver/gradlew", "build", "--console=plain"]
+timeout_seconds = 1200
