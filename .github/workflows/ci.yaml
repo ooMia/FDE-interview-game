@@ -1,20 +1,19 @@
 name: CI
 
+permissions:
+  contents: read
+
 on:
   pull_request:
     branches: [main]
     paths-ignore:
-      - "**.md"
+      - "**/*.md"
       - "docs/**"
-      - ".github/**"
-      - "!/.github/workflows/**"
   push:
     branches: [main]
     paths-ignore:
-      - "**.md"
+      - "**/*.md"
       - "docs/**"
-      - ".github/**"
-      - "!/.github/workflows/**"
 
 jobs:
   jerver:
@@ -25,7 +24,7 @@ jobs:
         working-directory: ./apps/jerver
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0 # needed for git-version
 
@@ -46,34 +45,32 @@ jobs:
 
       - name: Upload Test Reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: jerver-test-reports
           path: apps/jerver/build/reports/tests/
 
-  # Root-level checks (Vite+ apps, Python server)
   root-checks:
     name: Root Checks
+    needs: jerver
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.22.0
         with:
-          node-version: lts/*
-          cache: pnpm
+          node-version: "24"
+          cache: true
           cache-dependency-path: pnpm-lock.yaml
-
-      - name: Install pnpm
-        run: corepack enable pnpm
-
-      - name: Install root deps
-        run: pnpm install --frozen-lockfile
+          run-install: |
+            - cwd: .
+              args: ["--frozen-lockfile"]
 
       - name: Run Vite+ checks
         run: vp check
 
       - name: Run Vite+ tests
-        run: vp test
+        working-directory: ./apps/interview
+        run: pnpm exec vp test run
