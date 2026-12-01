@@ -261,3 +261,42 @@ static class InterviewFixtures {
 - One test class per production class
 - Every test must have a story per TEST_STORY_TEMPLATE.md
 - Story must explain boundary connections — how data flows across layer boundaries
+
+---
+
+## Spring Boot 4.1.2 Documentation References
+
+When the current testing guide cannot resolve an issue, refer to the official Spring Boot documentation below. The project uses **Spring Boot 4.1.2** with **Java 25**.
+
+<!--prettier-ignore-->
+| Topic | Link | Description |
+| ----- | ---- | ----------- |
+| **Spring Boot Reference Guide** | https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/ | Full Spring Boot reference documentation (latest 4.x) |
+| **Gradle Plugin Reference** | https://docs.spring.io/spring-boot/4.1.2/gradle-plugin | Spring Boot Gradle plugin configuration and tasks |
+| **OCI Image Packaging** | https://docs.spring.io/spring-boot/4.1.2/gradle-plugin/packaging-oci-image.html | Building OCI/Docker images with Spring Boot Gradle plugin |
+| **Spring Boot Project Page** | https://spring.io/projects/spring-boot | Version support matrix, release notes, and downloads |
+| **Spring Boot 4.1 Release Notes** | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes | 4.1.x release notes and changelog |
+
+### Version Support Matrix
+
+| Version   | Release Date | OSS Support Until | Enterprise Support Until |
+| --------- | ------------ | ----------------- | ------------------------ |
+| 4.2.x     | 2026-11      | 2027-12           | 2028-12                  |
+| **4.1.x** | **2026-06**  | **2027-07**       | **2028-07**              |
+| 4.0.x     | 2025-11      | 2026-12           | 2027-12                  |
+| 3.5.x     | 2025-05      | 2026-06           | 2032-06                  |
+
+### Spring Boot 4.x Specifics for This Project
+
+- **Starter naming**: `spring-boot-starter-webmvc` (not `web`), `spring-boot-starter-webmvc-test` for slice tests
+- **Mockito**: `@MockitoBean` instead of `@MockBean` (Spring Boot 4.1.2 change)
+- **Java toolchain**: Java 25 required (`toolchain.languageVersion = JavaLanguageVersion.of(25)`)
+- **Dependency management**: Versions managed via `spring-boot-dependencies` BOM — omit version tags on starters
+
+### When to Consult These Docs
+
+- New `@SpringBootTest` or `@WebMvcTest` configuration issues
+- Testcontainers PostgreSQL setup problems
+- Actuator endpoint customization
+- Gradle build task failures (`bootRun`, `bootJar`, `test`, `integrationTest`)
+- Dependency version conflicts or BOM resolution issues
