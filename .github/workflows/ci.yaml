@@ -1,0 +1,77 @@
+name: CI
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - "**/*.md"
+      - "docs/**"
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**/*.md"
+      - "docs/**"
+
+jobs:
+  jerver:
+    name: Jerver (Spring Boot)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./apps/jerver
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # needed for git-version
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: gradle
+          problem-matcher: true
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6.4.1
+        with:
+          gradle-version: wrapper
+
+      - name: Build and Test
+        run: ./gradlew build spotlessCheck buildHealth
+
+      - name: Upload Test Reports
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: jerver-test-reports
+          path: apps/jerver/build/reports/tests/
+
+  root-checks:
+    name: Root Checks
+    needs: jerver
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Vite+
+        uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version: "24"
+          cache: true
+          cache-dependency-path: pnpm-lock.yaml
+          run-install: |
+            - cwd: .
+              args: ["--frozen-lockfile"]
+
+      - name: Run Vite+ checks
+        run: vp check
+
+      - name: Run Vite+ tests
+        working-directory: ./apps/interview
+        run: pnpm exec vp test run

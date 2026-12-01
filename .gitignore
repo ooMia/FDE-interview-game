@@ -7,6 +7,9 @@
 .trail/
 .ruff_cache/
 
+.agents/
+.claude/
+
 # Graft metadata is local, including nested application directories.
 .graft/
 

@@ -2,8 +2,7 @@
 dev = ["pyright>=1.1.414", "pytest-timeout>=2.4.0", "pytest-xdist>=3.8.0", "ruff>=0.17.4"]
 
 [tool.uv.workspace]
-members = ["apps/*", "content/*", "packages/*"]
-exclude = ["apps/interview"]
+members = ["apps/server", "content/*", "packages/*"]
 
 [tool.pytest.ini_options]
 addopts = ["-ra", "-p", "no:cacheprovider", "--strict-markers", "-n=auto", "--strict-config"]
