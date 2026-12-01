@@ -8,8 +8,11 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
+    "check": "vp check",
+    "fmt": "vp run -r fmt",
+    "lint": "vp run -r lint",
     "prepare": "vp config",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "vp run -r test"
   },
   "devDependencies": {
     "@types/node": "catalog:",
